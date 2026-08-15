@@ -10,15 +10,17 @@ html {
 }
 
 body {
-    min-height: 50rem;
+    min-height: 100vh;
     display: flex;
-    justify-content: center;
-    align-items: center;
+    flex-direction: column;
+
 }
 
 .login {
     display: flex;
+    justify-content: center;
     flex-direction: column;
+    align-self: center;
     width: 250px;
     height: 250px;
     background-color: white;
@@ -75,9 +77,8 @@ form {
 
 input {
     padding: 10px;
-    width: 250px;
     border-color: transparent;
-    box-shadow: grey 2px;
+    box-shadow: 0px 2px 5px grey;
     border-radius: var(--border-radius-default);
 }
 
@@ -88,4 +89,68 @@ button {
     border-radius: 10px;
     border-color: var(--color-primario);
     background-color:var(--color-primario);
+}
+
+.boton-navegacion{
+    border-color: gray;
+    color: var(--color-primario);
+    background-color: white;
+} 
+
+.boton-navegacion-numero{
+    width: 2.3rem;
+    border-color: gray;
+    color: black;
+    background-color: white;
+}
+
+
+hr {
+  border-color: gray;
+  border-style: solid;
+  border-width: 1px;
+  margin: 0.1rem 0.1rem;
+}
+
+.productos-container {
+    display: grid;
+    width: 100%;
+    gap: 15px;
+    align-self: stretch;
+    grid-template-columns: repeat(4,1fr);
+    grid-auto-rows: minmax(200px,auto);
+}
+
+.producto:nth-child(-n + 8) {
+    background-color: white;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.numero-de-pagina {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.nav-container {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    background-color: white;
+    border-radius: var(--border-radius-default);
+}
+
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    background-color: white;
+    border-radius: var(--border-radius-default);
 }
