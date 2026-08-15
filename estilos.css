@@ -5,15 +5,16 @@
 
 html {
     font-size: 16px;
+    font-family: 'Montserrat', sans-serif;
+    background-color:darkgray;
 }
 
 body {
+    min-height: 50rem;
     display: flex;
     justify-content: center;
-    background-color:darkgray;
-    font-family: 'Montserrat', sans-serif;
+    align-items: center;
 }
-
 
 .login {
     display: flex;
@@ -34,9 +35,12 @@ body {
 }
 
 .logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 3rem;
-    height: auto;
-    font-size: 2rem;
+    height: 3rem;
+    font-size: 1.8rem;
     color: white;
     font-weight: bold;
     background-color: var(--color-primario);
