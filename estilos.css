@@ -1,0 +1,91 @@
+:root {
+  --color-primario: royalblue;
+  --border-radius-default: 10px;
+}
+
+html {
+    font-size: 16px;
+    font-family: 'Montserrat', sans-serif;
+    background-color:darkgray;
+}
+
+body {
+    min-height: 50rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login {
+    display: flex;
+    flex-direction: column;
+    width: 250px;
+    height: 250px;
+    background-color: white;
+    padding: 50px;
+    border-radius: var(--border-radius-default);
+}
+
+.encabezado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+}
+
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.8rem;
+    color: white;
+    font-weight: bold;
+    background-color: var(--color-primario);
+    border-radius: var(--border-radius-default);
+}
+
+.titulo {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.subtitulo {
+    font-size: 0.9rem;
+    color: gray;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+.label {
+    margin-bottom: 5px;
+    font-size: 0.8rem;
+    align-self: flex-start;
+}
+
+input {
+    padding: 10px;
+    width: 250px;
+    border-color: transparent;
+    box-shadow: grey 2px;
+    border-radius: var(--border-radius-default);
+}
+
+button {
+    padding: 8px;
+    font-weight: bold;
+    color: white;
+    border-radius: 10px;
+    border-color: var(--color-primario);
+    background-color:var(--color-primario);
+}
