@@ -4,7 +4,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=arrow_back');
 
 :root {
-  --primary-color:slateblue;
+  --primary-color: slateblue;
   --border-radius-default: 10px;
   --accent-color: orange;
   --shadow-default: 0px 4px 12px lightgray;
@@ -47,7 +47,6 @@ button {
     cursor: pointer;
 }
 
-
 input {
     padding: 10px;
     border-color: transparent;
@@ -56,15 +55,12 @@ input {
     outline: none;
 }
 
-
 hr.divider {
     border: none;
     border-top: 1px solid var(--border-color);
     width: 100%;
     margin: 0.1rem 0.1rem;
 }
-
-
 
 /* --------------------------------------------------------------------------------------------------
     shared */
@@ -74,7 +70,7 @@ hr.divider {
     justify-content: center;
     align-items: center;
     width: 2.5rem;
-    height:2.5rem;
+    height: 2.5rem;
     font-size: 1.4rem;
     color: white;
     font-weight: bold;
@@ -101,9 +97,29 @@ hr.divider {
     box-shadow: none;
 }
 
-.material-symbols-outlined{
+.badge {
+    background-color: whitesmoke;
+    color: var(--primary-color);
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.search-bar {
+    flex: 1;
+    max-width: 600px;
+    margin: 0 20px;
+    background-color: var(--bg-color);
+    box-shadow: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+}
+
+.material-symbols-outlined {
     padding: 0.5px;
 }
+
 /* ------------------------------------------------------------------------------------
     login */
 
@@ -118,10 +134,10 @@ hr.divider {
     padding: 2rem;
     box-shadow: var(--shadow-default);
     border-radius: var(--border-radius-default);
-    gap: 25px
+    gap: 25px;
 }
 
-.header {
+.login__header {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -129,34 +145,27 @@ hr.divider {
     gap: 12px;
 }
 
-
-.form-container {
+.login__form-container {
     display: flex;
     flex-direction: column;
 }
 
-
-form {
+.login__form {
     display: flex;
     flex-direction: column;
 }
 
-
-.label {
+.login__label {
     margin-bottom: 5px;
     font-size: 0.8rem;
     align-self: flex-start;
     font-weight: bold;
 }
 
-
 /* --------------------------------------------------------------------------------------------------------
-    catalog */
+    header (nav + filters band) */
 
-
-/*  navigation bar */
-
-.header-wrapper {
+.header {
     width: 100%;
     background-color: white;
     display: flex;
@@ -165,21 +174,14 @@ form {
     border-bottom: 1px solid var(--border-color);
 }
 
-.nav-wrapper {
+.header__band {
     width: 100%;
     display: flex;
     justify-content: center;
     border-bottom: 1px solid var(--border-color);
 }
 
-.filters-wrapper {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    border-bottom: 1px solid var(--border-color);;
-}
-
-.header-content {
+.header__content {
     width: 100%;
     max-width: 1200px;
     display: flex;
@@ -188,7 +190,7 @@ form {
     box-sizing: border-box;
 }
 
-.nav-container {
+.header__nav {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
@@ -200,24 +202,27 @@ form {
     background-color: transparent;
 }
 
-.nav-left {
+.header__nav-left {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-
-.search-bar {
-    flex: 1;
-    max-width: 600px;
-    margin: 0 20px;
-    background-color: var(--bg-color);
+.header__back {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background-color: transparent;
+    color: var(--primary-color);
+    border: none;
     box-shadow: none;
-    border-radius: 8px;
-    padding: 12px 20px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
 }
 
-/*  filters bar */
+/* --------------------------------------------------------------------------------------------------------
+    filters */
 
 .filters {
     display: flex;
@@ -228,12 +233,12 @@ form {
     padding: 10px 0 20px 0;
 }
 
-.filters-left {
+.filters__group {
     display: flex;
     gap: 15px;
 }
 
-.filter-select {
+.filters__select {
     padding: 5px 10px;
     border-radius: 20px;
     border: 1px solid var(--border-color);
@@ -244,104 +249,95 @@ form {
     cursor: pointer;
     outline: none;
     font-weight: 600;
-
 }
 
-.filter-subtitle {
+.filters__count {
     font-size: 0.8rem;
 }
 
+/* --------------------------------------------------------------------------------------------------------
+    catalog */
 
 .catalog {
     width: 100%;
-    max-width: 1200px;   
+    max-width: 1200px;
     display: flex;
     flex-direction: column;
     padding: 30px 20px;
     box-sizing: border-box;
 }
 
-/*  products grid */
-
-.products-container {
+.catalog__products {
     display: grid;
     width: 100%;
     gap: 20px;
     box-sizing: border-box;
-    grid-template-columns: repeat(4,1fr);
+    grid-template-columns: repeat(4, 1fr);
 }
 
-.product{
+/* --------------------------------------------------------------------------------------------------------
+    product card */
+
+.product {
     background-color: white;
     border-radius: var(--border-radius-default);
     border: 1px solid var(--border-color);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    overflow: hidden; 
+    overflow: hidden;
 }
 
-
-.product-image {
+.product__image {
     position: relative;
     width: 100%;
 }
 
-.product-image img {
+.product__image img {
     width: 100%;
     height: 180px;
     object-fit: cover;
     display: block;
 }
 
-.badge {
-    background-color: whitesmoke;
-    color: var(--primary-color);
-    font-size: 0.75rem;
-    font-weight: bold;
-    padding: 4px 10px;
-    border-radius: 20px;
+.product__badge {
+    position: absolute;
     top: 12px;
     left: 12px;
     z-index: 1;
 }
 
-.product.badge{
-    position: absolute;
-}
-
-.product-info {
+.product__info {
     padding: 20px 15px;
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
-.product-name {
+.product__name {
     font-weight: 700;
     color: var(--text-color);
     padding: 0 0 20px;
 }
 
-.product-price {
+.product__price {
     color: var(--accent-color);
     font-weight: bold;
     font-size: 1.3rem;
 }
 
-
-.product-rating {
+.product__rating {
     font-size: 0.9rem;
     color: var(--accent-color);
 }
 
-.product-stock {
+.product__stock {
     font-size: 0.85rem;
     color: gray;
 }
 
-
-/*  pagination */
+/* --------------------------------------------------------------------------------------------------------
+    pagination */
 
 .pagination {
     display: flex;
@@ -351,7 +347,7 @@ form {
     margin-top: 20px;
 }
 
-.nav-button{
+.pagination__button {
     background-color: white;
     color: var(--primary-color);
     border: 1px solid var(--border-color);
@@ -365,16 +361,12 @@ form {
     box-shadow: none;
 }
 
-.nav-button.back{
-    border: none;
-}
-
-.nav-button.disabled {
-    color: #a0a0a0; /* Gris claro para el botón inactivo */
+.pagination__button--disabled {
+    color: #a0a0a0;
     cursor: default;
 }
 
-.nav-button-number {
+.pagination__page {
     width: 2.2rem;
     height: 2.2rem;
     border: 1px solid var(--border-color);
@@ -388,36 +380,38 @@ form {
     padding: 0;
 }
 
-.nav-button-number.active{
+.pagination__page--active {
     background-color: var(--primary-color);
     color: white;
     border-color: var(--primary-color);
 }
 
-/*  product-detail */
-.product__detail{
+/* --------------------------------------------------------------------------------------------------------
+    product-detail */
+
+.product-detail {
     width: 100%;
-    max-width: 1200px;   
+    max-width: 1200px;
     display: flex;
     flex-direction: column;
     padding: 30px 20px;
     box-sizing: border-box;
 }
 
-.product__detail__container{
+.product-detail__container {
     display: flex;
     margin-top: 10px;
     gap: 40px;
 }
 
-.multimedia{
+.product-detail__media {
     height: 500px;
     width: 500px;
     background-color: transparent;
     padding: 1em;
 }
 
-.product__image__big img{
+.product-detail__image img {
     width: 100%;
     height: 420px;
     object-fit: cover;
@@ -425,7 +419,7 @@ form {
     border-radius: 4px;
 }
 
-.carrousel img{
+.carrousel__item {
     width: 23.4%;
     height: auto;
     flex-direction: row;
@@ -436,11 +430,11 @@ form {
     border: 2px solid transparent;
 }
 
-.carrousel__image.active{
+.carrousel__item--active {
     border-color: var(--primary-color);
 }
 
-.product__detail__info{
+.product-detail__info {
     margin-left: 1rem;
     height: 500px;
     width: 500px;
@@ -449,5 +443,3 @@ form {
     justify-content: flex-start;
     gap: 15px;
 }
-
-.title
