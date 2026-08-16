@@ -1,3 +1,5 @@
+/* Variables */
+
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
 
 :root {
@@ -6,6 +8,9 @@
   --accent-color: orange;
   --shadow-default: 0px 4px 12px lightgray;
 }
+
+/* --------------------------------------------------------------------------------------------------------
+    Base */
 
 html {
     font-size: 16px;
@@ -22,27 +27,34 @@ body {
     justify-content: center; 
 }
 
-.login {
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    align-self: center;
-    width: 270px;
-    min-height: 270px;
-    background-color: white;
-    padding: 2rem;
-    box-shadow: var(--shadow-default);
-    border-radius: var(--border-radius-default);
-    gap: 25px
+button {
+    padding: 8px;
+    font-weight: bold;
+    color: white;
+    border-radius: 10px;
+    border-color: var(--primary-color);
+    background-color:var(--primary-color);
 }
 
-.encabezado {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 12px;
+
+input {
+    padding: 10px;
+    border-color: transparent;
+    box-shadow: var(--shadow-default);
+    border-radius: var(--border-radius-default);
 }
+
+
+hr {
+  border-color: gray;
+  border-style: solid;
+  border-width: 1px;
+  margin: 0.1rem 0.1rem;
+}
+
+
+/* --------------------------------------------------------------------------------------------------
+    shared */
 
 .logo {
     display: flex;
@@ -57,25 +69,60 @@ body {
     border-radius: var(--border-radius-default);
 }
 
-.titulo {
+.title {
     font-size: 1.2rem;
     font-weight: bold;
 }
 
-.subtitulo {
+.subtitle {
     font-size: 0.9rem;
     color: gray;
 }
 
-.formulario {
+.text-button {
+    background-color: transparent;
+    color: black;
+    border: none;
+}
+
+
+/* ------------------------------------------------------------------------------------
+    login */
+
+.login {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-self: center;
+    width: 270px;
+    min-height: 270px;
+    background-color: white;
+    padding: 2rem;
+    box-shadow: var(--shadow-default);
+    border-radius: var(--border-radius-default);
+    gap: 25px
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+}
+
+
+.form-container {
     display: flex;
     flex-direction: column;
 }
+
 
 form {
     display: flex;
     flex-direction: column;
 }
+
 
 .label {
     margin-bottom: 5px;
@@ -83,70 +130,12 @@ form {
     align-self: flex-start;
 }
 
-input {
-    padding: 10px;
-    border-color: transparent;
-    box-shadow: var(--shadow-default);
-    border-radius: var(--border-radius-default);
-}
 
-button {
-    padding: 8px;
-    font-weight: bold;
-    color: white;
-    border-radius: 10px;
-    border-color: var(--primary-color);
-    background-color:var(--primary-color);
-}
-
-.boton-navegacion{
-    border-color: gray;
-    color: var(--primary-color);
-    background-color: white;
-} 
-
-.boton-navegacion-numero{
-    width: 2.3rem;
-    border-color: gray;
-    color: black;
-    background-color: white;
-}
+/* --------------------------------------------------------------------------------------------------------
+    catalog */
 
 
-hr {
-  border-color: gray;
-  border-style: solid;
-  border-width: 1px;
-  margin: 0.1rem 0.1rem;
-}
-
-.productos-container {
-    display: grid;
-    width: 100%;
-    gap: 15px;
-    padding: 30px;
-    box-sizing: border-box;
-    align-self: center;
-    grid-template-columns: repeat(4,1fr);
-    grid-template-rows: repeat(2,1fr);
-    flex: 1;
-}
-
-.producto{
-    background-color: white;
-    border-radius: var(--border-radius-default);
-    box-shadow: var(--shadow-default);
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-}
-
-.numero-de-pagina {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
+/*  navigation bar */
 
 .nav-container {
     display: flex;
@@ -158,7 +147,21 @@ hr {
     border-radius: var(--border-radius-default);
 }
 
-.filtros {
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+
+.search-bar {
+    flex: 0.6;
+    margin: 0 20px;
+}
+
+/*  filters bar */
+
+.filters {
     display: flex;
     flex-wrap: wrap;
     flex-direction: row;
@@ -166,4 +169,93 @@ hr {
     width: 100%;
     background-color: white;
     border-radius: var(--border-radius-default);
+}
+
+/*  products grid */
+
+.products-container {
+    display: grid;
+    width: 100%;
+    gap: 15px;
+    padding: 30px;
+    box-sizing: border-box;
+    align-self: center;
+    grid-template-columns: repeat(4,1fr);
+    grid-template-rows: repeat(2,1fr);
+}
+
+.product{
+    background-color: white;
+    border-radius: var(--border-radius-default);
+    box-shadow: var(--shadow-default);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden; 
+}
+
+
+.product-image img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    position: relative;
+}
+
+.badge {
+    background-color: whitesmoke;
+    color: var(--primary-color);
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: var(--border-radius-default);
+    align-self: flex-start;
+    position: absolute;
+    z-index: 1;
+}
+
+.product-info {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.product-price {
+    color: var(--accent-color);
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+
+.product-rating {
+    font-size: 0.9rem;
+    color: var(--accent-color);
+}
+
+.product-stock {
+    font-size: 0.85rem;
+    color: gray;
+}
+
+
+/*  pagination */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.nav-button{
+    border-color: gray;
+    color: var(--primary-color);
+    background-color: white;
+} 
+
+.nav-button-number{
+    width: 2.3rem;
+    border-color: gray;
+    color: black;
+    background-color: white;
 }
