@@ -448,7 +448,6 @@ hr.divider {
     width: 500px;
     background-color: transparent;
     padding: 1em;
-    justify-content: flex-start;
     gap: 15px;
 }
 
@@ -473,9 +472,39 @@ hr.divider {
 }
 
 .product-detail__discount{
-    width: 2rem;
+    width: 1.8rem;
     height: auto;
-    background-color: lightgoldenrodyellow;
-    color: goldenrod;
+    background-color: #fef3c7;
+    color: #b36a29;
+    font-weight: bold;
+    font-size: 0.8rem;
+    border-radius: 9999px;
+    justify-content: center;
+    align-items: center;
+    padding: 2px 8px;
 }
 
+.product-detail__old-priece{
+    font-size: 0.8rem;
+    color: var(--gray-default);
+    text-decoration: line-through;
+}
+
+.product-detail__mini-text{
+    font-size: 0.8rem;
+    justify-content: space-around;
+
+}
+.product-detail__stock{
+    margin-top: 17px;
+    align-items: center;
+    gap: 6px;            
+    color: #16a34a;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
+
+.product-detail__stock i {
+    font-size: 0.65rem;
+    line-height: 1;
+}
