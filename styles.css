@@ -697,9 +697,40 @@ hr.divider {
     align-items: center;
     width: 100%;
     max-width: 700px;
-    padding: 40px 20px;
+    padding: 40px 0px;
     gap: 25px;
     box-sizing: border-box;
+}
+
+.my-orders__header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    width: 100%;
+}
+
+.my-orders__title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin: 0;
+}
+
+.my-orders__count {
+    font-size: 0.9rem;
+    color: var(--gray-default);
+}
+
+.order-summary__id {
+    font-size: 0.75rem;
+    color: var(--gray-default);
+}
+
+.order-summary__total-amount {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin: 0.2rem;
 }
 
 .status__badge {
@@ -708,6 +739,18 @@ hr.divider {
     padding: 4px 10px;
     border-radius: 20px;
     max-width:max-content;
+}
+
+.order-summary__actions{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-left:auto;
+}
+
+.view-details {
+    min-width: 130px;
+    width: 100%;
 }
 
 .status__badge.confirmed {
@@ -722,4 +765,6 @@ hr.divider {
 
 .text-button.cancel {
     color: #d93025;
+    min-width: 130px;
+    width: 100%;
 }
