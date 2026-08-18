@@ -493,7 +493,7 @@ hr.divider {
 .product-detail__mini-text{
     font-size: 0.8rem;
     justify-content: space-around;
-
+    color: var(--text-color);
 }
 .product-detail__stock{
     margin-top: 17px;
@@ -507,4 +507,59 @@ hr.divider {
 .product-detail__stock i {
     font-size: 0.65rem;
     line-height: 1;
+}
+
+.product-detail__description{
+    margin-top: 25px;
+    color: var(--text-color);
+    line-height: 1.5;
+}
+
+.product-detail__quantity-section{
+    margin-top: 25px;
+    align-items: center;
+    justify-content: space-around;
+}
+.quantity-label{
+    font-size: 0.8rem;
+    color: var(--gray-default);
+    font-weight: 600;
+}
+
+.quantity-controls{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    width: 140px;
+    padding: 6px 12px;
+    background-color: white;
+    border-radius: var(--border-radius-default);
+    gap: 10px;
+    border: 1px solid var(--border-color);
+    box-sizing: border-box;
+}
+
+.quantity-btn{
+    display: flex;
+    align-self: center;
+    font-size: 1.3rem;
+    background-color: transparent;
+    color: var(--primary-color);
+    font-weight: lighter;
+}
+.quantity-value{
+    font-weight: bold;
+}
+
+.quantity-hint {
+    font-size: 0.75rem;
+    color: var(--gray-default);
+}
+
+.btn--full-width{
+    margin-top: 15px;
+    width: 100%;
+    height: 10%;
+    box-shadow: var(--shadow-default);
 }
