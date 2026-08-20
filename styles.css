@@ -1,62 +1,14 @@
-/* Variables */
 
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=arrow_back');
-
-:root {
-  --primary-color: slateblue;
-  --border-radius-default: 10px;
-  --accent-color: orange;
-  --shadow-default: 0px 4px 12px lightgray;
-  --shadow-card: 0 4px 15px rgba(0,0,0,0.05);
-  --border-color: #eaeaea;
-  --bg-color: whitesmoke;
-  --text-color: #333;
-  --gray-default: #929090;
-  --error-color: #d93025;
-}
 
 /* --------------------------------------------------------------------------------------------------------
     Base */
-
-html {
-    font-size: 16px;
-    font-family: 'Montserrat', sans-serif;
-    background-color: var(--bg-color);
-}
-
-body {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    margin: 0;
-    box-sizing: border-box;
-    align-items: center;
-    background-color: var(--bg-color);
-}
 
 .page--center {
     justify-content: center;
     padding: 20px;
 }
 
-button {
-    padding: 8px;
-    font-weight: bold;
-    color: white;
-    border-radius: var(--border-radius-default);
-    background-color: var(--primary-color);
-    border: none;
-    cursor: pointer;
-}
 
-input {
-    padding: 10px;
-    border-color: transparent;
-    box-shadow: var(--shadow-default);
-    border-radius: var(--border-radius-default);
-    outline: none;
-}
 
 hr.divider {
     border: none;
@@ -81,7 +33,7 @@ hr.divider {
     border-radius: var(--border-radius-default);
 }
 
-.title {
+.login-title {
     font-size: 1.2rem;
     font-weight: bold;
 }
@@ -127,44 +79,8 @@ hr.divider {
 /* ------------------------------------------------------------------------------------
     login */
 
-.login {
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    align-self: center;
-    width: 270px;
-    min-height: 270px;
-    background-color: white;
-    padding: 2rem;
-    box-shadow: var(--shadow-default);
-    border-radius: var(--border-radius-default);
-    gap: 25px;
-}
 
-.login__header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 12px;
-}
 
-.login__form-container {
-    display: flex;
-    flex-direction: column;
-}
-
-.login__form {
-    display: flex;
-    flex-direction: column;
-}
-
-.login__label {
-    margin-bottom: 5px;
-    font-size: 0.8rem;
-    align-self: flex-start;
-    font-weight: bold;
-}
 
 /* --------------------------------------------------------------------------------------------------------
     header (nav + filters band) */
@@ -256,7 +172,7 @@ hr.divider {
 }
 
 .filters__count {
-    color: var(--gray-default);
+    color: var(--text-secondary);
     font-size: 0.8rem;
 }
 
@@ -471,7 +387,7 @@ hr.divider {
 
 .product-detail__rating-text{
     font-size: 0.8rem;
-    color: var(--gray-default);
+    color: var(--text-secondary);
 }
 
 .product-detail__discount{
@@ -487,9 +403,9 @@ hr.divider {
     padding: 2px 8px;
 }
 
-.product-detail__old-priece{
+.product-detail__old-prie ce{
     font-size: 0.8rem;
-    color: var(--gray-default);
+    color: var(--text-secondary);
     text-decoration: line-through;
 }
 
@@ -526,7 +442,7 @@ hr.divider {
 
 .quantity-label{
     font-size: 0.8rem;
-    color: var(--gray-default);
+    color: var(--text-secondary);
     font-weight: 600;
 }
 
@@ -558,7 +474,7 @@ hr.divider {
 
 .quantity-hint {
     font-size: 0.75rem;
-    color: var(--gray-default);
+    color: var(--text-secondary);
 }
 
 .btn--full-width{
@@ -651,7 +567,7 @@ hr.divider {
 
 .review-card__date{
     font-size: 0.8rem;
-    color: var(--gray-default);
+    color: var(--text-secondary);
 }
 
 .review-card__text {
@@ -897,12 +813,12 @@ hr.divider {
 
 .my-orders__count {
     font-size: 0.9rem;
-    color: var(--gray-default);
+    color: var(--text-secondary);
 }
 
 .order-summary__id {
     font-size: 0.75rem;
-    color: var(--gray-default);
+    color: var(--text-secondary);
 }
 
 .order-summary__total-amount {
@@ -943,7 +859,7 @@ hr.divider {
 }
 
 .text-button.cancel {
-    color: #d93025;
+    color: var(--error-color);
     min-width: 130px;
     width: 100%;
 }
