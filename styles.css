@@ -3,83 +3,9 @@
 /* --------------------------------------------------------------------------------------------------------
     Base */
 
-.page--center {
-    justify-content: center;
-    padding: 20px;
-}
-
-
-
-hr.divider {
-    border: none;
-    border-top: 1px solid var(--border-color);
-    width: 100%;
-    margin: 0.1rem 0.1rem;
-}
 
 /* --------------------------------------------------------------------------------------------------
     shared */
-
-.logo {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    font-size: 1.4rem;
-    color: white;
-    font-weight: bold;
-    background-color: var(--primary-color);
-    border-radius: var(--border-radius-default);
-}
-
-.login-title {
-    font-size: 1.2rem;
-    font-weight: bold;
-}
-
-
-.subtitle {
-    font-size: 0.9rem;
-    color: gray;
-    margin: 0;
-}
-
-.text-button {
-    background-color: transparent;
-    color: black;
-    border: none;
-    font-weight: bold;
-    box-shadow: none;
-}
-
-.badge {
-    background-color: lavender;
-    color: var(--primary-color);
-    font-size: 0.75rem;
-    font-weight: bold;
-    padding: 4px 10px;
-    border-radius: 20px;
-}
-
-.search-bar {
-    flex: 1;
-    max-width: 600px;
-    margin: 0 20px;
-    background-color: var(--bg-color);
-    box-shadow: none;
-    border-radius: 8px;
-    padding: 12px 20px;
-}
-
-.material-symbols-outlined {
-    padding: 0.5px;
-}
-
-/* ------------------------------------------------------------------------------------
-    login */
-
-
 
 
 /* --------------------------------------------------------------------------------------------------------
