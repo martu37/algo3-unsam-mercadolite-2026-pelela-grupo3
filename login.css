@@ -1,3 +1,9 @@
+.page--center {
+    justify-content: center;
+    padding: 20px;
+}
+
+
 .login {
     display: flex;
     justify-content: center;
@@ -10,6 +16,11 @@
     box-shadow: var(--shadow-default);
     border-radius: var(--border-radius-default);
     gap: 2rem;
+}
+
+.login-title{
+    font-size: 1.2em;
+    font-weight: bold;
 }
 
 .login-header {
@@ -26,7 +37,7 @@
 }
 
 .login-form-label {
-    font-size: 0.8rem;
+    font-size: 0.8em;
     align-self: flex-start;
     font-weight: bold;
 
