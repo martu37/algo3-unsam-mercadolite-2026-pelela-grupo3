@@ -26,15 +26,15 @@ hr.divider {
     align-items: center;
     width: 2.5rem;
     height: 2.5rem;
-    font-size: 1.4rem;
+    font-size: 1.4em;
     color: white;
     font-weight: bold;
     background-color: var(--primary-color);
     border-radius: var(--border-radius-default);
 }
 
-.login-title {
-    font-size: 1.2rem;
+.title {
+    font-size: 1.2em;
     font-weight: bold;
 }
 
@@ -82,64 +82,8 @@ hr.divider {
 
 
 
-/* --------------------------------------------------------------------------------------------------------
-    header (nav + filters band) */
 
-.header {
-    width: 100%;
-    background-color: white;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    border-bottom: 1px solid var(--border-color);
-}
 
-.header__band {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.header__content {
-    width: 100%;
-    max-width: 1200px;
-    display: flex;
-    flex-direction: column;
-    padding: 0 20px;
-    box-sizing: border-box;
-}
-
-.header__nav {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    max-width: 1200px;
-    padding: 10px 0;
-    box-sizing: border-box;
-    background-color: transparent;
-}
-
-.header__nav-left {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.header__back {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    background-color: transparent;
-    color: var(--primary-color);
-    border: none;
-    box-shadow: none;
-    font-size: 0.9rem;
-    font-weight: bold;
-    cursor: pointer;
-}
 
 /* --------------------------------------------------------------------------------------------------------
     filters */
