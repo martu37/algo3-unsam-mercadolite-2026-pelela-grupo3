@@ -82,7 +82,8 @@ button {
 }
 
 a {
-
+    text-decoration: none;
+    color: inherit;   
 }
 
 input {
@@ -102,7 +103,7 @@ input {
     align-items: center;
     width: 2.5rem;
     height: 2.5rem;
-    font-size: 1.4rem;
+    font-size: 1.4em;
     color: white;
     font-weight: bold;
     background-color: var(--primary-color);
@@ -110,7 +111,7 @@ input {
 }
 
 .title{
-    font-size: 1.2rem;
+    font-size: 1.2em;
     font-weight: bold;
 }
 
