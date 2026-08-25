@@ -4,17 +4,18 @@
         <meta charset="UTF-8">
         <link rel="stylesheet" href="styles.css">
         <link rel="stylesheet" href="base.css">
+        <link rel="stylesheet" href="header.css">
         <link rel="stylesheet" href="my-orders.css">
     </head>
     <body>
         <header class="header">
-            <div class="header__band">
-                <div class="header__content">
-                    <nav class="header__nav">
-                        <div class="header__nav-left">
-                            <div class="logo">M</div>
-                            <span class="title">MercadoLite</span>
-                        </div>
+            <div class="header-band">
+                <div class="header-content">
+                    <nav class="header-nav">
+                        <section class="header-nav-left">
+                            <a class="logo">M</a>
+                            <a class="title">MercadoLite</a>
+                        </section>
                         
                         <input class="search-bar" type="text" placeholder="⌕ Buscar productos">
                         
@@ -24,7 +25,7 @@
             </div>
         </header>
 
-        <main class="empty-state">
+        <article class="empty-state">
             <div class="empty-state-illustration">
                 <span>ilustración</span>
             </div>
@@ -34,6 +35,6 @@
                 primer pedido.
             </p>
             <button class="btn-explore">Explorar catálogo</button>
-        </main>
+        </article>
     </body>
 </html>

@@ -5,17 +5,18 @@
         <link rel="stylesheet" href="styles.css">
         <link rel="stylesheet" href="base.css">
         <link rel="stylesheet" href="my-orders.css">
+        <link rel="stylesheet" href="header.css">
         <link rel="stylesheet" href="order-summary.css">
     </head>
     <body>
         <header class="header">
-            <div class="header__band">
-                <div class="header__content">
-                    <nav class="header__nav">
-                        <div class="header__nav-left">
-                            <div class="logo">M</div>
-                            <span class="title">MercadoLite</span>
-                        </div>
+            <div class="header-band">
+                <div class="header-content">
+                    <nav class="header-nav">
+                        <section class="header-nav-left">
+                            <a class="logo">M</a>
+                            <a class="title">MercadoLite</a>
+                        </section>
                         
                         <input class="search-bar" type="text" placeholder="⌕ Buscar productos">
                         
@@ -24,13 +25,14 @@
                 </div>
             </div>
         </header>
-        <main class="my-orders">
+
+        <article class="my-orders">
             <div class="my-orders-header">
                 <h1 class="my-orders-title">Mis pedidos</h1>
                 <span class="my-orders-count">2 pedidos</span>
             </div>
 
-            <div class="order-summary">
+            <article class="order-summary">
                 <img class="order-summary-image" src="https://placehold.co/64x64" alt="Ice Cream">
                 <div class="order-summary-info">
                     <div class="order-summary-id">Pedido #1042</div>
@@ -47,9 +49,9 @@
                     <button class="view-details">Ver detalle</button>
                     <button class="text-button cancel">Cancelar</button>
                 </div>
-            </div>
+            </article>
 
-            <div class="order-summary">
+            <article class="order-summary">
                 <img class="order-summary-image" src="https://placehold.co/64x64" alt="Ice Cream">
                 <div class="order-summary-info">
                     <div class="order-summary-id">Pedido #1039</div>
@@ -66,7 +68,7 @@
                     <button class="view-details">Ver detalle</button>
                     <button class="text-button cancel">Cancelar</button>
                 </div>
-            </div>
+            </article>
         </main>
     </body>
 </html>
