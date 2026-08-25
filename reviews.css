@@ -1,0 +1,88 @@
+.reviews-section{
+    margin-top: 30px;
+}
+
+.reviews-container{
+    margin-left: 25px;
+    display: flex;
+    flex-flow: row wrap;
+    gap: 25px;
+}
+
+.reviews-summary-box{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 120px;
+    height: 110px;
+    background-color: white;
+    border-radius: var(--border-radius-default);
+    border-color: var(--border-color);
+    box-shadow: var(--shadow-default);
+}
+
+.reviews-score-big{
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.reviews-list{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+}
+
+.review-card{
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border-radius: var(--border-radius-default);
+    border: var(--border-color);
+    box-shadow: var(--shadow-default);
+    padding: 16px;
+    gap: 8px;
+}
+
+.review-card-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.review-card-user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: lavender;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.review-card-name {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-color);
+}
+
+.review-card-date{
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.review-card-text {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-color);
+}

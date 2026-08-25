@@ -127,6 +127,7 @@ input {
     border: none;
     font-weight: bold;
     box-shadow: none;
+    font-size: 0.9em;
 }
 
 hr.divider {

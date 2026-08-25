@@ -48,14 +48,10 @@
 .header-back {
     display: flex;
     align-items: center;
-    gap: 4px;
-    background-color: transparent;
     color: var(--primary-color);
-    border: none;
-    box-shadow: none;
-    font-size: 0.9rem;
+    font-size: 0.9em;
     font-weight: bold;
-    cursor: pointer;
+    gap: 4px;
 }
 
 .search-bar {
