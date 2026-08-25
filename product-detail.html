@@ -3,10 +3,11 @@
     <head>
         <link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
         <meta charset="UTF-8">
-        <link rel="stylesheet" href="styles.css">
+        <link rel="stylesheet" href="reviews.css">
         <link rel="stylesheet" href="base.css">
         <link rel="stylesheet" href="header.css">
         <link rel="stylesheet" href="catalog.css">
+        <link rel="stylesheet" href="product-detail.css">
     </head>
     <body>
         <header class="header">
@@ -25,45 +26,45 @@
             </div>
         </header>
 
-        <main class="product-detail">
-            <div class="product-detail__container">
-                <div class="product-detail__media">
-                    <div class="product-detail__image">
+<main class="product-detail">
+            <section class="product-detail-container">
+                <article class="product-detail-media">
+                    <div class="product-detail-image">
                         <img src="https://placehold.co/400x420" alt="Ice Cream">
                     </div>
                     <div class="carrousel">
-                        <img class="carrousel__item carrousel__item--active" src="https://placehold.co/95x66" alt="Ice Cream">
-                        <img class="carrousel__item" src="https://placehold.co/95x66" alt="Ice Cream 2">
-                        <img class="carrousel__item" src="https://placehold.co/95x66" alt="Ice Cream 3">
-                        <img class="carrousel__item" src="https://placehold.co/95x66" alt="Ice Cream 4">
+                        <img class="carrousel-item carrousel-item--active" src="https://placehold.co/95x66" alt="Ice Cream">
+                        <img class="carrousel-item" src="https://placehold.co/95x66" alt="Ice Cream 2">
+                        <img class="carrousel-item" src="https://placehold.co/95x66" alt="Ice Cream 3">
+                        <img class="carrousel-item" src="https://placehold.co/95x66" alt="Ice Cream 4">
                     </div>
-                </div>
-                <div class="product-detail__info">
+                </article>
+                <article class="product-detail-info">
                     <span class="badge">Almacén</span>
-                    <div class="product-detail__title">Ice Cream</div>
-                    <div class="product-detail__container info">
+                    <h1 class="product-detail-title">Ice Cream</h1>
+                    <div class="product-detail-container info">
                             <span class="product-rating">★★★☆☆</span> 
-                            <span class="product-detail__rating-number">3.4</span>
-                            <span class="product-detail__rating-text">· 3 reseñas</span>
+                            <span class="product-detail-rating-number">3.4</span>
+                            <span class="product-detail-rating-text">· 3 reseñas</span>
                     </div>
-                    <div class="product-detail__container info">
+                    <div class="product-detail-container info">
                         <span class="product-price detail">$5,49</span>
-                        <span class="product-detail__discount">-9%</span>
-                        <span class="product-detail__old-price">$6,01</span>
+                        <span class="product-detail-discount">-9%</span>
+                        <span class="product-detail-old-price">$6,01</span>
                     </div>
-                    <div class="product-detail__container info product-detail__mini-text">
+                    <div class="product-detail-container info product-detail-mini-text">
                         <span>SKU: GRO-BRD-CRE-028</span>
                         <span>Llega en 2 semanas</span>
                         <span>Sin devoluciones</span>
                     </div>
-                    <div class="product-detail__stock">
+                    <div class="product-detail-stock">
                         <i class="ph-fill ph-circle"></i>
                         <span>En stock — 27 disponibles</span>
                     </div>
-                    <p class="product-detail__description">
+                    <p class="product-detail-description">
                         Helado cremoso y delicioso, disponible en variedad de sabores para un antojo perfecto. Se conserva en frío y se elabora con ingredientes seleccionados.
                     </p>
-                    <div class="product-detail__quantity-section">
+                    <div class="product-detail-quantity-section">
                         <label class="quantity-label">Cantidad</label>
                         <div class="quantity-controls">
                             <button class="quantity-btn">-</button>
@@ -72,34 +73,34 @@
                         </div>
                         <span class="quantity-hint">Pedido mínimo: 42 unidades</span>
                     </div>
-                    <button class="btn-primary btn--full-width">Hacer pedido</button>
-                </div>
-            </div>
+                    <button class="btn--full-width">Hacer pedido</button>
+                </article>
+            </section>
             <section class="reviews-section">
                 <hr class="divider">
-                <h2 class="reviews__title">Reseñas</h2>
+                <h2 class="reviews-title">Reseñas</h2>
                 
-                <div class="reviews__container">
-                    <div class="reviews__summary-box">
-                        <div class="reviews__score-big">3.4</div>
-                        <div class="product__rating">★★★☆☆</div>
-                        <div class="product-detail__rating-text">3 reseñas</div>
+                <article class="reviews-container">
+                    <div class="reviews-summary-box">
+                        <div class="reviews-score-big">3.4</div>
+                        <div class="product-rating">★★★☆☆</div>
+                        <div class="product-detail-rating-text">3 reseñas</div>
                     </div>
 
-                    <div class="reviews__list">
+                    <div class="reviews-list">
                         <article class="review-card">
-                            <div class="review-card__header">
-                                <div class="review-card__user-info">
+                            <div class="review-card-header">
+                                <div class="review-card-user-info">
                                     <div class="avatar">E</div>
-                                    <span class="review-card__name">Elijah Cruz</span>
+                                    <span class="review-card-name">Elijah Cruz</span>
                                 </div>
-                                <span class="review-card__date">30 abr 2025</span>
+                                <span class="review-card-date">30 abr 2025</span>
                             </div>
-                            <div class="product__rating">★★★★★</div>
-                            <p class="review-card__text">Very pleased!</p>
+                            <div class="product-rating">★★★★★</div>
+                            <p class="review-card-text">Very pleased!</p>
                         </article>
                     </div>
-                </div>
+                </article>
             </section>
         </main>
     </body>
