@@ -1,0 +1,23 @@
+.status-badge {
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 20px;
+    max-width:max-content;
+}
+
+.status-badge.confirmed {
+    background-color: rgb(224, 255, 234);
+    color: rgb(27, 160, 27);
+}
+
+.status-badge.pending {
+    background-color: rgb(255, 232, 216);
+    color: rgb(158, 71, 14);
+}
+
+.text-button.cancel {
+    color: var(--error-color);
+    min-width: 130px;
+    width: 100%;
+}
