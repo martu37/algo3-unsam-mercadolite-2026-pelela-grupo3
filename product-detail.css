@@ -65,12 +65,6 @@
     font-size: 20px;
 }
 
-.product-detail-title{
-    margin-top: 20px;
-    font-size: 2rem;
-    font-weight: bold;
-}
-
 .product-detail-container.info{
     margin-top: 12px;
     gap: 8px;
