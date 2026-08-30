@@ -74,7 +74,7 @@ p {
 }
 
 button {
-    padding: 8px;
+    padding: 0.5rem;
     font-weight: bold;
     color: white;
     border-radius: var(--border-radius-default);
@@ -89,7 +89,7 @@ a {
 }
 
 input {
-    padding: 10px;
+    padding: 0.5rem;
     border-color: transparent;
     box-shadow: var(--shadow-default);
     border-radius: var(--border-radius-default);
@@ -105,7 +105,7 @@ input {
     align-items: center;
     width: 2.5rem;
     height: 2.5rem;
-    font-size: 1.4em;
+    font-size: 1.4rem;
     color: white;
     font-weight: bold;
     background-color: var(--primary-color);
@@ -144,12 +144,12 @@ hr.divider {
     color: var(--primary-color);
     font-size: 0.75rem;
     font-weight: bold;
-    padding: 4px 10px;
-    border-radius: 20px;
+    padding: 0.25rem 0.6rem;
+    border-radius: 1,5rem;
 }
 
 .material-symbols-outlined {
-    padding: 0.5px;
+    padding: 0.03px;
 }
 
 /* precios/ratings */
