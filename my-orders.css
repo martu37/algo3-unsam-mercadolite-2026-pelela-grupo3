@@ -16,13 +16,6 @@
     width: 100%;
 }
 
-.my-orders-title {
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: var(--text-color);
-    margin: 0;
-}
-
 .my-orders-count {
     font-size: 0.9rem;
     color: var(--text-secondary);
@@ -69,13 +62,6 @@
     color: #adb5bd;
     font-weight: 600;
     font-size: 0.9rem;
-}
-
-.empty-state-title {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--text-color);
-    margin: 0 0 10px 0;
 }
 
 .empty-state-subtitle {
