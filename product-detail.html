@@ -3,10 +3,11 @@
     <head>
         <link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
         <meta charset="UTF-8">
-        <link rel="stylesheet" href="reviews.css">
         <link rel="stylesheet" href="base.css">
+        <link rel="stylesheet" href="reviews.css">
         <link rel="stylesheet" href="header.css">
         <link rel="stylesheet" href="catalog.css">
+        <link rel="stylesheet" href="badges.css">
         <link rel="stylesheet" href="product-detail.css">
     </head>
     <body>
@@ -26,7 +27,7 @@
             </div>
         </header>
 
-<main class="product-detail">
+        <main class="product-detail">
             <section class="product-detail-container">
                 <article class="product-detail-media">
                     <div class="product-detail-image">
@@ -64,16 +65,16 @@
                     <p class="product-detail-description">
                         Helado cremoso y delicioso, disponible en variedad de sabores para un antojo perfecto. Se conserva en frío y se elabora con ingredientes seleccionados.
                     </p>
-                    <div class="product-detail-quantity-section">
+                    <form class="product-detail-quantity-section">
                         <label class="quantity-label">Cantidad</label>
                         <div class="quantity-controls">
                             <button class="quantity-btn">-</button>
-                            <span class="quantity-value">42</span>
+                            <input class="quantity-value" value="42" min="42" />
                             <button class="quantity-btn">+</button>
                         </div>
                         <span class="quantity-hint">Pedido mínimo: 42 unidades</span>
-                    </div>
-                    <button class="btn--full-width">Hacer pedido</button>
+                        <button class="btn--full-width">Hacer pedido</button>
+                    </form>
                 </article>
             </section>
             <section class="reviews-section">
