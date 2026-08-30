@@ -2,19 +2,21 @@
 <html>
     <head>
         <meta charset="UTF-8">
-        <link rel="stylesheet" href="styles.css">
         <link rel="stylesheet" href="base.css">
+        <link rel="stylesheet" href="header.css">
+        <link rel="stylesheet" href="order-summary.css">
+        <link rel="stylesheet" href="make-order.css">
     </head>
     <body>
         <header class="header">
-            <div class="header__band">
-                <div class="header__content">
-                    <nav class="header__nav">
-                        <div class="header__nav-left">
-                            <button class="header__back">
+            <div class="header-band">
+                <div class="header-content">
+                    <nav class="header-nav">
+                        <div class="header-nav-left">
+                            <a class="header-back">
                                 <span class="material-symbols-outlined">arrow_back</span>
                                 Volver al catálogo
-                            </button>
+                            </a>
                         </div>
                         <button class="text-button">Mis pedidos</button>
                     </nav>
@@ -24,56 +26,56 @@
 
         <main class="checkout">
             <section class="order-summary">
-                <img class="order-summary__image" src="https://placehold.co/64x64" alt="Ice Cream">
-                <div class="order-summary__info">
-                    <div class="order-summary__name">Ice Cream</div>
-                    <div class="order-summary__meta">Precio unitario $5,49 · Cantidad 42</div>
+                <img class="order-summary-image" src="https://placehold.co/64x64" alt="Ice Cream">
+                <div class="order-summary-info">
+                    <div class="order-summary-name">Ice Cream</div>
+                    <div class="order-summary-meta">Precio unitario $5,49 · Cantidad 42</div>
                 </div>
-                <div class="order-summary__total">
-                    <span class="order-summary__total-label">Total</span>
-                    <span class="order-summary__total-amount">$230,58</span>
+                <div class="order-summary-total">
+                    <span class="order-summary-total-label">Total</span>
+                    <span class="order-summary-total-amount">$230,58</span>
                 </div>
             </section>
 
             <section class="delivery">
-                <h2 class="delivery__title">Datos de entrega</h2>
-                <form class="delivery__form">
+                <h2 class="delivery-title">Datos de entrega</h2>
+                <form class="delivery-form">
                     <div class="field">
-                        <label class="field__label">Nombre y apellido</label>
-                        <input class="field__input" type="text" placeholder="Ej. Julieta Fernández">
+                        <label class="field-label">Nombre y apellido</label>
+                        <input class="field-input" type="text" placeholder="Ej. Julieta Fernández">
                     </div>
 
                     <div class="field">
-                        <label class="field__label">Email</label>
-                        <input class="field__input field__input--error" type="email" value="julieta.fernandez@correo">
-                        <span class="field__error">Ingresá un email válido</span>
+                        <label class="field-label">Email</label>
+                        <input class="field-input field-input-error" type="email" value="julieta.fernandez@correo">
+                        <span class="field-error">Ingresá un email válido</span>
                     </div>
 
                     <div class="field-row">
                         <div class="field">
-                            <label class="field__label">Teléfono</label>
-                            <input class="field__input" type="tel" placeholder="11 2345-6789">
+                            <label class="field-label">Teléfono</label>
+                            <input class="field-input" type="tel" placeholder="11 2345-6789">
                         </div>
                         <div class="field">
-                            <label class="field__label">Localidad</label>
-                            <input class="field__input" type="text" placeholder="Ej. Palermo, CABA">
+                            <label class="field-label">Localidad</label>
+                            <input class="field-input" type="text" placeholder="Ej. Palermo, CABA">
                         </div>
                     </div>
 
                     <div class="field">
-                        <label class="field__label">Dirección</label>
-                        <input class="field__input" type="text" placeholder="Calle y número">
+                        <label class="field-label">Dirección</label>
+                        <input class="field-input" type="text" placeholder="Calle y número">
                     </div>
 
                     <div class="field">
-                        <label class="field__label">Método de entrega</label>
-                        <select class="field__input">
+                        <label class="field-label">Método de entrega</label>
+                        <select class="field-input">
                             <option>Envío a domicilio</option>
                             <option>Retiro en sucursal</option>
                         </select>
                     </div>
 
-                    <div class="delivery__actions">
+                    <div class="delivery-actions">
                         <button type="button" class="secondary-button">Cancelar</button>
                         <button type="submit">Confirmar pedido</button>
                     </div>
