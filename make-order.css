@@ -1,0 +1,94 @@
+.checkout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 700px;
+    padding: 40px 20px;
+    gap: 25px;
+    box-sizing: border-box;
+}
+
+
+.delivery {
+    background-color: white;
+    width: 100%;
+    padding: 30px;
+    border-radius: var(--border-radius-default);
+    box-shadow: var(--shadow-card);
+    box-sizing: border-box;
+}
+
+
+.delivery-title {
+    margin-top: 0;
+    margin-bottom: 25px;
+    font-size: 1.4rem;
+}
+
+.delivery-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.field-input {
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-default);
+  background-color: white;
+  box-shadow: none;         
+  outline: none;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.field-input-error {
+  border-color: var(--error-color);
+  background-color: #fdecec;   
+}
+
+.field-error {
+  font-size: 0.8rem;
+  color: var(--error-color);
+}
+
+.field-row {
+  display: flex;
+  gap: 15px;
+}
+
+.field-row .field {
+  flex: 1; 
+}
+
+/* boton */
+
+.delivery-actions {
+    display: flex;
+    justify-content: flex-end; 
+    gap: 1rem;
+    margin-top: 20px;
+}
+
+.delivery-actions button {
+    padding: 12px 20px; 
+}
+
+.secondary-button {
+    background-color: white;
+    color: #666;
+    border: 1px solid #ccc;
+}
