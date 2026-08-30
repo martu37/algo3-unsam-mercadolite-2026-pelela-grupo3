@@ -12,8 +12,6 @@
 
 
 
-
-
 .order-summary-image {
     grid-area: img;
     width: 64px;
@@ -47,14 +45,14 @@
     color: var(--accent-color);
 }
 
-.view-details {
-    min-width: 130px;
-    width: 100%;
-}
 
+.badge-confirmed { grid-area: status; }
+.btn-view-details { grid-area: btn-view; }
+.btn-cancel { grid-area: btn-cancel; }
 
 
 
 @media (max-width: 375px){
 
 }
+
