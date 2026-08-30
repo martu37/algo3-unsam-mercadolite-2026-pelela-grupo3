@@ -10,10 +10,6 @@
     gap: 15px;
 }
 
-
-
-
-
 .order-summary-image {
     grid-area: img;
     width: 64px;
@@ -26,7 +22,6 @@
 .order-summary-id {
     grid-area: id;
 }
-
 
 .order-summary-name {
     grid-area: name;
@@ -46,13 +41,6 @@
     font-weight: bold;
     color: var(--accent-color);
 }
-
-.view-details {
-    min-width: 130px;
-    width: 100%;
-}
-
-
 
 
 @media (max-width: 375px){

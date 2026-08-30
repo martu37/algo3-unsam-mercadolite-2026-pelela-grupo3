@@ -86,14 +86,6 @@
     max-width: 450px;
 }
 
-.btn-explore {
-    padding: 16px 24px;
-    font-size: 1rem;
-    border-radius: var(--border-radius-default);
-    box-shadow: 0 6px 20px rgba(106, 90, 205, 0.35); 
-}
-
-
 @media (max-width: 375px){
     
 

@@ -73,15 +73,6 @@ p {
 
 }
 
-button {
-    padding: 8px;
-    font-weight: bold;
-    color: white;
-    border-radius: var(--border-radius-default);
-    background-color: var(--primary-color);
-    border: none;
-    cursor: pointer;
-}
 
 a {
     text-decoration: none;
@@ -123,14 +114,6 @@ input {
     margin: 0;
 }
 
-.text-button {
-    background-color: transparent;
-    color: black;
-    border: none;
-    font-weight: bold;
-    box-shadow: none;
-    font-size: 0.9em;
-}
 
 hr.divider {
     border: none;
