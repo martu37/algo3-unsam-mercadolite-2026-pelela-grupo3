@@ -41,6 +41,8 @@ ul, ol {
   --text-color: #333;
   --text-secondary: #929090;
   --error-color: #d93025;
+  --succesfull-color: #16a34a;
+  --neutral-color: white;
 }
 
 
@@ -150,6 +152,19 @@ hr.divider {
     padding: 0.5px;
 }
 
+/* precios/ratings */
 
+.product-price {
+    color: var(--accent-color);
+    font-weight: bold;
+    font-size: 1.3em;
+}
 
+.product-price.detail{
+    font-size: 1.8em;
+}
 
+.product-rating {
+    font-size: 0.9em;
+    color: var(--accent-color);
+}

@@ -94,21 +94,6 @@
     font-size: 1em;
 }
 
-.product-price {
-    color: var(--accent-color);
-    font-weight: bold;
-    font-size: 1.3em;
-}
-
-.product-price.detail{
-    font-size: 1.8em;
-}
-
-.product-rating {
-    font-size: 0.9em;
-    color: var(--accent-color);
-}
-
 .product-stock {
     font-size: 0.85em;
     color: gray;

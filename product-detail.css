@@ -113,7 +113,7 @@
     margin-top: 17px;
     align-items: center;
     gap: 6px;            
-    color: #16a34a;
+    color: var(--succesfull-color);
     font-size: 0.8em;
     font-weight: bold;
 }
@@ -149,7 +149,7 @@
     justify-content: space-around;
     width: 140px;
     padding: 6px 12px;
-    background-color: white;
+    background-color: var(--neutral-color);
     border-radius: var(--border-radius-default);
     gap: 10px;
     border: 1px solid var(--border-color);
