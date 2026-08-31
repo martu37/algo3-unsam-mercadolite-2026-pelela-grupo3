@@ -3,10 +3,11 @@
     <head>
         <link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
         <meta charset="UTF-8">
-        <link rel="stylesheet" href="reviews.css">
         <link rel="stylesheet" href="base.css">
+        <link rel="stylesheet" href="reviews.css">
         <link rel="stylesheet" href="header.css">
         <link rel="stylesheet" href="catalog.css">
+        <link rel="stylesheet" href="badges.css">
         <link rel="stylesheet" href="product-detail.css">
         <link rel="stylesheet" href="button.css">
     </head>
@@ -27,7 +28,7 @@
             </div>
         </header>
 
-<main class="product-detail">
+        <main class="product-detail">
             <section class="product-detail-container">
                 <article class="product-detail-media">
                     <div class="product-detail-image">
@@ -42,7 +43,7 @@
                 </article>
                 <article class="product-detail-info">
                     <span class="badge">Almacén</span>
-                    <h1 class="product-detail-title">Ice Cream</h1>
+                    <h1>Ice Cream</h1>
                     <div class="product-detail-container info">
                             <span class="product-rating">★★★☆☆</span> 
                             <span class="product-detail-rating-number">3.4</span>
@@ -65,21 +66,21 @@
                     <p class="product-detail-description">
                         Helado cremoso y delicioso, disponible en variedad de sabores para un antojo perfecto. Se conserva en frío y se elabora con ingredientes seleccionados.
                     </p>
-                    <div class="product-detail-quantity-section">
+                    <form class="product-detail-quantity-section">
                         <label class="quantity-label">Cantidad</label>
                         <div class="quantity-controls">
                             <button class="button-quantity">-</button>
-                            <span class="quantity-value">42</span>
+                            <input class="quantity-value" value="42" />
                             <button class="button-quantity">+</button>
                         </div>
                         <span class="quantity-hint">Pedido mínimo: 42 unidades</span>
-                    </div>
-                    <button class="btn-full-width">Hacer pedido</button>
+                        <button>Hacer pedido</button>
+                    </form>
                 </article>
             </section>
             <section class="reviews-section">
                 <hr class="divider">
-                <h2 class="reviews-title">Reseñas</h2>
+                <h2 class="h1">Reseñas</h2>
                 
                 <article class="reviews-container">
                     <div class="reviews-summary-box">

@@ -34,6 +34,7 @@ ul, ol {
   --primary-color: #4f46e5;
   --border-radius-default: 10px;
   --accent-color: #f59e0b;
+  --accent-bg: #fef3c7;
   --shadow-default: 0px 4px 12px lightgray;
   --shadow-card: 0 4px 15px rgba(0,0,0,0.05);
   --border-color: #eaeaea;
@@ -63,11 +64,17 @@ body {
 }
 
 h1 {
-
+  color: var(--text-color);
+  line-height: 2rem;
+  font-size: 1.5rem;
+  font-weight: bold;
 }
 
-h2 {
 
+h2, h3 {
+    color: var(--text-color);
+    font-size: 1.2rem;
+    line-height: 1.25rem;
 }
 
 p {
@@ -123,14 +130,6 @@ hr.divider {
     margin: 0.1rem 0.1rem;
 }
 
-.badge {
-    background-color: lavender;
-    color: var(--primary-color);
-    font-size: 0.75rem;
-    font-weight: bold;
-    padding: 0.25rem 0.6rem;
-    border-radius: 1,5rem;
-}
 
 .material-symbols-outlined {
     padding: 0.03px;

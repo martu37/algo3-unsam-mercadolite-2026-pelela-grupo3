@@ -1,23 +1,29 @@
 .order-summary {
-    display: flex;
+    display: grid;
+    grid-template-columns: auto 1fr auto auto;
     align-items: center;
-    justify-content: space-between;
-    background-color: white;
+    background-color: var(--neutral-color);
     width: 100%;
-    padding: 20px;
+    padding: 1.25rem;
     border-radius: var(--border-radius-default);
     box-shadow: var(--shadow-card);
     box-sizing: border-box;
-    gap: 15px;
+    gap: 0.25rem 1rem;
+
+    grid-template-areas:
+        "img id   status btn-view"
+        "img name .  btn-view" 
+        "img meta price  btn-cancel"; 
 }
+
+
 
 .order-summary-image {
     grid-area: img;
-    width: 64px;
-    height: 64px;
-    border-radius: 8px;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 0.8rem;
     object-fit: cover;
-    background-color: #f5f5f5;
 }
 
 .order-summary-id {
@@ -44,6 +50,13 @@
 }
 
 
+.badge { grid-area: status; }
+.btn-view-details { grid-area: btn-view; }
+.btn-cancel { grid-area: btn-cancel; }
+
+
+
 @media (max-width: 375px){
 
 }
+
