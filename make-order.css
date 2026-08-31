@@ -32,7 +32,6 @@
     gap: 15px;
 }
 
-
 .field {
   display: flex;
   flex-direction: column;
@@ -74,21 +73,9 @@
   flex: 1; 
 }
 
-/* boton */
-
 .delivery-actions {
     display: flex;
     justify-content: flex-end; 
     gap: 1rem;
     margin-top: 20px;
-}
-
-.delivery-actions button {
-    padding: 12px 20px; 
-}
-
-.secondary-button {
-    background-color: white;
-    color: #666;
-    border: 1px solid #ccc;
 }
