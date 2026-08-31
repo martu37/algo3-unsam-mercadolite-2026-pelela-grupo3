@@ -44,6 +44,7 @@ ul, ol {
   --error-color: #d93025;
   --succesfull-color: #16a34a;
   --neutral-color: white;
+  --neutral-color-100: black;
 }
 
 
@@ -80,15 +81,6 @@ p {
 
 }
 
-button {
-    padding: 0.5rem;
-    font-weight: bold;
-    color: white;
-    border-radius: var(--border-radius-default);
-    background-color: var(--primary-color);
-    border: none;
-    cursor: pointer;
-}
 
 a {
     text-decoration: none;
@@ -130,14 +122,6 @@ input {
     margin: 0;
 }
 
-.text-button {
-    background-color: transparent;
-    color: black;
-    border: none;
-    font-weight: bold;
-    box-shadow: none;
-    font-size: 0.9em;
-}
 
 hr.divider {
     border: none;

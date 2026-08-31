@@ -31,7 +31,6 @@
     grid-area: id;
 }
 
-
 .order-summary-name {
     grid-area: name;
     font-weight: bold;

@@ -18,6 +18,15 @@
     border-bottom: 1px solid var(--border-color);
 }
 
+.header-back {
+    display: flex;
+    align-items: center;
+    color: var(--primary-color);
+    font-size: 0.9em;
+    font-weight: bold;
+    gap: 4px;
+}
+
 .header-content {
     width: 100%;
     max-width: 1200px;
@@ -43,15 +52,6 @@
     display: flex;
     align-items: center;
     gap: 10px;     
-}
-
-.header-back {
-    display: flex;
-    align-items: center;
-    color: var(--primary-color);
-    font-size: 0.9em;
-    font-weight: bold;
-    gap: 4px;
 }
 
 .search-bar {

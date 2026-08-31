@@ -140,7 +140,6 @@
     align-items: center;
     justify-content: space-around;
     width: 140px;
-    padding: 6px 12px;
     background-color: var(--neutral-color);
     border-radius: var(--border-radius-default);
     gap: 10px;
@@ -148,14 +147,6 @@
     box-sizing: border-box;
 }
 
-.quantity-btn{
-    display: flex;
-    align-self: center;
-    font-size: 1.3rem;
-    background-color: transparent;
-    color: var(--primary-color);
-    font-weight: lighter;
-}
 .quantity-value {
     width: 3rem;
     border: none;
@@ -172,15 +163,4 @@
 .quantity-hint {
     font-size: 0.75rem;
     color: var(--text-secondary);
-}
-
-.btn--full-width{
-    width: 100%;
-    height: 30%;
-    box-shadow: var(--shadow-default);
-    display: flex;
-    padding: 1em;
-    justify-content: center;
-    align-items: center;
-    font-size: 0.9rem;
 }
