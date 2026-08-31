@@ -60,13 +60,17 @@
 
 .product-image {
     position: relative;
+    width: 13rem;
+    height: 10rem;
 }
 
 .product-image img {
-    height: 12rem;
+    max-height: 12rem;
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    display: block;
-}
+    object-position: center;
+}  
 
 .product-badge {
     position: absolute;
