@@ -1,6 +1,7 @@
 .order-summary {
     display: grid;
     grid-template-columns: auto 1fr auto auto;
+    grid-temmplate-rows:;
     align-items: center;
     background-color: var(--neutral-color);
     width: 100%;
@@ -12,7 +13,7 @@
 
     grid-template-areas:
         "img id   status btn-view"
-        "img name .  btn-view" 
+        "img name status  btn-view" 
         "img meta price  btn-cancel"; 
 }
 
@@ -44,8 +45,6 @@
 
 .order-summary-price {
     grid-area: price;
-    font-size: 1.5rem;
-    font-weight: bold;
     color: var(--accent-color);
 }
 
