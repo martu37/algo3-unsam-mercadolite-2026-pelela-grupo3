@@ -66,19 +66,32 @@ body {
 h1 {
   color: var(--text-color);
   line-height: 2rem;
-  font-size: 1.5rem;
+  font-size: 1.8rem;
   font-weight: bold;
 }
 
 
-h2, h3 {
+h2 {
     color: var(--text-color);
     font-size: 1.2rem;
     line-height: 1.25rem;
 }
 
-p {
+h3 {
+    font-size: 0.9rem;
+    font-weight: lighter;
+}
 
+h4 {
+    font-size: 0.9rem;
+    font-weight: lighter;
+    color: var(--text-secondary);
+}
+
+p {
+    color: var(--text-color);
+    line-height: 1.5;
+    font-size: 0.9rem;
 }
 
 
@@ -148,6 +161,5 @@ hr.divider {
 }
 
 .product-rating {
-    font-size: 0.9em;
     color: var(--accent-color);
 }
