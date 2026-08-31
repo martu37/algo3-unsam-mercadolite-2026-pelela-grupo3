@@ -1,7 +1,6 @@
 .order-summary {
     display: grid;
     grid-template-columns: auto 1fr auto auto;
-    grid-temmplate-rows:;
     align-items: center;
     background-color: var(--neutral-color);
     width: 100%;

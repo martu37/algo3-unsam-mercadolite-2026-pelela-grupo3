@@ -69,14 +69,6 @@
     align-items: center;
 }
 
-.product-detail-rating-number{
-    font-size: 0.8rem;
-}
-
-.product-detail-rating-text{
-    font-size: 0.8rem;
-    color: var(--text-secondary);
-}
 
 .product-detail-discount{
     width: 2.5rem;
@@ -104,21 +96,14 @@
 }
 .product-detail-stock{
     align-items: center;
-    gap: 6px;            
+    gap: 0.4rem;            
     color: var(--succesfull-color);
-    font-size: 0.9rem;
     font-weight: bold;
 }
 
 .product-detail-stock i {
     font-size: 0.8rem;
     line-height: 1;
-}
-
-.product-detail-description{
-    color: var(--text-color);
-    line-height: 1.5;
-    font-size: 0.9rem;
 }
 
 .product-detail-quantity-section {
