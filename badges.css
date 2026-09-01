@@ -1,11 +1,16 @@
 .badge {
-    background-color: lavender;
+    background-color: var(--bg-primary);
     color: var(--primary-color);
     font-size: 0.75rem;
     font-weight: bold;
     padding:  0.4rem;
     border-radius: 0.8rem;
     max-width:max-content;
+}
+
+.badge.discount {
+    background-color: var(--accent-bg);
+    color: var(--accent-color);
 }
 
 .status-confirmed {
