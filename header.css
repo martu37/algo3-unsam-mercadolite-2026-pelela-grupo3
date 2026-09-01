@@ -10,6 +10,10 @@
     border-bottom: 1px solid var(--border-color);
 }
 
+.header-nav-top {
+    display: contents;
+}
+
 .header-band {
     width: 100%;
     display: flex;
@@ -55,12 +59,17 @@
 
 .search-bar {
     flex: 1;
+    order: 0;
     max-width: 37.5rem;
     margin: 0 1.25rem;
     background-color: var(--bg-color);
     box-shadow: none;
     border-radius: 0.5rem;
     padding: 0.75rem 1.25rem;
+}
+
+.button-text {
+    order: 1;
 }
 
 @media (max-width: 375px) {
