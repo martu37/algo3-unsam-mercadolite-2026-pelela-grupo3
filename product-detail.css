@@ -120,7 +120,8 @@
     .product-detail-media,
     .product-detail-info,
     .product-detail-description,
-    .product-detail-quantity-section{
+    .product-detail-quantity-section,
+    .product-detail-stock{
         max-width: 18rem;
     }
 
@@ -129,18 +130,8 @@
         justify-content: flex-start;
     }
     
-    .product-code{
-        display: none;
-    }
-
-    .product-detail-stock {
-        gap: 1.5rem;
-        max-width: 18rem;
-    }
-    .current-stock{
-        display: none;
-    }
-
+    .product-code,
+    .current-stock,
     .reviews{
         display: none;
     }
