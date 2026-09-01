@@ -130,23 +130,8 @@
         justify-content: flex-start;
     }
     
-<<<<<<< HEAD
-    .product-code{
-        display: none;
-    }
-
-    .product-detail-stock {
-        gap: 1.5rem;
-        max-width: 18rem;
-    }
-    .current-stock{
-        display: none;
-    }
-    
-=======
     .product-code,
     .current-stock,
->>>>>>> 4f406a4d38d45d591ee5ab368cf10c476d33479c
     .reviews{
         display: none;
     }
