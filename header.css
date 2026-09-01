@@ -63,3 +63,14 @@
     border-radius: 8px;
     padding: 12px 20px;
 }
+
+@media (max-width: 375px) {
+  .header-back-extra {
+    display: none;
+  }
+
+  .button-text {
+    display: none;
+  }
+}
+
