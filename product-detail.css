@@ -120,7 +120,8 @@
     .product-detail-media,
     .product-detail-info,
     .product-detail-description,
-    .product-detail-quantity-section{
+    .product-detail-quantity-section,
+    .product-detail-stock{
         max-width: 18rem;
     }
 
@@ -129,6 +130,7 @@
         justify-content: flex-start;
     }
     
+<<<<<<< HEAD
     .product-code{
         display: none;
     }
@@ -140,7 +142,11 @@
     .current-stock{
         display: none;
     }
-
+    
+=======
+    .product-code,
+    .current-stock,
+>>>>>>> 4f406a4d38d45d591ee5ab368cf10c476d33479c
     .reviews{
         display: none;
     }

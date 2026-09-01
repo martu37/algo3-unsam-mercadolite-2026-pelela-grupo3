@@ -95,6 +95,13 @@
         background-color: var(--neutral-color);
     }
 
+    .header-band,
+    .header-back-extra,
+    .search-bar-my-orders,
+    .button-text {
+        display: none;
+    }
+
     .search-bar.search-bar-my-orders {
         display: none;
     }
