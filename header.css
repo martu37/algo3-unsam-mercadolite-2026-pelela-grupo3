@@ -99,3 +99,14 @@
     }
 
 }
+
+@media (max-width: 375px) {
+  .header-back-extra {
+    display: none;
+  }
+
+  .button-text {
+    display: none;
+  }
+}
+

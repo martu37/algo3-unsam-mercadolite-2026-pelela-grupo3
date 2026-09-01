@@ -19,6 +19,15 @@
         "img meta price btn-cancel"; 
 }
 
+.order-summary.secondary {
+    gap: 0 1rem;
+    grid-template-areas: 
+        "img . ."
+        "img name label"
+        "img meta price"
+        "img . price"
+        "img . .";
+}
 
 
 .order-summary-image {
@@ -42,9 +51,13 @@
 
 .order-summary-meta {
     grid-area: meta;
-    font-size: 0.85rem;
     color: gray;
     align-self: start;
+}
+
+.meta-short {
+    grid-area: meta;
+    display: none;
 }
 
 .order-summary-price {
@@ -55,6 +68,10 @@
     justify-self: center;
 }
 
+.order-summary-label {
+    grid-area: label;
+    justify-self: end;
+}
 
 .badge { 
     grid-area: status;
@@ -98,8 +115,20 @@
     .order-summary-image {
         align-self: center;
     }
+
     .order-summary-price {
         justify-self: start;
+    }
+    
+    .order-summary.secondary .order-summary-price {
+        justify-self: end;
+    }
+
+    .meta-full {
+        display: none;
+    }
+    .meta-short {
+        display: inline;
     }
 
 }
