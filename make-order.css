@@ -22,20 +22,20 @@
 
 .delivery-title {
     margin-top: 0;
-    margin-bottom: 25px;
+    margin-bottom: 1.8rem;
     font-size: 1.4rem;
 }
 
 .delivery-form {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 1rem;
 }
 
 .field {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
+  flex-direction: column; 
+  gap: 0.35rem;
 }
 
 .field-label {
