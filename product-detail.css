@@ -110,10 +110,6 @@
 }
 
 @media (width <= 375px){
-    .button-text {
-        display: none;
-    }
-
     .product-detail-container {
         flex-direction: column;
         width: 100%;
@@ -121,7 +117,10 @@
         padding: 1rem;
     }
 
-    .product-detail-media{
+    .product-detail-media,
+    .product-detail-info,
+    .product-detail-description,
+    .product-detail-quantity-section{
         max-width: 18rem;
     }
 
@@ -141,15 +140,7 @@
     .current-stock{
         display: none;
     }
-
-    .product-detail-description{
-        max-width: 18rem;
-    }
-
-    .product-detail-quantity-section{
-        max-width: 18rem;
-    }
-
+    
     .reviews{
         display: none;
     }
