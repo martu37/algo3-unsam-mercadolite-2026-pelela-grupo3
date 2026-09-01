@@ -94,9 +94,11 @@
         margin: 0.6rem 0 0 0;
         background-color: var(--neutral-color);
     }
-    .search-bar-my-orders {
+
+    .search-bar.search-bar-my-orders {
         display: none;
     }
+
     .header-band {
         border: none;
     }
