@@ -72,7 +72,7 @@
     order: 1;
 }
 
-@media (max-width: 375px) {
+@media (width <= 376px) {
     .header {
         background-color: var(--bg-color);
     }
@@ -94,14 +94,14 @@
         margin: 0.6rem 0 0 0;
         background-color: var(--neutral-color);
     }
+    .search-bar-my-orders {
+        display: none;
+    }
     .header-band {
         border: none;
     }
 
-}
-
-@media (max-width: 375px) {
-  .header-back-extra {
+    .header-back-extra {
     display: none;
   }
 
@@ -109,4 +109,3 @@
     display: none;
   }
 }
-
