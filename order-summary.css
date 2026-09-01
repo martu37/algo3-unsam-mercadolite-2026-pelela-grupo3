@@ -66,10 +66,10 @@
 
 
 
-@media (max-width: 376px){
+@media (max-width: 375px){
     .order-summary {
         display: grid;
-        grid-template-columns: auto auto 1fr auto;
+        grid-template-columns: auto auto 1fr;
         align-items: center;
         background-color: var(--neutral-color);
         width: 100%;
@@ -79,11 +79,11 @@
         box-sizing: border-box;
         gap: 0.5rem 1rem;
         grid-template-areas:
-            "id id status status"
-            "img name name ."
-            "img meta meta ."
-            "img price price price"
-            "btn-cancel btn-cancel btn-view btn-view";
+            "id id status"
+            "img name name"
+            "img meta meta"
+            "img price price"
+            "btn-cancel btn-cancel btn-view";
     }
 
     .order-summary-id {

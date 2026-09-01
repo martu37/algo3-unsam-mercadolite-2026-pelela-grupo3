@@ -32,6 +32,7 @@ ul, ol {
 
 :root {
   --primary-color: #4f46e5;
+  --bg-primary: lavender;
   --border-radius-default: 10px;
   --accent-color: #f59e0b;
   --accent-bg: #fef3c7;
@@ -64,10 +65,10 @@ body {
 }
 
 h1 {
-  color: var(--text-color);
-  line-height: 2rem;
-  font-size: 1.8rem;
-  font-weight: bold;
+    color: var(--text-color);
+    line-height: 2rem;
+    font-size: 1.8rem;
+    font-weight: bold;
 }
 
 
@@ -78,20 +79,34 @@ h2 {
 }
 
 h3 {
-    font-size: 0.9rem;
-    font-weight: lighter;
+    font-size: 1.3rem;
+    color: var(--accent-color);
+    font-weight: bold;
 }
 
 h4 {
     font-size: 0.9rem;
+    font-weight: lighter;
+}
+
+h5 {
+    font-size: 0.8rem;
     font-weight: lighter;
     color: var(--text-secondary);
 }
 
 p {
     color: var(--text-color);
-    line-height: 1.5;
     font-size: 0.9rem;
+    line-height: 1.65;
+    letter-spacing: 0.02rem;
+    font-weight: lighter;
+}
+
+label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-secondary);
 }
 
 
@@ -125,7 +140,7 @@ input {
 }
 
 .title{
-    font-size: 1.2em;
+    font-size: 2rem;
     font-weight: bold;
 }
 
@@ -135,11 +150,15 @@ input {
     margin: 0;
 }
 
-
-hr.divider {
+hr{
     border: none;
     border-top: 1px solid var(--border-color);
     width: 100%;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+hr.divider {
     margin: 0.1rem 0.1rem;
 }
 
@@ -154,10 +173,6 @@ hr.divider {
     color: var(--accent-color);
     font-weight: bold;
     font-size: 1.3em;
-}
-
-.product-price.detail{
-    font-size: 1.8em;
 }
 
 .product-rating {
