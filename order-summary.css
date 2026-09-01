@@ -115,20 +115,20 @@
     .order-summary-image {
         align-self: center;
     }
+
     .order-summary-price {
         justify-self: start;
     }
     
+    .order-summary.secondary .order-summary-price {
+        justify-self: end;
+    }
+
     .meta-full {
         display: none;
     }
     .meta-short {
         display: inline;
-    }
-
-    .order-summary-label {
-        justify-self: end;
-        align-self: flex-end ;
     }
 
 }
