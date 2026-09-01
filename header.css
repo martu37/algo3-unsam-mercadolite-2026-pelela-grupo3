@@ -73,9 +73,6 @@
 }
 
 @media (width <= 376px) {
-    .header {
-        background-color: var(--bg-color);
-    }
     .header-nav {
         flex-wrap: wrap;
     }
