@@ -1,0 +1,69 @@
+.my-orders {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 43rem;
+    padding: 2.5rem 0;
+    width: 100%;
+    gap: 1.5rem;
+    box-sizing: border-box;
+}
+
+.my-orders-header {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    width: 100%;
+}
+
+.my-orders-count {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.order-summary-id {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.order-summary-total-amount {
+    font-size: 1.2rem;
+    font-weight: 43rem;
+    color: var(--accent-color);
+    margin: 0.2rem;
+}
+
+/* -----------------------------------------------------------------------------
+    empty state */
+
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    text-align: center;
+    padding: 3.75rem 1.25rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.empty-state-illustration {
+    width: 10rem;
+    height: 10rem;
+    background-color: var(--bg-color);
+    border-radius: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    background-image: repeating-linear-gradient(45deg, #e7e8eb, #e7e8eb 10px, #d6d9db 10px, #d6d9db 20px);
+}
+
+
+@media (max-width: 375px){
+    
+
+}
+

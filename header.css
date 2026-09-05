@@ -1,0 +1,108 @@
+/* --------------------------------------------------------------------------------------------------------
+    header (nav + filters band) */
+
+.header {
+    width: 100%;
+    background-color: var(--neutral-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.header-nav-top {
+    display: contents;
+}
+
+.header-band {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.header-back {
+    display: flex;
+    align-items: center;
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 0.9rem;
+    gap: 0.25rem;
+}
+
+.header-content {
+    width: 100%;
+    max-width: 75rem;
+    display: flex;
+    flex-direction: column;
+    padding: 0 1.25rem;
+    box-sizing: border-box;
+}
+
+.header-nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 75rem;
+    padding: 0.6rem 0;
+    box-sizing: border-box;
+    background-color: transparent;
+}
+
+.header-nav-left {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;     
+}
+
+.search-bar {
+    flex: 1;
+    order: 0;
+    max-width: 37.5rem;
+    margin: 0 1.25rem;
+    background-color: var(--bg-color);
+    box-shadow: none;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1.25rem;
+}
+
+.button-text {
+    order: 1;
+}
+
+@media (width <= 376px) {
+    .header-nav {
+        flex-wrap: wrap;
+    }
+    .header-nav-top {
+        display: flex;                      
+        justify-content: flex-start;
+        gap: 1rem;
+        align-items: center;
+        width: 100%;
+        background-color: var(--neutral-color);  
+        border-bottom: 1px solid var(--border-color);
+        padding: 0.6rem 0;              
+    }
+    .search-bar {
+        flex-basis: 100%;
+        margin: 0.6rem 0 0 0;
+        background-color: var(--neutral-color);
+    }
+    .search-bar-my-orders,
+    .header-back-extra,
+    .button-text {
+        display: none;
+    }
+
+    .search-bar.search-bar-my-orders {
+        display: none;
+    }
+
+    .header-band {
+        border: none;
+    }
+
+}

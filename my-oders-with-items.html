@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="base.css">
+        <link rel="stylesheet" href="my-orders.css">
+        <link rel="stylesheet" href="header.css">
+        <link rel="stylesheet" href="order-summary.css">
+        <link rel="stylesheet" href="badges.css">
+        <link rel="stylesheet" href="button.css">
+        
+    </head>
+    <body>
+        <header class="header">
+            <div class="header-band">
+                <div class="header-content">
+                    <nav class="header-nav">
+                        <a class="header-nav-left">
+                            <span class="logo">M</span>
+                            <h2>MercadoLite</h2>
+                        </a>
+                        
+                        <input class="search-bar search-bar-my-orders" type="text" placeholder="⌕ Buscar productos">
+                        
+                        <button class="button-text">Mis pedidos</button>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <main class="my-orders">
+            <div class="my-orders-header">
+                <h1>Mis pedidos</h1>
+                <span class="my-orders-count">2 pedidos</span>
+            </div>
+
+            <article class="order-summary">
+                <img class="order-summary-image" src="images/productos/ice-cream.png" alt="Ice Cream">
+                <span class="order-summary-id">Pedido #1042</span>
+                <h2 class="order-summary-name">Ice Cream</h2>
+                <span class="order-summary-meta">Cantidad 42 - 30 jun 2026</span>
+                <span class="badge status-confirmed">Confirmado</span>
+                <span class="order-summary-price">$230,58</span>
+                <button class="button-view-details">Ver detalle</button>
+                <button class="button-cancel">Cancelar</button>
+            </article>
+
+            <article class="order-summary">
+                <img class="order-summary-image" src="images/productos/juice.png" alt="Ice Cream">
+                <span class="order-summary-id">Pedido #1039</span>
+                <span class="order-summary-name">Juice</span>
+                <span class="order-summary-meta">Cantidad 25 - 27 jun 2026</span>
+                <span class="badge status-pending">Pendiente</span>
+                <span class="order-summary-price">$99,75</span>
+                <button class="button-view-details">Ver detalle</button>
+                <button class="button-cancel">Cancelar</button>
+            </article>
+        </main>
+    </body>
+</html>

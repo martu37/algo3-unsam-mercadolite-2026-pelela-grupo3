@@ -1,0 +1,63 @@
+button {
+    padding: 0.8rem;
+    font-weight: bold;
+    color: var(--neutral-color);
+    border-radius: var(--border-radius-default);
+    background-color: var(--primary-color);
+    box-shadow: var(--shadow-default);
+    border: none;
+    cursor: pointer;
+}
+
+.button-secondary {
+    background-color: var(--neutral-color);
+    color: var(--text-secondary);
+    border: 1px solid;
+}
+
+.button-text {
+    background-color: transparent;
+    color: var(--neutral-color-100);
+    border: none;
+    font-weight: bold;
+    box-shadow: none;
+    font-size: 0.9rem;
+}
+
+.button-wide {
+    padding: 1rem 1.5rem;
+}
+
+.button-cancel {
+    color: var(--error-color);
+    background-color: transparent;
+}
+
+.button-pagination {
+    background-color: var(--neutral-color);
+    color: var(--primary-color);
+    border: 1px solid var(--border-color);
+    padding: 0 1rem;
+    height: 2.2rem;
+    border-radius: var(--border-radius-default);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    box-shadow: none;
+}
+
+.button-pagination.disabled {
+    color: var(--text-secondary);
+    cursor: default;
+}
+
+.button-quantity{
+    display: flex;
+    align-self: center;
+    font-size: 1.3rem;
+    background-color: transparent;
+    color: var(--primary-color);
+    box-shadow: none;
+    font-weight: lighter;
+}
