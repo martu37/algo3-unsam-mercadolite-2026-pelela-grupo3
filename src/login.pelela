@@ -1,0 +1,25 @@
+<div class= "login">
+  <h1>Bienvenido a MercadoLite</h1>
+  <h4>Ingresá tu nombre para empezar a comprar.</h4>
+  
+  <pelela view-model="Login">
+    <body class="page--center">
+        <div class="login">
+            <div class="login-header">
+                <div class="logo">M</div>
+            </div>
+            <form class="login-form">
+                <label class="login-form-label">
+                    Decinos tu nombre
+                    <input type="text" placeholder="Ej: Julieta Fernández">
+                </label>
+                <button>Ingresar</button>
+            </form>
+        </div>
+    </body>
+
+  </pelela>
+
+</div>
+
+

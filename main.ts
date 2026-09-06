@@ -1,7 +1,7 @@
 import './styles.css'
 import { router } from 'pelelajs'
-import 'virtual:pelela-auto-register'
 import { routes } from './routes'
+import 'virtual:pelela-auto-register'
 
 const root = document.getElementById('app') ?? document.body
 router.start(root, routes)
