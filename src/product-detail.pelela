@@ -1,21 +1,6 @@
 <pelela view-model="ProductDetail">
   <div>
-        <header class="header">
-            <div class="header-band">
-                <div class="header-content">
-                    <nav class="header-nav">
-                        <div class="header-nav-left">
-                            <a class="header-back">
-                                <span class="material-symbols-outlined">arrow_back</span>
-                                Volver
-                                <span class="header-back-extra"> al catálogo</span>
-                            </a>
-                        </div>
-                        <a class="button-text">Mis pedidos</a>
-                    </nav>
-                </div>
-            </div>
-        </header>
+        <nav-bar prop-variant="navBarVariant"></nav-bar>
 
         <main class="product-detail">
             <section class="product-detail-container">
