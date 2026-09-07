@@ -1,0 +1,18 @@
+<component view-model="Header">
+  <header class="header">
+            <div class="header-band">
+                <div class="header-content">
+                    <nav class="header-nav">
+                        <div class="header-nav-top">
+                            <a class="header-nav-left">
+                                <span class="logo">M</span>
+                                <h2>MercadoLite</h2>
+                            </a>
+                            <a class="button-text">Mis pedidos</a>
+                        </div>
+                        <input class="search-bar" type="text" placeholder="⌕ Buscar productos">
+                    </nav>
+                </div>
+            </div>
+        </header>
+</component>

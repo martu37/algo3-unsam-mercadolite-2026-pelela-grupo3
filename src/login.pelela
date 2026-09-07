@@ -6,13 +6,13 @@
         <h1>Bienvenido a MercadoLite</h1>
         <h4>Ingresá tu nombre para empezar a comprar.</h4>
       </div>
-      <form class="login-form">
+      <div class="login-form">
         <label class="login-form-label">
           Decinos tu nombre
-          <input type="text" placeholder="Ej: Julieta Fernández">
+          <input type="text" placeholder="Ej: Julieta Fernández" bind-value="nuevoUsuarioNombre">
         </label>
-        <button>Ingresar</button>
-      </form>
+        <button click="ingresarUsuario">Ingresar</button>
+      </div>
     </div>
   </div>
 </pelela>

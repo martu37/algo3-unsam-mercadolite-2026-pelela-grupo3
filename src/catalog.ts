@@ -1,3 +1,5 @@
 export class Catalog {
-  // Add your properties and methods here
+  usuario = {
+    nombre: localStorage.getItem('nombreUsuario') ?? ''
+  }
 }
