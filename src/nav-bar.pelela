@@ -1,0 +1,4 @@
+<pelela view-model="NavBar">
+  <h1>NavBar Component</h1>
+  <!-- Add your template here -->
+</pelela>
