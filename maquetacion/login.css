@@ -1,8 +1,8 @@
 .page--center {
+    display: flex;
     justify-content: center;
     padding: 1.25rem;
 }
-
 
 .login {
     display: flex;
@@ -35,7 +35,7 @@
     font-size: 0.8em;
     align-self: flex-start;
     font-weight: bold;
-
+    
 }
 
 .login-form-label input {
@@ -43,6 +43,7 @@
     min-width: 100%;
     margin: 0.5em 0;
 }
+    
 
 @media (max-width: 375px) {
     .login {

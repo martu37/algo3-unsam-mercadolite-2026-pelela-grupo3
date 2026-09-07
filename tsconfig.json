@@ -9,6 +9,5 @@
     "skipLibCheck": true,
     "types": ["vitest"]
   },
-  "include": ["**/*.ts", "**/*.d.ts", "src", "main.ts"],
-  "extends": "../../tsconfig.base.json"
+  "include": ["**/*.ts", "**/*.d.ts"]
 }
