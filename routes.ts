@@ -1,7 +1,8 @@
 import type { RouteDefinition } from 'pelelajs'
-import { Login } from './src/login'
+import { ProductDetail } from './src/product-detail'
 
 export const routes: RouteDefinition[] = [
-  { path: '/', component: Login },
-  { path: '*', component: Login },
+  { path: '/', component: ProductDetail },
+  { path: '/products/:id', component: ProductDetail },
+  { path: '*', component: ProductDetail },
 ]
