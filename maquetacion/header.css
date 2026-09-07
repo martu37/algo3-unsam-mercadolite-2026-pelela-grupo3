@@ -32,7 +32,6 @@
 
 .header-content {
     width: 100%;
-    max-width: 75rem;
     display: flex;
     flex-direction: column;
     padding: 0 1.25rem;
@@ -45,7 +44,6 @@
     justify-content: space-between;
     align-items: center;
     width: 100%;
-    max-width: 75rem;
     padding: 0.6rem 0;
     box-sizing: border-box;
     background-color: transparent;
