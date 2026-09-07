@@ -1,6 +1,8 @@
 .page--center {
     display: flex;
     justify-content: center;
+    align-items: center;
+    flex: 1;
     padding: 1.25rem;
 }
 
@@ -8,7 +10,6 @@
     display: flex;
     justify-content: center;
     flex-direction: column;
-    align-self: center;
     width: 21em;
     min-height: 21em;
     background-color: white;

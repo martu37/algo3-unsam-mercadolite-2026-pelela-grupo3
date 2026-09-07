@@ -64,6 +64,17 @@ body {
     background-color: var(--bg-color);
 }
 
+#app {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+}
+
+pelela {
+    display: contents;
+}
+
 h1 {
     color: var(--text-color);
     line-height: 2rem;
