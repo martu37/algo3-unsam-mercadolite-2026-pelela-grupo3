@@ -1,5 +1,5 @@
 <pelela view-model="ProductDetail">
-  <body>
+  <div>
         <header class="header">
             <div class="header-band">
                 <div class="header-content">
@@ -17,57 +17,54 @@
             </div>
         </header>
 
-        <main class="product-detail" if="loading">
-            <h3>Cargando producto...</h3>
-        </main>
-
-        <main class="product-detail" if="hasError">
-            <h3 bind-content="errorMessage"></h3>
-        </main>
-
-        <main class="product-detail" if="loaded">
+        <main class="product-detail">
             <section class="product-detail-container">
                 <article class="product-detail-media">
                     <div class="product-detail-image">
-                        <img bind-src="selectedImage" bind-alt="product.title">
+                        <img src="images/productos/ice-cream.png" alt="Ice Cream">
                     </div>
                     <div class="carrousel">
-                        <img class="carrousel-item" for-each="image of images" bind-src="image.url" bind-alt="product.title" bind-class="image.cssClass" click="selectImage">
+                        <img class="carrousel-item carrousel-item--active" src="images/productos/ice-cream.png" alt="Ice Cream">
+                        <img class="carrousel-item" src="images/productos/ice-cream-2.png" alt="Ice Cream 2">
+                        <img class="carrousel-item" src="images/productos/ice-cream-3.png" alt="Ice Cream 3">
+                        <img class="carrousel-item" src="images/productos/ice-cream-4.png" alt="Ice Cream 4">
                     </div>
                 </article>
                 <article class="product-detail-info">
-                    <span class="badge" bind-content="product.category"></span>
-                    <h1 bind-content="product.title"></h1>
+                    <span class="badge">Almacén</span>
+                    <h1>Ice Cream</h1>
                     <div class="product-detail-container info">
-                            <h3 bind-content="product.stars"></h3>
-                            <h5 bind-content="product.formattedRating"></h5>
-                            <h5 bind-content="product.reviewsCountLabel"></h5>
+                            <h3>★★★☆☆</h3> 
+                            <h5>3.4</h5>
+                            <h5>· 3 reseñas</h5>
                     </div>
                     <div class="product-detail-container info">
-                        <h3 style="font-size: 1.8rem;" bind-content="product.formattedPrice"></h3>
-                        <h5 class="badge discount" bind-content="product.discountLabel"></h5>
-                        <h5 class="product-detail-old-price" bind-content="product.formattedListPrice"></h5>
+                        <h3 style="font-size: 1.8rem;">$5,49</h3>
+                        <h5 class="badge discount">-9%</h5>
+                        <h5 class="product-detail-old-price">$6,01</h5>
                     </div>
                     <h5 class="product-detail-container info spaced">
-                        <span class="product-code" bind-content="product.skuLabel"></span>
-                        <span bind-content="product.shippingInformation"></span>
-                        <span bind-content="product.returnPolicy"></span>
+                        <span class="product-code">SKU: GRO-BRD-CRE-028</span>
+                        <span>Llega en 2 semanas</span>
+                        <span>Sin devoluciones</span>
                     </h5>
-                    <h4 class="product-detail-stock" bind-class="stockCssClass">
+                    <h4 class="product-detail-stock">
                         <i class="ph-fill ph-circle"></i>
-                        <span bind-content="stockStatus"></span>
-                        <span class="current-stock" bind-content="product.stockLabel"></span>
+                        <span>En stock</span>
+                        <span class="current-stock">— 27 disponibles</span>
                     </h4>
-                        <div class="product-detail-description"><p bind-content="product.description"></p></div>
+                        <div class="product-detail-description"><p>
+                            Helado cremoso y delicioso, disponible en variedad de sabores para un antojo perfecto. Se conserva en frío y se elabora con ingredientes seleccionados.
+                        </p></div>
                     <form class="product-detail-quantity-section">
                         <label class="quantity-label">Cantidad</label>
                         <div class="quantity-controls">
-                            <button type="button" class="button-quantity" click="decreaseQuantity" bind-enabled="canDecrease">-</button>
-                            <input class="quantity-value" bind-value="quantity" />
-                            <button type="button" class="button-quantity" click="increaseQuantity">+</button>
+                            <button class="button-quantity">-</button>
+                            <input class="quantity-value" value="42" />
+                            <button class="button-quantity">+</button>
                         </div>
-                        <h5 bind-content="product.minimumOrderLabel"></h5>
-                        <button bind-enabled="canOrder">Hacer pedido</button>
+                        <h5>Pedido mínimo: 42 unidades</h5>
+                        <button>Hacer pedido</button>
                     </form>
                 </article>
             </section>
@@ -76,26 +73,26 @@
                 <h2>Reseñas</h2>
                 <div class="reviews-container">
                     <div class="reviews-summary-box">
-                        <span class="title" bind-content="product.formattedRating"></span>
-                        <h3 style="font-size: 0.9rem;" bind-content="product.stars"></h3>
-                        <h5 bind-content="product.reviewsLabel"></h5>
+                        <span class="title">3.4</span>
+                        <h3 style="font-size: 0.9rem;">★★★☆☆</h3>
+                        <h5>3 reseñas</h5>
                     </div>
 
                     <div class="reviews-list">
-                        <article class="review-card" for-each="review of product.reviews">
+                        <article class="review-card">
                             <div class="review-card-header">
                                 <div class="review-card-user-info">
-                                    <h4 class="avatar" bind-content="review.initial"></h4>
-                                    <h4 bind-content="review.reviewerName"></h4>
+                                    <h4 class="avatar">E</h4>
+                                    <h4> Elijah Cruz</h4>
                                 </div>
-                                <h5 bind-content="review.formattedDate"></h5>
+                                <h5>30 abr 2025</h5>
                             </div>
-                            <h3 style="font-size: 0.9rem;" bind-content="review.stars"></h3>
-                            <p bind-content="review.comment"></p>
+                            <h3 style="font-size: 0.9rem;">★★★★★</h3>
+                            <p>Very pleased!</p>
                         </article>
                     </div>
                 </div>
             </section>
         </main>
-    </body>
+    </div>
 </pelela>
