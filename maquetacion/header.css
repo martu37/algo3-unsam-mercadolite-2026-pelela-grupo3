@@ -72,6 +72,18 @@
     order: 1;
 }
 
+.header .only-secondary {
+    display: none;
+}
+
+.header.header--secondary .only-primary {
+    display: none;
+}
+
+.header.header--secondary .only-secondary {
+    display: flex;
+}
+
 @media (width <= 376px) {
     .header-nav {
         flex-wrap: wrap;

@@ -1,42 +1,29 @@
 <pelela view-model="Catalog">
- <body>
-        <header class="header">
-            <div class="header-band">
-                <div class="header-content">
-                    <nav class="header-nav">
-                        <div class="header-nav-top">
-                            <a class="header-nav-left">
-                                <span class="logo">M</span>
-                                <h2>MercadoLite</h2>
-                            </a>
-                            <a class="button-text">Mis pedidos</a>
-                        </div>
-                        <input class="search-bar" type="text" placeholder="⌕ Buscar productos">
-                    </nav>
-                </div>
-            </div>
+    <body>
 
-            <div class="header-band">
-                <div class="header-content">
-                    <div class="filters">
-                        <div class="filters-group">
-                            <select class="filters-select">
-                                <option value="" disabled selected hidden>Categoría</option>
-                                <option value="Cat1">Almacén</option>
-                                <option value="Cat2">Bebidas</option>
-                                <option value="Cat3">Frescos</option>
-                            </select>
-                            <select class="filters-select">
-                                <option value="" disabled selected hidden>Ordenar por: precio</option>
-                                <option value="highToLow">Mayor a menor</option>
-                                <option value="lowToHigh">Menor a mayor</option>
-                            </select>
-                        </div>
-                        <h5 class="filters-count">8 productos</h5>
+        <nav-bar prop-variant="navBarVariant"></nav-bar>
+        
+        <div class="header-band">
+            <div class="header-content">
+                <div class="filters">
+                    <div class="filters-group">
+                        <select class="filters-select">
+                            <option value="" disabled selected hidden>Categoría</option>
+                            <option value="Cat1">Almacén</option>
+                            <option value="Cat2">Bebidas</option>
+                            <option value="Cat3">Frescos</option>
+                        </select>
+                        <select class="filters-select">
+                            <option value="" disabled selected hidden>Ordenar por: precio</option>
+                            <option value="highToLow">Mayor a menor</option>
+                            <option value="lowToHigh">Menor a mayor</option>
+                        </select>
                     </div>
+                    <h5 class="filters-count">8 productos</h5>
                 </div>
             </div>
-        </header>
+        </div>
+        
 
         <main class="catalog">
             <section class="catalog-container">
