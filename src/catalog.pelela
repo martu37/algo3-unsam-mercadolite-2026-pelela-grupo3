@@ -1,126 +1,23 @@
 <pelela view-model="Catalog">
     <body>
 
-        <nav-bar prop-variant="navBarVariant"></nav-bar>
-        
-        <div class="header-band">
-            <div class="header-content">
-                <div class="filters">
-                    <div class="filters-group">
-                        <select class="filters-select">
-                            <option value="" disabled selected hidden>Categoría</option>
-                            <option value="Cat1">Almacén</option>
-                            <option value="Cat2">Bebidas</option>
-                            <option value="Cat3">Frescos</option>
-                        </select>
-                        <select class="filters-select">
-                            <option value="" disabled selected hidden>Ordenar por: precio</option>
-                            <option value="highToLow">Mayor a menor</option>
-                            <option value="lowToHigh">Menor a mayor</option>
-                        </select>
-                    </div>
-                    <h5 class="filters-count">8 productos</h5>
-                </div>
-            </div>
-        </div>
-        
+        <nav-bar prop-variant="navBarVariant"></nav-bar>      
 
         <main class="catalog">
+            <h3 if="loading">Cargando productos...</h3>
+            <h3 if="hasError" bind-content="errorMessage"></h3>
+            <h3 if="isEmpty">No encontramos productos.</h3>
             <section class="catalog-container">
-                <article class="product">
+                <article for-each="product of products" class="product" click="viewProduct">
                     <div class="product-image">
-                        <span class="badge product-badge">Almacén</span>
-                        <img src="images/productos/ice-cream.png" alt="Ice Cream">
+                        <span class="badge product-badge" bind-content="product.category"></span>
+                        <img bind-src="product.mainImage" bind-alt="product.title"/>
                     </div>
                     <div class="product-info">
-                        <h2>Ice Cream</h2>
-                        <h3>$5,49</h3>
-                        <h4 class="product-rating">★★★☆☆ 3.4</h4>
-                        <h5>27 disponibles</h5>
-                    </div>
-                </article>
-                <article class="product">
-                    <div class="product-image">
-                        <span class="badge product-badge">Almacén</span>
-                        <img src="images/productos/juice.png" alt="Juice">
-                    </div>
-                    <div class="product-info">
-                        <h2>Juice</h2>
-                        <h3>$3,99</h3>
-                        <h4 class="product-rating">★★★★☆ 3.9</h4>
-                        <h5 class="product-stock">50 disponibles</h5>
-                    </div>
-                </article>
-                <article class="product">
-                    <div class="product-image">
-                        <span class="badge product-badge">Almacén</span>
-                        <img src="images/productos/apple.png" alt="Apple">
-                    </div>
-                    <div class="product-info">
-                        <h2>Apple</h2>
-                        <h3>$1.99</h3>
-                        <h4 class="product-rating">★★★★☆ 4.2</h4>
-                        <h5>9 disponibles</h5>
-                    </div>
-                </article>
-                <article class="product">
-                    <div class="product-image">
-                        <span class="badge product-badge">Almacén</span>
-                        <img src="images/productos/milk.png" alt="Milk">
-                    </div>
-                    <div class="product-info">
-                        <h2>Milk</h2>
-                        <h3>$2,49</h3>
-                        <h4 class="product-rating">★★★☆☆ 3.4</h4>
-                        <h5>24 disponibles</h5>
-                    </div>
-                </article>
-                <article class="product">
-                    <div class="product-image">
-                        <span class="badge product-badge">Almacén</span>
-                        <img src="images/productos/honey.png" alt="Honey Jar">
-                    </div>
-                    <div class="product-info">
-                        <h2>Honey Jar</h2>
-                        <h3>$6,99</h3>
-                        <h4 class="product-rating">★★★★★ 4.7</h4>
-                        <h5>34 disponibles</h5>
-                    </div>
-                </article>
-                <article class="product">
-                    <div class="product-image">
-                        <span class="badge product-badge">Almacén</span>
-                        <img src="images/productos/rice.png" alt="Rice">
-                    </div>
-                    <div class="product-info">
-                        <h2>Rice</h2>
-                        <h3>$4,49</h3>
-                        <h4 class="product-rating">★★★★☆ 4.4</h4>
-                        <h5>62 disponibles</h5>
-                    </div>
-                </article>
-                <article class="product">
-                    <div class="product-image">
-                        <span class="badge product-badge">Almacén</span>
-                        <img src="images/productos/strawberry.png" alt="Strawberry">
-                    </div>
-                    <div class="product-info">
-                        <h2>Strawberry</h2>
-                        <h3>$3,49</h3>
-                        <h4 class="product-rating">★★★★☆ 4.1</h4>
-                        <h5>¡Últimas 3 unidades!</h5>
-                    </div>
-                </article>
-                <article class="product">
-                    <div class="product-image">
-                        <span class="badge product-badge">Almacén</span>
-                        <img src="images/productos/coffee.png" alt="Nescafe Coffee">
-                    </div>
-                    <div class="product-info">
-                        <h2>Nescafe Coffee</h2>
-                        <h3>$8,99</h3>
-                        <h4 class="product-rating">★★★★★ 4.8</h4>
-                        <h5>15 disponibles</h5>
+                        <h2 bind-content="product.title"></h2>
+                        <h3 bind-content="product.formattedPrice"></h3>
+                        <h4 class="product-rating" bind-content="product.rating"></h4>
+                        <h5 bind-content="product.stock""></h5>
                     </div>
                 </article>
             </section>

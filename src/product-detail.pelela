@@ -1,83 +1,57 @@
 <pelela view-model="ProductDetail">
-  <div>
-        <nav-bar prop-variant="navBarVariant"></nav-bar>
 
-        <main class="product-detail">
-            <section class="product-detail-container">
-                <article class="product-detail-media">
-                    <div class="product-detail-image">
-                        <img src="images/productos/ice-cream.png" alt="Ice Cream">
-                    </div>
-                    <div class="carrousel">
-                        <img class="carrousel-item carrousel-item--active" src="images/productos/ice-cream.png" alt="Ice Cream">
-                        <img class="carrousel-item" src="images/productos/ice-cream-2.png" alt="Ice Cream 2">
-                        <img class="carrousel-item" src="images/productos/ice-cream-3.png" alt="Ice Cream 3">
-                        <img class="carrousel-item" src="images/productos/ice-cream-4.png" alt="Ice Cream 4">
-                    </div>
-                </article>
-                <article class="product-detail-info">
-                    <span class="badge">Almacén</span>
-                    <h1>Ice Cream</h1>
-                    <div class="product-detail-container info">
-                            <h3>★★★☆☆</h3> 
-                            <h5>3.4</h5>
-                            <h5>· 3 reseñas</h5>
-                    </div>
-                    <div class="product-detail-container info">
-                        <h3 style="font-size: 1.8rem;">$5,49</h3>
-                        <h5 class="badge discount">-9%</h5>
-                        <h5 class="product-detail-old-price">$6,01</h5>
-                    </div>
-                    <h5 class="product-detail-container info spaced">
-                        <span class="product-code">SKU: GRO-BRD-CRE-028</span>
-                        <span>Llega en 2 semanas</span>
-                        <span>Sin devoluciones</span>
-                    </h5>
-                    <h4 class="product-detail-stock">
-                        <i class="ph-fill ph-circle"></i>
-                        <span>En stock</span>
-                        <span class="current-stock">— 27 disponibles</span>
-                    </h4>
-                        <div class="product-detail-description"><p>
-                            Helado cremoso y delicioso, disponible en variedad de sabores para un antojo perfecto. Se conserva en frío y se elabora con ingredientes seleccionados.
-                        </p></div>
-                    <form class="product-detail-quantity-section">
-                        <label class="quantity-label">Cantidad</label>
-                        <div class="quantity-controls">
-                            <button class="button-quantity">-</button>
-                            <input class="quantity-value" value="42" />
-                            <button class="button-quantity">+</button>
-                        </div>
-                        <h5>Pedido mínimo: 42 unidades</h5>
-                        <button>Hacer pedido</button>
-                    </form>
-                </article>
-            </section>
-            <hr>
-            <section class="reviews">
-                <h2>Reseñas</h2>
-                <div class="reviews-container">
-                    <div class="reviews-summary-box">
-                        <span class="title">3.4</span>
-                        <h3 style="font-size: 0.9rem;">★★★☆☆</h3>
-                        <h5>3 reseñas</h5>
-                    </div>
+    <nav-bar prop-variant="navBarVariant"></nav-bar>
 
-                    <div class="reviews-list">
-                        <article class="review-card">
-                            <div class="review-card-header">
-                                <div class="review-card-user-info">
-                                    <h4 class="avatar">E</h4>
-                                    <h4> Elijah Cruz</h4>
-                                </div>
-                                <h5>30 abr 2025</h5>
-                            </div>
-                            <h3 style="font-size: 0.9rem;">★★★★★</h3>
-                            <p>Very pleased!</p>
-                        </article>
-                    </div>
-                </div>
-            </section>
-        </main>
-    </div>
+    <main class="product-detail">
+      <section class="product-detail-container">
+        <article class="product-detail-media">
+          <div class="product-detail-image">
+            <img src="images/productos/ice-cream.png" alt="Ice Cream">
+              <div class="carrousel">
+                <img class="carrousel-item carrousel-item--active" src="images/productos/ice-cream.png" alt="Ice Cream">
+                <img class="carrousel-item" src="images/productos/ice-cream-2.png" alt="Ice Cream 2">
+                <img class="carrousel-item" src="images/productos/ice-cream-3.png" alt="Ice Cream 3">
+                <img class="carrousel-item" src="images/productos/ice-cream-4.png" alt="Ice Cream 4">
+              </div>
+            </div>    
+        </article>
+        <article class="product-detail-info">
+          <span class="badge">Almacén</span>
+          <h1>Ice Cream</h1>
+          <div class="product-detail-container info">
+            <h3>★★★☆☆</h3> 
+            <h5>3.4</h5>
+            <h5>· 3 reseñas</h5>
+          </div>
+          <div class="product-detail-container info">
+            <h3 style="font-size: 1.8rem;">$5,49</h3>
+            <h5 class="badge discount">-9%</h5>
+            <h5 class="product-detail-old-price">$6,01</h5>
+          </div>
+          <h5 class="product-detail-container info spaced">
+            <span class="product-code">SKU: GRO-BRD-CRE-028</span>
+            <span>Llega en 2 semanas</span>
+            <span>Sin devoluciones</span>
+          </h5>
+          <h4 class="product-detail-stock">
+            <i class="ph-fill ph-circle"></i>
+            <span>En stock</span>
+            <span class="current-stock">— 27 disponibles</span>
+          </h4>
+          <div class="product-detail-description">
+            <p>Helado cremoso y delicioso, disponible en variedad de sabores para un antojo perfecto. Se conserva en frío y se elabora con ingredientes seleccionados.</p>
+          </div>
+          <form class="product-detail-quantity-section">
+            <label class="quantity-label">Cantidad</label>
+            <div class="quantity-controls">
+              <button class="button-quantity">-</button>
+              <input class="quantity-value" value="42" />
+              <button class="button-quantity">+</button>
+            </div>
+            <h5>Pedido mínimo: 42 unidades</h5>
+            <button>Hacer pedido</button>
+          </form>
+        </article>
+      </section>
+    </main>
 </pelela>
