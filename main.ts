@@ -1,7 +1,18 @@
-import './styles.css'
+import './maquetacion/base.css'
+import './maquetacion/login.css'
+import './maquetacion/badges.css'
+import './maquetacion/button.css'
+import './maquetacion/catalog.css'
+import './maquetacion/header.css'
+import './maquetacion/make-order.css'
+import './maquetacion/my-orders.css'
+import './maquetacion/order-summary.css'
+import './maquetacion/product-detail.css'
+import './maquetacion/reviews.css'
 import { router } from 'pelelajs'
-import 'virtual:pelela-auto-register'
 import { routes } from './routes'
 
-const root = document.getElementById('app') ?? document.body
+import 'virtual:pelela-auto-register'
+
+const root: HTMLElement = document.getElementById('app') ?? document.body
 router.start(root, routes)

@@ -1,33 +1,6 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
-        <meta charset="UTF-8">
-        <link rel="stylesheet" href="base.css">
-        <link rel="stylesheet" href="reviews.css">
-        <link rel="stylesheet" href="header.css">
-        <link rel="stylesheet" href="catalog.css">
-        <link rel="stylesheet" href="badges.css">
-        <link rel="stylesheet" href="button.css">
-        <link rel="stylesheet" href="product-detail.css">
-    </head>
-    <body>
-        <header class="header">
-            <div class="header-band">
-                <div class="header-content">
-                    <nav class="header-nav">
-                        <div class="header-nav-left">
-                            <a class="header-back">
-                                <span class="material-symbols-outlined">arrow_back</span>
-                                Volver
-                                <span class="header-back-extra"> al catálogo</span>
-                            </a>
-                        </div>
-                        <a class="button-text">Mis pedidos</a>
-                    </nav>
-                </div>
-            </div>
-        </header>
+<pelela view-model="ProductDetail">
+  <div>
+        <nav-bar prop-variant="navBarVariant"></nav-bar>
 
         <main class="product-detail">
             <section class="product-detail-container">
@@ -106,5 +79,5 @@
                 </div>
             </section>
         </main>
-    </body>
-</html>
+    </div>
+</pelela>
