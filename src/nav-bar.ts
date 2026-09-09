@@ -1,11 +1,11 @@
 export class NavBar {
-    variant = 'primary'
+  variant = 'primary'
 
-    get isPrimary() {
-        return this.variant === 'primary'
-    }
+  get isPrimary(): boolean {
+    return this.variant === 'primary'
+  }
 
-    get isSecondary() {
-        return this.variant === 'secondary'
-    }
+  get isSecondary(): boolean {
+    return this.variant === 'secondary'
+  }
 }

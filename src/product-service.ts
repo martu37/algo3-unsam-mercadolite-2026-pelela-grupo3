@@ -1,6 +1,6 @@
-import { Product } from "./product";
+import { Product } from './product'
 
-const API_BASE_URL = 'https://dummyjson.com/' 
+const API_BASE_URL = 'https://dummyjson.com/'
 const API_VERSION = ''
 
 type ProductsJSON = {
@@ -66,7 +66,6 @@ export class HttpError extends Error {
 }
 
 class ProductService {
-
   async allProducts(limit: number = 30, skip: number = 0): Promise<Product[]> {
     const { products } = await this.get<ProductsJSON>(
       `${API_BASE_URL}/${API_VERSION}/products?limit=${limit}&skip=${skip}`,
@@ -79,9 +78,7 @@ class ProductService {
       `${API_BASE_URL}/${API_VERSION}/products/${idProduct}`,
     )
     return toProduct(response)
-
   }
-
 
   private async get<T>(url: string): Promise<T> {
     try {
@@ -103,7 +100,6 @@ class ProductService {
       })
     }
   }
-
 
   private buildHttpError(response: Response, body: string): HttpError {
     const detail = this.detailFrom(body)
@@ -139,17 +135,13 @@ const toProduct = ({
   stock,
   images,
 }: {
-  id: number,
-  title: string,
-  category: string,
-  price: number,
-  rating: number,
-  stock: number,
+  id: number
+  title: string
+  category: string
+  price: number
+  rating: number
+  stock: number
   images: string[]
 }): Product => new Product(id, title, category, price, rating, stock, images)
 
 export const productService = new ProductService()
-
-
-
-
