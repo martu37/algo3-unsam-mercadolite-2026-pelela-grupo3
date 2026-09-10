@@ -1,4 +1,3 @@
-import './maquetacion/base.css'
 import './maquetacion/login.css'
 import './maquetacion/badges.css'
 import './maquetacion/button.css'

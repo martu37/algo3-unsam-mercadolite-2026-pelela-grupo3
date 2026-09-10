@@ -1,18 +1,11 @@
+import { router } from 'pelelajs'
+
 export class Login {
-    nuevoUsuarioNombre = ''
-    usuario: Usuario = new Usuario()
-    ingresarUsuario() {
-        this.usuario.nombre = this.nuevoUsuarioNombre
-        localStorage.setItem('nombreUsuario', this.usuario.nombre)
-        navegarA('/catalog')
-    }
+  newUserName: string = ''
 
-}
-
-function navegarA(path: string) {
-    window.location.href = path
-}
-
-class Usuario {
-    nombre = ''
+  loginUser(): void {
+    this.newUserName = this.newUserName
+    localStorage.setItem('userName', this.newUserName)
+    router.navigateTo(`/catalog`)
+  }
 }
