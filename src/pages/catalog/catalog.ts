@@ -1,7 +1,7 @@
 import { router } from 'pelelajs'
-import { handleError } from './errorHandler'
-import type { Product } from './product'
-import { productService } from './product-service'
+import type { Product } from '../../domain/product'
+import { handleError } from '../../services/errorHandler'
+import { productService } from '../../services/product-service'
 export class Catalog {
   navBarVariant = 'primary'
   products: Product[] = []
