@@ -1,11 +1,11 @@
 import { HttpError } from './product-service'
 
-export function handleError(error: unknown, vm: { mensajeError: string }) {
+export function handleError(error: unknown, vm: { errorMessage: string }): void {
   if (!(error instanceof HttpError) || !error.user) {
     console.error(error)
   }
-  vm.mensajeError = (error as Error).message
+  vm.errorMessage = (error as Error).message
   setTimeout(() => {
-    vm.mensajeError = ''
+    vm.errorMessage = ''
   }, 5000)
 }
