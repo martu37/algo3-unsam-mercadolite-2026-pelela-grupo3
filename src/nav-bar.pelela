@@ -1,6 +1,5 @@
 <component view-model="NavBar">
-  <header class="header">
-    <div class="header-content">
+    <header>
 
       <nav class="header-nav" if="isPrimary">
         <a class="header-nav-left" href="/">
@@ -31,6 +30,5 @@
         </a>
       </nav>
 
-    </div>
-  </header>
+    </header>
 </component>

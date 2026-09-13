@@ -1,138 +1,145 @@
 /* --------------------------------------------------------------------------------------------------------
     product-detail */
 
+pelela[view-model="ProductDetail"] {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+
 .product-detail {
-    width: 100%;
-    max-width: 75rem;
-    display: flex;
-    flex-direction: column;
-    padding: 1.9rem 1.4rem;
-    box-sizing: border-box;
+	width: 100%;
+	max-width: 75rem;
+	display: flex;
+	flex-direction: column;
+	padding: 1.9rem 1.4rem;
+	box-sizing: border-box;
+	align-self: center;
 }
 
 .product-detail-container {
-    display: flex;
-    flex-direction: row;
-    gap: 2.5rem;
+	display: flex;
+	flex-direction: row;
+	gap: 2.5rem;
 }
 
 .product-detail-media {
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    width: 31rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	width: 31rem;
 }
 
 .product-detail-image img {
-    width: 100%;
-    height: 26.25rem;
-    object-fit: cover;
-    display: block;
-    border-radius: 4px;
+	width: 100%;
+	height: 26.25rem;
+	object-fit: cover;
+	display: block;
+	border-radius: 4px;
 }
 
 .carrousel {
-    display: flex;
-    flex-direction: row;
-    gap: 0.1rem; 
-    width: 100%;
+	display: flex;
+	flex-direction: row;
+	gap: 0.1rem;
+	width: 100%;
 }
 
 .carrousel-item {
-    flex: 1;  
-    min-width: 0;
-    max-height: 5.5rem;
-    object-fit: cover;
-    border-radius: 4px;
-    border: 2px solid transparent;
-    cursor: pointer;
+	flex: 1;
+	min-width: 0;
+	max-height: 5.5rem;
+	object-fit: cover;
+	border-radius: 4px;
+	border: 2px solid transparent;
+	cursor: pointer;
 }
 
-.carrousel-item img{
-    object-fit: cover;
-    display: block;
+.carrousel-item img {
+	object-fit: cover;
+	display: block;
 }
 
 .carrousel-item--active {
-    border-color: var(--primary-color);
+	border-color: var(--primary-color);
 }
 
 .product-detail-info {
-    display: flex;
-    width: 31rem;
-    flex-direction: column;
-    gap: 1rem;
+	display: flex;
+	width: 31rem;
+	flex-direction: column;
+	gap: 1rem;
 }
 
-.product-detail-container.info{
-    padding: 0;
-    gap: 0.5rem;
-    align-items: center;
+.product-detail-container.info {
+	padding: 0;
+	gap: 0.5rem;
+	align-items: center;
 }
 
-.product-detail-container.info.spaced{
-    justify-content: space-around;
+.product-detail-container.info.spaced {
+	justify-content: space-around;
 }
 
 .product-detail-old-price {
-    text-decoration: line-through;
+	text-decoration: line-through;
 }
 
-.product-detail-stock{
-    align-items: center;        
-    color: var(--succesfull-color);
-    font-weight: bold;
+.product-detail-stock {
+	align-items: center;
+	color: var(--succesfull-color);
+	font-weight: bold;
 }
 
 .product-detail-quantity-section {
-    margin-top: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    line-height: 1rem;
+	margin-top: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	line-height: 1rem;
 }
 
-.quantity-controls{
-    display: flex;
-    flex-direction: row;
-    width: 8.75rem;
-    border-radius: var(--border-radius-default);
-    gap: 10px;
-    border: 1px solid var(--border-color);
+.quantity-controls {
+	display: flex;
+	flex-direction: row;
+	width: 8.75rem;
+	border-radius: var(--border-radius-default);
+	gap: 10px;
+	border: 1px solid var(--border-color);
 }
 
 .quantity-value {
-    width: 3em;
-    background-color: transparent;
-    text-align: center;
-    font-weight: bold;
-    box-shadow: none;
+	width: 3em;
+	background-color: transparent;
+	text-align: center;
+	font-weight: bold;
+	box-shadow: none;
 }
 
-@media (width <= 375px){
-    .product-detail-container {
-        flex-direction: column;
-        width: 100%;
-        max-width: 18rem;
-        padding: 1rem;
-    }
+@media (width <= 375px) {
+	.product-detail-container {
+		flex-direction: column;
+		width: 100%;
+		max-width: 18rem;
+		padding: 1rem;
+	}
 
-    .product-detail-media,
-    .product-detail-info,
-    .product-detail-description,
-    .product-detail-quantity-section,
-    .product-detail-stock{
-        max-width: 18rem;
-    }
+	.product-detail-media,
+	.product-detail-info,
+	.product-detail-description,
+	.product-detail-quantity-section,
+	.product-detail-stock {
+		max-width: 18rem;
+	}
 
-    .product-detail-container.info{
-        flex-direction: row;
-        justify-content: flex-start;
-    }
-    
-    .product-code,
-    .current-stock,
-    .reviews{
-        display: none;
-    }
+	.product-detail-container.info {
+		flex-direction: row;
+		justify-content: flex-start;
+	}
+
+	.product-code,
+	.current-stock,
+	.reviews {
+		display: none;
+	}
 }

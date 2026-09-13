@@ -1,6 +1,4 @@
 <pelela view-model="Catalog">
-    <body>
-
         <nav-bar prop-variant="navBarVariant"></nav-bar>      
 
         <main class="catalog">
@@ -30,5 +28,4 @@
                 <button class="button-pagination">Siguiente</button>
             </section>
         </main>
-    </body>
 </pelela>

@@ -1,53 +1,57 @@
+pelela[view-model="Login"] {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+
 .page--center {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex: 1;
-    padding: 1.25rem;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex: 1;
+	padding: 1.25rem;
 }
 
 .login {
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    width: 21em;
-    min-height: 21em;
-    background-color: white;
-    padding: 1.5rem;
-    box-shadow: var(--shadow-default);
-    border-radius: var(--border-radius-default);
-    gap: 2rem;
+	display: flex;
+	justify-content: center;
+	flex-direction: column;
+	width: 21em;
+	min-height: 21em;
+	background-color: white;
+	padding: 1.5rem;
+	box-shadow: var(--shadow-default);
+	border-radius: var(--border-radius-default);
+	gap: 2rem;
 }
 
 .login-header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 0.75rem;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: 0.75rem;
 }
 
 .login-form {
-    display: flex;
-    flex-direction: column;
+	display: flex;
+	flex-direction: column;
 }
 
 .login-form-label {
-    font-size: 0.8em;
-    align-self: flex-start;
-    font-weight: bold;
-    
+	font-size: 0.8em;
+	align-self: flex-start;
+	font-weight: bold;
 }
 
 .login-form-label input {
-    font-weight: normal;
-    min-width: 100%;
-    margin: 0.5em 0;
+	font-weight: normal;
+	min-width: 100%;
+	margin: 0.5em 0;
 }
-    
 
 @media (max-width: 375px) {
-    .login {
-        width: 16rem;
-    }    
+	.login {
+		width: 16rem;
+	}
 }
