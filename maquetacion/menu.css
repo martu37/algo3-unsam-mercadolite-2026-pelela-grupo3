@@ -64,7 +64,7 @@ header {
         gap: 1rem;
         align-items: center;
         width: 100%;
-        background-9413fb86e9290a1dbf734ec52cbe3319bc729738color: var(--neutral-color);  
+        background-color: var(--neutral-color);  
         border-bottom: 1px solid var(--border-color);
         padding: 0.6rem 0;              
     }
