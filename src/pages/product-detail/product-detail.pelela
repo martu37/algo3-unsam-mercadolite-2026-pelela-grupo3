@@ -6,12 +6,12 @@
       <section class="product-detail-container">
         <article class="product-detail-media">
           <div class="product-detail-image">
-            <img src="images/productos/ice-cream.png" alt="Ice Cream">
+            <img src="/images/productos/ice-cream.png" alt="Ice Cream">
             <div class="carrousel">
-              <img class="carrousel-item carrousel-item--active" src="images/productos/ice-cream.png" alt="Ice Cream">
-              <img class="carrousel-item" src="images/productos/ice-cream-2.png" alt="Ice Cream 2">
-              <img class="carrousel-item" src="images/productos/ice-cream-3.png" alt="Ice Cream 3">
-              <img class="carrousel-item" src="images/productos/ice-cream-4.png" alt="Ice Cream 4">
+              <img class="carrousel-item carrousel-item--active" src="/images/productos/ice-cream.png" alt="Ice Cream">
+              <img class="carrousel-item" src="/images/productos/ice-cream-2.png" alt="Ice Cream 2">
+              <img class="carrousel-item" src="/images/productos/ice-cream-3.png" alt="Ice Cream 3">
+              <img class="carrousel-item" src="/images/productos/ice-cream-4.png" alt="Ice Cream 4">
             </div>
           </div>
         </article>
