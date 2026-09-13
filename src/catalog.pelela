@@ -15,7 +15,7 @@
                         <h2 bind-content="product.title"></h2>
                         <h3 bind-content="product.formattedPrice"></h3>
                         <h4 class="product-rating" bind-content="product.rating"></h4>
-                        <h5 bind-content="product.stock""></h5>
+                        <h5 bind-content="product.stock"></h5>
                     </div>
                 </article>
             </section>

@@ -3,6 +3,7 @@ import { handleError } from './errorHandler'
 import type { Product } from './product'
 import { productService } from './product-service'
 export class Catalog {
+  navBarVariant = 'primary'
   products: Product[] = []
   loading = true
   errorMessage = ''
@@ -25,7 +26,7 @@ export class Catalog {
     return !this.loading && !this.hasError && this.products.length === 0
   }
 
-  viewProduct({ product }: { product: Product }): void {
+  viewProduct = ({ product }: { product: Product }): void => {
     router.navigateTo(`/products/${product.id}`)
   }
 }
