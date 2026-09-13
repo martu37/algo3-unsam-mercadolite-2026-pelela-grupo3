@@ -49,7 +49,7 @@
               <button class="button-quantity">+</button>
             </div>
             <h5>Pedido mínimo: 42 unidades</h5>
-            <button>Hacer pedido</button>
+            <button click="makeOrder">Hacer pedido</button>
           </form>
         </article>
       </section>
