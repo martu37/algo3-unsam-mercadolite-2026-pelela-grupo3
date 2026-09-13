@@ -1,7 +1,14 @@
 /* --------------------------------------------------------------------------------------------------------
     header (nav + filters band) */
 
-.header {
+menu {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+header {
     width: 100%;
     background-color: var(--neutral-color);
     display: flex;
@@ -10,15 +17,21 @@
     border-bottom: 1px solid var(--border-color);
 }
 
-.header-nav-top {
-    display: contents;
+.header-nav {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 0.6rem 1.25rem;
+    box-sizing: border-box;
+    background-color: transparent;
 }
 
-.header-band {
-    width: 100%;
+.header-nav-left {
     display: flex;
-    justify-content: center;
-    border-bottom: 1px solid var(--border-color);
+    align-items: center;
+    gap: 0.6rem;     
 }
 
 .header-back {
@@ -30,31 +43,6 @@
     gap: 0.25rem;
 }
 
-.header-content {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    padding: 0 1.25rem;
-    box-sizing: border-box;
-}
-
-.header-nav {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    padding: 0.6rem 0;
-    box-sizing: border-box;
-    background-color: transparent;
-}
-
-.header-nav-left {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;     
-}
-
 .search-bar {
     flex: 1;
     order: 0;
@@ -64,22 +52,6 @@
     box-shadow: none;
     border-radius: 0.5rem;
     padding: 0.75rem 1.25rem;
-}
-
-.button-text {
-    order: 1;
-}
-
-.header .only-secondary {
-    display: none;
-}
-
-.header.header--secondary .only-primary {
-    display: none;
-}
-
-.header.header--secondary .only-secondary {
-    display: flex;
 }
 
 @media (width <= 376px) {
@@ -101,13 +73,9 @@
         margin: 0.6rem 0 0 0;
         background-color: var(--neutral-color);
     }
-    .search-bar-my-orders,
+    
     .header-back-extra,
     .button-text {
-        display: none;
-    }
-
-    .search-bar.search-bar-my-orders {
         display: none;
     }
 

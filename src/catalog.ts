@@ -4,10 +4,12 @@ import type { Product } from './product'
 import { productService } from './product-service'
 
 export class Catalog {
-  navBarVariant = 'primary'
   products: Product[] = []
   loading = true
   errorMessage = ''
+
+  showLogo: boolean = true
+  showSearchBar: boolean = true
 
   async initialize(): Promise<void> {
     try {
