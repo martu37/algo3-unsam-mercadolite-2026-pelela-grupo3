@@ -1,45 +1,42 @@
 <pelela view-model="ProductDetail">
+  <nav-bar prop-variant="navBarVariant"></nav-bar>
+  
+  <h3 if="loading">Cargando producto...</h3>
+  <h3 if="hasError" bind-content="errorMessage"></h3>
 
-    <nav-bar prop-variant="navBarVariant"></nav-bar>
-
-    <main class="product-detail">
-      <section class="product-detail-container">
-        <article class="product-detail-media">
-          <div class="product-detail-image">
-            <img src="/images/productos/ice-cream.png" alt="Ice Cream">
+  <main class="product-detail" if="hasProduct">
+    <section class="product-detail-container">
+      <article class="product-detail-media">
+        <div class="product-detail-image">
+            <img bind-src="product.mainImage" bind-alt="product.title">
             <div class="carrousel">
-              <img class="carrousel-item carrousel-item--active" src="/images/productos/ice-cream.png" alt="Ice Cream">
-              <img class="carrousel-item" src="/images/productos/ice-cream-2.png" alt="Ice Cream 2">
-              <img class="carrousel-item" src="/images/productos/ice-cream-3.png" alt="Ice Cream 3">
-              <img class="carrousel-item" src="/images/productos/ice-cream-4.png" alt="Ice Cream 4">
+              <img class="carrousel-item carrousel-item--active" for-each="image of images" bind-src="image" bind-alt="product.title">
             </div>
           </div>
         </article>
         <article class="product-detail-info">
-          <span class="badge">Almacén</span>
-          <h1>Ice Cream</h1>
+          <span class="badge" bind-content="product.category"></span>
+          <h1 bind-content="product.title"></h1>
           <div class="product-detail-container info">
-            <h3>★★★☆☆</h3> 
-            <h5>3.4</h5>
-            <h5>· 3 reseñas</h5>
+            <h5 bind-content="product.rating"></h5>
           </div>
           <div class="product-detail-container info">
-            <h3 style="font-size: 1.8rem;">$5,49</h3>
+            <h3 bind-content="product.formattedPrice"></h3>
             <h5 class="badge discount">-9%</h5>
             <h5 class="product-detail-old-price">$6,01</h5>
           </div>
           <h5 class="product-detail-container info spaced">
-            <span class="product-code">SKU: GRO-BRD-CRE-028</span>
-            <span>Llega en 2 semanas</span>
-            <span>Sin devoluciones</span>
+            <span class="product-code">SKU: <span bind-content="product.sku"></span></span>
+            <span bind-content="product.shippingInformation"></span>
+            <span bind-content="product.returnPolicy"></span>
           </h5>
           <h4 class="product-detail-stock">
             <i class="ph-fill ph-circle"></i>
-            <span>En stock</span>
-            <span class="current-stock">— 27 disponibles</span>
+            <span bind-content="product.availabilityStatus"></span>
+            <span class="current-stock">— <span bind-content="product.stock"></span> disponibles</span>
           </h4>
           <div class="product-detail-description">
-            <p>Helado cremoso y delicioso, disponible en variedad de sabores para un antojo perfecto. Se conserva en frío y se elabora con ingredientes seleccionados.</p>
+            <p bind-content="product.description"></p>
           </div>
           <form class="product-detail-quantity-section">
             <label class="quantity-label">Cantidad</label>
@@ -48,8 +45,8 @@
               <input class="quantity-value" value="42" />
               <button class="button-quantity">+</button>
             </div>
-            <h5>Pedido mínimo: 42 unidades</h5>
-            <button>Hacer pedido</button>
+            <h5>Pedido mínimo: <span bind-content="product.minimumOrderQuantity"></span> unidades</h5>
+            <button type="button" click="makeOrder">Hacer pedido</button>
           </form>
         </article>
       </section>
