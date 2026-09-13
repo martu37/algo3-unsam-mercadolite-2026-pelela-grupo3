@@ -1,0 +1,34 @@
+import { router } from 'pelelajs'
+import type { Order } from '../../domain/order'
+import { orderService } from '../../services/order-service'
+
+export class MyOrders {
+  navBarVariant = 'primary'
+
+  orders: Order[] = orderService.allOrders()
+
+  get hasOrders(): boolean {
+    return this.orders.length > 0
+  }
+
+  get isEmpty(): boolean {
+    return !this.hasOrders
+  }
+
+  get ordersCount(): string {
+    return `${this.orders.length} ${this.orders.length === 1 ? `pedido` : 'pedidos'}`
+  }
+
+  goToCatalog(): void {
+    router.navigateTo('/catalog')
+  }
+
+  viewDetail = ({ order }: { order: Order }): void => {
+    router.navigateTo(`/orders/${order.id}`)
+  }
+
+  cancelOrder = (vm: { orders: Order[]; order: Order }): void => {
+    orderService.remove(vm.order)
+    vm.orders = orderService.allOrders()
+  }
+}
