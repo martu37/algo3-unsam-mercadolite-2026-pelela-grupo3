@@ -20,6 +20,7 @@
           </div>
           <h3 bind-content="review.rating" style="font-size: 0.9rem;"></h3>
           <p bind-content="review.comment"></p>
+          <hr class="divider">
         </article>
       </div>
     </div>
