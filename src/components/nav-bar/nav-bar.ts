@@ -1,11 +1,6 @@
 export class NavBar {
-  variant = 'primary'
-
-  get isPrimary(): boolean {
-    return this.variant === 'primary'
-  }
-
-  get isSecondary(): boolean {
-    return this.variant === 'secondary'
-  }
+  showLogo: boolean = false
+  showSearchBar: boolean = false
+  showBack: boolean = false
+  showOrders: boolean = true
 }

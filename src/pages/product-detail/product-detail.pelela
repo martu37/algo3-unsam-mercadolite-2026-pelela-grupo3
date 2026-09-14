@@ -1,6 +1,6 @@
 <pelela view-model="ProductDetail">
 
-    <nav-bar prop-variant="navBarVariant"></nav-bar>
+    <nav-bar prop-show-back="showBack"></nav-bar>
 
     <main class="product-detail">
       <section class="product-detail-container">

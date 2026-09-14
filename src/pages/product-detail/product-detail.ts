@@ -1,3 +1,3 @@
 export class ProductDetail {
-  navBarVariant = 'secondary'
+  showBack: boolean = true
 }
