@@ -1,10 +1,27 @@
+import type { Order } from '../../domain/order'
 import type { Product } from '../../domain/product'
 
 export class Card {
   product: Product | null = null
-  screen: string = 'catalog'
+  order: Order | null = null
+
+  screen = 'card-catalog'
+
+  showImage = false
+  showCategory = false
+  showTitle = false
+  showPrice = false
+  showRating = false
+  showStock = false
+  showId = false
+  showStatus = false
+  showDate = false
+  showQuantity = false
+  showTotalLabel = false
+  showTotal = false
+  showActions = false
 
   get screenClass(): string {
-    return '.card.card-' + this.screen
+    return `card ${this.screen}`
   }
 }
