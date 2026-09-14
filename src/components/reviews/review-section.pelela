@@ -1,4 +1,4 @@
-<component view-model="Reviews">
+<component view-model="ReviewsSection">
   <hr>
   <section class="reviews">
     <h2>Reseñas</h2>

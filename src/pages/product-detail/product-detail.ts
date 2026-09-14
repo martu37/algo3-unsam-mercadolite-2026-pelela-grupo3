@@ -1,5 +1,6 @@
 import { router } from 'pelelajs'
 import type { Product } from '../../domain/product'
+import type { Review } from '../../domain/review'
 import { handleError } from '../../services/errorHandler'
 import { productService } from '../../services/product-service'
 
@@ -32,5 +33,9 @@ export class ProductDetail {
 
   makeOrder(): void {
     router.navigateTo('/make-order')
+  }
+
+  get reviews(): Review[] {
+    return this.product?.reviews ?? []
   }
 }
