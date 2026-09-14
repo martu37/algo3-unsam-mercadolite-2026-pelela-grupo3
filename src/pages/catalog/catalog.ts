@@ -9,6 +9,15 @@ export class Catalog {
   loading = true
   errorMessage = ''
 
+  screenCardType = 'card-catalog'
+
+  showImage = true
+  showCategory = true
+  showTitle = true
+  showPrice = true
+  showRating = true
+  showStock = true
+
   async initialize(): Promise<void> {
     try {
       this.products = await productService.allProducts()
