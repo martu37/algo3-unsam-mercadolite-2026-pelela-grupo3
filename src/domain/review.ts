@@ -10,4 +10,10 @@ export class Review {
   get reviewerInitial(): string {
     return this.reviewerName[0]
   }
+
+  get formattedDate(): string {
+    const dateISO = new Date(this.date)
+    const options: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric' }
+    return Intl.DateTimeFormat('es-ES', options).format(dateISO)
+  }
 }

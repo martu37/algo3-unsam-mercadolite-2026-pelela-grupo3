@@ -71,7 +71,7 @@ export class HttpError extends Error {
 }
 
 class ProductService {
-  async allProducts(limit: number = 3, skip: number = 0): Promise<Product[]> {
+  async allProducts(limit: number = 30, skip: number = 0): Promise<Product[]> {
     const { products } = await this.get<ProductsJSON>(
       `${API_BASE_URL}/${API_VERSION}/products?limit=${limit}&skip=${skip}`,
     )

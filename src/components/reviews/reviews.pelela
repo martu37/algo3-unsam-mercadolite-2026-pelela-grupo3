@@ -16,7 +16,7 @@
               <h4 bind-content="review.reviewerInitial" class="avatar"></h4>
               <h4 bind-content="review.reviewerName"></h4>
             </div>
-            <h5 bind-content="review.date"></h5>
+            <h5 bind-content="review.formattedDate"></h5>
           </div>
           <h3 bind-content="review.rating" style="font-size: 0.9rem;"></h3>
           <p bind-content="review.comment"></p>
