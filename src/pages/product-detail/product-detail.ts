@@ -4,7 +4,7 @@ import { handleError } from '../../services/errorHandler'
 import { productService } from '../../services/product-service'
 
 export class ProductDetail {
-  navBarVariant = 'secondary'
+  showBack: boolean = true
   product: Product | null = null
   images: string[] = []
   loading = true

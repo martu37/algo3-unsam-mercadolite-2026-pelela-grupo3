@@ -1,8 +1,8 @@
 <component view-model="NavBar">
     <header>
+      <nav class="header-nav">
 
-      <nav class="header-nav" if="isPrimary">
-        <a class="header-nav-left" href="/">
+        <a class="header-nav-left" href="/" if="showLogo">
           <span class="logo">M</span>
           <h2>MercadoLite</h2>
         </a>
@@ -11,24 +11,19 @@
           class="search-bar"
           type="search"
           placeholder="Buscar productos"
+          if="showSearchBar"
         >
 
-        <a class="button-text" href="/my-orders"> 
-          Mis pedidos
-        </a>
-      </nav>
-
-      <nav class="header-nav" if="isSecondary">
-        <a href="/catalog" class="header-back">
+        <a href="/catalog" class="header-back" if="showBack">
           <span class="material-symbols-outlined">arrow_back</span>
             Volver
           <span class="header-back-extra">al catálogo</span>
         </a>
 
-        <a class="button-text" href="/my-orders"> 
+        <a class="button-text" href="/my-orders" if="showOrders">
           Mis pedidos
         </a>
-      </nav>
 
+      </nav>
     </header>
-</component>
+  </component>
