@@ -1,0 +1,3 @@
+<pelela view-model="Stars">
+  <span for-each="star of stars" bind-content="star"></span>
+</pelela>

@@ -6,6 +6,7 @@ import { productService } from '../../services/product-service'
 export class Reviews {
   reviews: Review[] = []
   errorMessage = ''
+  productRating: number = 0
 
   async initialize(): Promise<void> {
     try {
@@ -14,5 +15,9 @@ export class Reviews {
     } catch (error) {
       handleError(error, this)
     }
+  }
+
+  get totalReviews(): string {
+    return `${this.reviews.length} reseñas`
   }
 }

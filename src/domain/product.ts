@@ -24,4 +24,8 @@ export class Product {
   get formattedPrice(): string {
     return `$${this.price.toFixed(2).replace('.', ',')}`
   }
+
+  get formattedRating(): number {
+    return Math.round(this.rating * 10) / 10
+  }
 }
