@@ -1,0 +1,97 @@
+.card {
+	display: grid;
+	grid-template-columns: auto 1fr auto auto;
+	align-items: center;
+	background-color: var(--neutral-color);
+	width: 100%;
+	padding: 1.25rem;
+	border-radius: var(--border-radius-default);
+	box-shadow: var(--shadow-card);
+	box-sizing: border-box;
+	gap: 0 1rem;
+
+}
+
+.card-image {
+	grid-area: img;
+	width: 4rem;
+	height: 4rem;
+	border-radius: 0.8rem;
+	object-fit: cover;
+}
+
+.card-id {
+	grid-area: id;
+	align-self: end;
+}
+
+.card-name {
+	grid-area: name;
+	font-weight: bold;
+	font-size: 1rem;
+}
+
+.card-meta {
+	grid-area: meta;
+	color: gray;
+	align-self: start;
+}
+
+.meta-short {
+	grid-area: meta;
+	display: none;
+}
+
+.card-price {
+	font-weight: bold;
+	grid-area: price;
+	color: var(--accent-color);
+	align-self: start;
+	justify-self: center;
+}
+
+.card-label {
+	grid-area: label;
+	justify-self: end;
+}
+
+.card.card-catalog {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "img"
+        "name"
+        "meta"
+        "price";
+}
+
+.card.card-my-orders {
+    grid-template-columns: auto 1fr auto auto;
+    grid-template-areas:
+        "img id status btn-view"
+        "img id status btn-view"
+        "img name status btn-view"
+        "img name price btn-cancel"
+        "img meta price btn-cancel"
+        "img meta price btn-cancel";
+}
+
+.card.card-make-order {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+        "img name label"
+        "img meta price";
+}
+
+.badge  {
+	grid-area: status;
+}
+
+.status-confirmed {
+	align-self:end;
+}
+.button-view-details {
+	grid-area: btn-view;
+}
+.button-cancel {
+	grid-area: btn-cancel;
+}

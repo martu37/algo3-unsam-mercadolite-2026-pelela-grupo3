@@ -1,0 +1,48 @@
+<component view-model="Card">
+  <article class="screenClass">
+    <img
+      class="card-image"
+      bind-src="product.mainImage"
+      bind-alt="product.title"
+    >
+    <span
+        class="card-id"
+        bind-content="product.sku">
+    </span>
+
+    <h2
+        class="card-name"
+        bind-content="product.title">
+    </h2>
+
+    <span
+        class="card-meta"
+        bind-content="product.category">
+    </span>
+
+    <span
+        class="card-status badge"
+        bind-content="product.availabilityStatus">
+    </span>
+
+    <span
+        class="card-label">
+        Total
+    </span>
+
+    <strong
+        class="card-price"
+        bind-content="product.formattedPrice">
+    </strong>
+
+    <button
+        class="button-view-details">
+        Ver detalle
+    </button>
+
+    <button
+        class="button-cancel">
+        Cancelar
+    </button>
+  </article>
+</component>
