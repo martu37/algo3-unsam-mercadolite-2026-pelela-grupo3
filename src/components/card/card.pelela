@@ -1,0 +1,93 @@
+<component view-model="Card">
+    <article bind-class="screenClass">
+
+        <img
+            class="card-image"
+            if="showImage"
+            bind-src="product.mainImage"
+            bind-alt="product.title">
+
+        <span
+            class="card-category badge"
+            if="showCategory"
+            bind-content="product.category">
+        </span>
+
+        <span
+            class="card-id"
+            if="showId"
+            bind-content="order.label">
+        </span>
+
+        <h2
+            class="card-name"
+            if="showTitle"
+            bind-content="product.title">
+        </h2>
+
+        <div
+            class="card-rating"
+            if="showRating">
+            <span bind-content="product.rating"></span>
+        </div>
+
+        <h5
+            class="card-stock"
+            if="showStock">
+            <span bind-content="product.stock"></span>
+            disponibles
+        </h5>
+
+        <span
+            class="card-meta"
+            if="showDate"
+            bind-content="order.formattedDate">
+        </span>
+
+        <h5
+            class="card-meta"
+            if="showQuantity">
+            Precio unitario
+            <span bind-content="product.formattedPrice"></span>
+            · Cantidad
+            <span bind-content="order.quantity"></span>
+        </h5>
+
+        <span
+            class="card-status badge"
+            if="showStatus"
+            bind-class="order.statusClass"
+            bind-content="order.statusLabel">
+        </span>
+
+        <h5
+            class="card-label"
+            if="showTotalLabel">
+            Total
+        </h5>
+
+        <h3
+            class="card-price"
+            if="showPrice"
+            bind-content="product.formattedPrice">
+        </h3>
+
+        <h3
+            class="card-price"
+            if="showTotal"
+            bind-content="order.formattedTotal">
+        </h3>
+
+        <button
+            class="button-view-details"
+            if="showActions">
+            Ver detalle
+        </button>
+
+        <button
+            class="button-cancel"
+            if="showActions">
+            Cancelar
+        </button>
+    </article>
+</component>
