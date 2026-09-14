@@ -2,12 +2,12 @@
     <header>
       <nav class="header-nav">
 
-        <a class="nav-bar-logo" href="/" if="showLogo">
+        <a class="header-nav-left" href="/" if="showLogo">
           <span class="logo">M</span>
           <h2>MercadoLite</h2>
         </a>
 
-        <a class="nav-bar-back" href="/catalog"  if="showBack">
+        <a class="header-back" href="/catalog"  if="showBack">
           <span class="material-symbols-outlined">arrow_back</span>
             Volver
           <span class="header-back-extra">al catálogo</span>
