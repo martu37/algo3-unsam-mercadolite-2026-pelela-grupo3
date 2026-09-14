@@ -49,7 +49,6 @@ pelela[view-model="Catalog"] {
 	box-sizing: border-box;
 	grid-template-columns: repeat(4, 1fr);
 }
-
 /* --------------------------------------------------------------------------------------------------------
     product card */
 

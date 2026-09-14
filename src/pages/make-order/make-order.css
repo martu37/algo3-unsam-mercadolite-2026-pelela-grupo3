@@ -1,4 +1,4 @@
-pelela[view-model="ProductDetail"] {
+pelela[view-model="MakeOrder"] {
 	display: flex;
 	flex-direction: column;
 	min-height: 100vh;
@@ -7,7 +7,7 @@ pelela[view-model="ProductDetail"] {
 .checkout {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
     width: 100%;
     max-width: 700px;
     padding: 40px 20px;

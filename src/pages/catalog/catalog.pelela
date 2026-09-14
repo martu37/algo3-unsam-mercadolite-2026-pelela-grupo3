@@ -6,17 +6,17 @@
             <h3 if="hasError" bind-content="errorMessage"></h3>
             <h3 if="isEmpty">No encontramos productos.</h3>
             <section class="catalog-container">
-                <article for-each="product of products" class="product" click="viewProduct">
-                    <div class="product-image">
-                        <span class="badge product-badge" bind-content="product.category"></span>
-                        <img bind-src="product.mainImage" bind-alt="product.title"/>
-                    </div>
-                    <div class="product-info">
-                        <h2 bind-content="product.title"></h2>
-                        <h3 bind-content="product.formattedPrice"></h3>
-                        <h4 class="product-rating" bind-content="product.rating"></h4>
-                        <h5 bind-content="product.stock"></h5>
-                    </div>
+                <article for-each="product of products" click="viewProduct">
+                    <card
+                        prop-product="product"
+                        prop-screen="screenCardType"
+                        prop-show-image="showImage"
+                        prop-show-category="showCategory"
+                        prop-show-title="showTitle"
+                        prop-show-price="showPrice"
+                        prop-show-rating="showRating"
+                        prop-show-stock="showStock">
+                    </card>
                 </article>
             </section>
 
