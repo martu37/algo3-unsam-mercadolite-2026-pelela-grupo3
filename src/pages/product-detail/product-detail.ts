@@ -5,7 +5,6 @@ import { productService } from '../../services/product-service'
 
 export class ProductDetail {
   showBack: boolean = true
-  showOrder: boolean = true
   product: Product | null = null
   images: string[] = []
   loading = true
