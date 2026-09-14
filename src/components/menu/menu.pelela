@@ -1,10 +1,16 @@
-<component view-model="NavBar">
+<component view-model="Menu">
     <header>
       <nav class="header-nav">
 
-        <a class="header-nav-left" href="/" if="showLogo">
+        <a class="nav-bar-logo" href="/" if="showLogo">
           <span class="logo">M</span>
           <h2>MercadoLite</h2>
+        </a>
+
+        <a class="nav-bar-back" href="/catalog"  if="showBack">
+          <span class="material-symbols-outlined">arrow_back</span>
+            Volver
+          <span class="header-back-extra">al catálogo</span>
         </a>
 
         <input
@@ -13,12 +19,6 @@
           placeholder="Buscar productos"
           if="showSearchBar"
         >
-
-        <a href="/catalog" class="header-back" if="showBack">
-          <span class="material-symbols-outlined">arrow_back</span>
-            Volver
-          <span class="header-back-extra">al catálogo</span>
-        </a>
 
         <a class="button-text" href="/my-orders" if="showOrders">
           Mis pedidos

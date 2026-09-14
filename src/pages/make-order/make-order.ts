@@ -1,7 +1,7 @@
 import { router } from 'pelelajs'
 
 export class MakeOrder {
-  showLogo: boolean = true
+  showBack: boolean = true
   showSearchBar: boolean = true
 
   confirmOrder(): void {
