@@ -1,0 +1,28 @@
+<component view-model="Reviews">
+  <hr>
+  <section class="reviews">
+    <h2>Reseñas</h2>
+    <div class="reviews-container">
+      <div class="reviews-summary-box">
+      <span class="title">3.4</span>
+        <h3 style="font-size: 0.9rem;">★★★☆☆</h3>
+        <h5>3 reseñas</h5>
+      </div>
+
+      <div class="reviews-list">
+        <article for-each="review of reviews" class="review-card">
+          <div class="review-card-header">
+            <div class="review-card-user-info">
+              <h4 bind-content="review.reviewerInitial" class="avatar"></h4>
+              <h4 bind-content="review.reviewerName"></h4>
+            </div>
+            <h5 bind-content="review.formattedDate"></h5>
+          </div>
+          <h3 bind-content="review.rating" style="font-size: 0.9rem;"></h3>
+          <p bind-content="review.comment"></p>
+          <hr class="divider">
+        </article>
+      </div>
+    </div>
+  </section>
+</component>
