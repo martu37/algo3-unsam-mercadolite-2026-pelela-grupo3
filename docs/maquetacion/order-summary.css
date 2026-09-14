@@ -72,9 +72,12 @@
 	justify-self: end;
 }
 
-.badge {
+.badge  {
 	grid-area: status;
-	align-self: end;
+}
+
+.status-confirmed {
+	align-self:end;
 }
 .button-view-details {
 	grid-area: btn-view;

@@ -10,16 +10,16 @@
       </div>
 
       <div class="reviews-list">
-        <article class="review-card">
+        <article for-each="review of reviews" class="review-card">
           <div class="review-card-header">
             <div class="review-card-user-info">
-              <h4 class="avatar">E</h4>
-              <h4> Elijah Cruz</h4>
+              <h4 bind-content="review.reviewerInitial" class="avatar"></h4>
+              <h4 bind-content="review.reviewerName"></h4>
             </div>
-            <h5>30 abr 2025</h5>
+            <h5 bind-content="review.date"></h5>
           </div>
-          <h3 style="font-size: 0.9rem;">★★★★★</h3>
-          <p>Very pleased!</p>
+          <h3 bind-content="review.rating" style="font-size: 0.9rem;"></h3>
+          <p bind-content="review.comment"></p>
         </article>
       </div>
     </div>

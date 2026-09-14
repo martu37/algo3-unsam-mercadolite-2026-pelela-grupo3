@@ -1,4 +1,5 @@
 import { Product } from '../domain/product'
+import { Review } from '../domain/review'
 
 const API_BASE_URL = 'https://dummyjson.com/'
 const API_VERSION = ''
@@ -10,13 +11,17 @@ type ProductsJSON = {
   limit: number
 }
 
+type Reviews = {
+  reviews: ReviewInd[]
+}
+
 type Dimensions = {
   width: number
   height: number
   depth: number
 }
 
-type Review = {
+type ReviewInd = {
   rating: number
   comment: string
   date: string
@@ -48,7 +53,7 @@ type ProductJSON = {
   warrantyInformation: string
   shippingInformation: string
   availabilityStatus: string
-  reviews: Review[]
+  reviews: ReviewInd[]
   returnPolicy: string
   minimumOrderQuantity: number
   meta: Meta
@@ -78,6 +83,13 @@ class ProductService {
       `${API_BASE_URL}/${API_VERSION}/products/${idProduct}`,
     )
     return toProduct(response)
+  }
+
+  async reviewsProduct(idProduct: number): Promise<Review[]> {
+    const { reviews } = await this.get<Reviews>(
+      `${API_BASE_URL}/${API_VERSION}/products/${idProduct}`, //
+    )
+    return reviews.map(toReviews)
   }
 
   private async get<T>(url: string): Promise<T> {
@@ -146,6 +158,15 @@ const toProduct = (json: ProductJSON): Product =>
     json.availabilityStatus,
     json.returnPolicy,
     json.thumbnail,
+  )
+
+const toReviews = (json: ReviewInd): Review =>
+  new Review(
+    json.rating,
+    json.comment,
+    json.date,
+    json.reviewerName,
+    json.reviewerEmail, //
   )
 
 export const productService: ProductService = new ProductService()

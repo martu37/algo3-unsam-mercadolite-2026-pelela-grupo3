@@ -3,7 +3,8 @@ import type { Order } from '../../domain/order'
 import { orderService } from '../../services/order-service'
 
 export class MyOrders {
-  navBarVariant = 'primary'
+  showLogo: boolean = true
+  showSearchBar: boolean = true
 
   orders: Order[] = orderService.allOrders()
 

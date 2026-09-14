@@ -1,6 +1,6 @@
 <pelela view-model="MakeOrder">
       
-      <nav-bar prop-variant="navBarVariant"></nav-bar>
+      <menu prop-show-back="showBack"></menu>
       
       <main class="checkout">
         <section class="order-summary secondary">

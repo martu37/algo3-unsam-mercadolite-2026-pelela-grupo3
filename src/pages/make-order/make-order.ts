@@ -1,7 +1,8 @@
 import { router } from 'pelelajs'
 
 export class MakeOrder {
-  navBarVariant = 'secondary'
+  showBack: boolean = true
+  showSearchBar: boolean = true
 
   confirmOrder(): void {
     router.navigateTo('/my-orders')

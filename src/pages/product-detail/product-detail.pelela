@@ -1,5 +1,5 @@
 <pelela view-model="ProductDetail">
-  <nav-bar prop-variant="navBarVariant"></nav-bar>
+  <menu prop-show-back="showBack"></menu>
   
   <h3 if="loading">Cargando producto...</h3>
   <h3 if="hasError" bind-content="errorMessage"></h3>
