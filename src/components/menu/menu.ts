@@ -1,4 +1,4 @@
-export class NavBar {
+export class Menu {
   showLogo: boolean = false
   showSearchBar: boolean = false
   showBack: boolean = false
