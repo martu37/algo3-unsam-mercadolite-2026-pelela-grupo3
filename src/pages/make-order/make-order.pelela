@@ -1,6 +1,6 @@
 <pelela view-model="MakeOrder">
       
-      <nav-bar prop-variant="navBarVariant"></nav-bar>
+      <nav-bar prop-show-logo="showLogo" prop-show-search-bar="showSearchBar"></nav-bar>
       
       <main class="checkout">
         <section class="order-summary secondary">
@@ -54,8 +54,8 @@
               </div>
 
               <div class="delivery-actions">
-                <button type="button" class="button-secondary">Cancelar</button>
-                <button type="submit">Confirmar pedido</button>
+                <button type="button" class="button-secondary" click="cancel">Cancelar</button>
+                <button type="button" click="confirmOrder">Confirmar pedido</button>
               </div>
           </form>
         </section>
