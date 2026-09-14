@@ -1,3 +1,37 @@
+import { router } from 'pelelajs'
+import type { Product } from '../../domain/product'
+import { handleError } from '../../services/errorHandler'
+import { productService } from '../../services/product-service'
+
 export class ProductDetail {
   showBack: boolean = true
+  showOrder: boolean = true
+  product: Product | null = null
+  images: string[] = []
+  loading = true
+  errorMessage = ''
+
+  async initialize(): Promise<void> {
+    try {
+      const { id } = router.urlParameters()
+      this.product = await productService.dataProduct(Number(id))
+      this.images = this.product.images
+    } catch (error) {
+      handleError(error, this)
+    } finally {
+      this.loading = false
+    }
+  }
+
+  get hasError(): boolean {
+    return this.errorMessage !== ''
+  }
+
+  get hasProduct(): boolean {
+    return !this.loading && !this.hasError && this.product !== null
+  }
+
+  makeOrder(): void {
+    router.navigateTo('/make-order')
+  }
 }

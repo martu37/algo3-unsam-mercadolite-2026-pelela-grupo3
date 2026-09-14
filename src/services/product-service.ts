@@ -129,22 +129,23 @@ class ProductService {
   }
 }
 
-const toProduct = ({
-  id,
-  title,
-  category,
-  price,
-  rating,
-  stock,
-  images,
-}: {
-  id: number
-  title: string
-  category: string
-  price: number
-  rating: number
-  stock: number
-  images: string[]
-}): Product => new Product(id, title, category, price, rating, stock, images)
+const toProduct = (json: ProductJSON): Product =>
+  new Product(
+    json.id,
+    json.title,
+    json.category,
+    json.price,
+    json.rating,
+    json.stock,
+    json.images,
+    json.minimumOrderQuantity,
+    json.description,
+    json.discountPercentage,
+    json.sku,
+    json.shippingInformation,
+    json.availabilityStatus,
+    json.returnPolicy,
+    json.thumbnail,
+  )
 
 export const productService: ProductService = new ProductService()
