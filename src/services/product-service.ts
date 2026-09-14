@@ -11,10 +11,6 @@ type ProductsJSON = {
   limit: number
 }
 
-type Reviews = {
-  reviews: ReviewInd[]
-}
-
 type Dimensions = {
   width: number
   height: number
@@ -85,13 +81,6 @@ class ProductService {
     return toProduct(response)
   }
 
-  async reviewsProduct(idProduct: number): Promise<Review[]> {
-    const { reviews } = await this.get<Reviews>(
-      `${API_BASE_URL}/${API_VERSION}/products/${idProduct}`, //
-    )
-    return reviews.map(toReviews)
-  }
-
   private async get<T>(url: string): Promise<T> {
     try {
       const response = await fetch(url)
@@ -158,6 +147,7 @@ const toProduct = (json: ProductJSON): Product =>
     json.availabilityStatus,
     json.returnPolicy,
     json.thumbnail,
+    json.reviews.map(toReviews),
   )
 
 const toReviews = (json: ReviewInd): Review =>

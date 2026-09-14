@@ -1,3 +1,5 @@
+import type { Review } from './review'
+
 export class Product {
   constructor(
     public id: number,
@@ -15,6 +17,7 @@ export class Product {
     public availabilityStatus?: string,
     public returnPolicy?: string,
     public thumbnail?: string,
+    public reviews: Review[] = [],
   ) {}
 
   get mainImage(): string {
@@ -23,5 +26,13 @@ export class Product {
 
   get formattedPrice(): string {
     return `$${this.price.toFixed(2).replace('.', ',')}`
+  }
+
+  get formattedRating(): number {
+    return Math.round(this.rating * 10) / 10
+  }
+
+  get reviewsLen(): string {
+    return `${this.reviews.length} reseñas`
   }
 }

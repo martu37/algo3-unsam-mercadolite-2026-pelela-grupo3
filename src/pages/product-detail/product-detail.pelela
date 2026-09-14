@@ -1,4 +1,5 @@
 <pelela view-model="ProductDetail">
+  <link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
   <menu prop-show-back="showBack"></menu>
   
   <h3 if="loading">Cargando producto...</h3>
@@ -18,7 +19,9 @@
           <span class="badge" bind-content="product.category"></span>
           <h1 bind-content="product.title"></h1>
           <div class="product-detail-container info">
-            <h5 bind-content="product.rating"></h5>
+            <h3><stars prop-rating="product.formattedRating"></stars></h3>
+            <h5 bind-content="product.formattedRating"></h5>
+            <h5 bind-content="product.reviewsLen"></h5>
           </div>
           <div class="product-detail-container info">
             <h3 bind-content="product.formattedPrice"></h3>
@@ -50,6 +53,6 @@
           </form>
         </article>
       </section>
-      <reviews></reviews>
+      <reviews-section prop-reviews="reviews" prop-product-rating="product.formattedRating"></reviews-section>
     </main>
 </pelela>
