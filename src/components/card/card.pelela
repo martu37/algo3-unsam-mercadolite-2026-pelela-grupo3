@@ -31,27 +31,27 @@
             <stars prop-rating="product.formattedRating"></stars>
         </div>
 
-        <h5
-            class="card-stock"
+        <span 
+            class="muted-text card-stock"
             if="showStock">
             <span bind-content="product.stock"></span>
             disponibles
-        </h5>
+        </span>
 
         <span
-            class="card-meta"
+            class="muted-text card-meta"
             if="showDate"
             bind-content="order.formattedDate">
         </span>
 
-        <h5
+        <span
             class="card-meta"
             if="showQuantity">
             Precio unitario
             <span bind-content="product.formattedPrice"></span>
             · Cantidad
             <span bind-content="order.quantity"></span>
-        </h5>
+        </span>
 
         <span
             class="card-status badge"
@@ -60,23 +60,23 @@
             bind-content="order.statusLabel">
         </span>
 
-        <h5
-            class="card-label"
+        <div
+            class="muted-text card-label"
             if="showTotalLabel">
             Total
-        </h5>
+        </div>
 
-        <h3
-            class="card-price"
+        <span
+            class="accent-text card-price"
             if="showPrice"
             bind-content="product.formattedPrice">
-        </h3>
+        </span>
 
-        <h3
-            class="card-price"
+        <span
+            class="accent-text card-price"
             if="showTotal"
             bind-content="order.formattedTotal">
-        </h3>
+        </span>
 
         <button
             class="button-view-details"

@@ -23,7 +23,7 @@
     <div class="empty-state-illustration">
       <span>ilustración</span>
     </div>
-    <h1>Todavía no hiciste ningún pedido</h1>
+    <div class="title">Todavía no hiciste ningún pedido</div>
     <p>
       Explorá el catálogo y encontrá productos para tu<br>
       primer pedido.
