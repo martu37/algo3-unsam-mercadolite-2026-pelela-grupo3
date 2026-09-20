@@ -1,3 +1,11 @@
+export type ReviewJSON = {
+  rating: number
+  comment: string
+  date: string
+  reviewerName: string
+  reviewerEmail: string
+}
+
 export class Review {
   constructor(
     public rating: number,
@@ -6,6 +14,10 @@ export class Review {
     public reviewerName: string,
     public reviewerEmail: string,
   ) {}
+
+  static fromJSON(json: ReviewJSON): Review {
+    return new Review(json.rating, json.comment, json.date, json.reviewerName, json.reviewerEmail)
+  }
 
   get reviewerInitial(): string {
     return this.reviewerName[0]

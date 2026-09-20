@@ -1,7 +1,6 @@
 import './styles.css'
 import './docs/maquetacion/badges.css'
 import './docs/maquetacion/button.css'
-import './docs/maquetacion/order-summary.css'
 import { router } from 'pelelajs'
 import { routes } from './routes'
 
