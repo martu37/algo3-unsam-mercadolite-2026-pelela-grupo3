@@ -1,4 +1,42 @@
-import type { Review } from './review'
+import { Review, type ReviewJSON } from './review'
+
+type Dimensions = {
+  width: number
+  height: number
+  depth: number
+}
+
+type Meta = {
+  createdAt: string
+  updatedAt: string
+  barcode: string
+  qrCode: string
+}
+
+export type ProductJSON = {
+  id: number
+  title: string
+  description: string
+  category: string
+  price: number
+  discountPercentage: number
+  rating: number
+  stock: number
+  tags: string[]
+  brand: string
+  sku: string
+  weight: number
+  dimensions: Dimensions
+  warrantyInformation: string
+  shippingInformation: string
+  availabilityStatus: string
+  reviews: ReviewJSON[]
+  returnPolicy: string
+  minimumOrderQuantity: number
+  meta: Meta
+  thumbnail: string
+  images: string[]
+}
 
 export class Product {
   constructor(
@@ -19,6 +57,27 @@ export class Product {
     public thumbnail?: string,
     public reviews: Review[] = [],
   ) {}
+
+  static fromJSON(json: ProductJSON): Product {
+    return new Product(
+      json.id,
+      json.title,
+      json.category,
+      json.price,
+      json.rating,
+      json.stock,
+      json.images,
+      json.minimumOrderQuantity,
+      json.description,
+      json.discountPercentage,
+      json.sku,
+      json.shippingInformation,
+      json.availabilityStatus,
+      json.returnPolicy,
+      json.thumbnail,
+      json.reviews.map(Review.fromJSON),
+    )
+  }
 
   get mainImage(): string {
     return this.images[0] ?? ''
