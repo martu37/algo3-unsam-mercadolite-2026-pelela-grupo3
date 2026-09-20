@@ -2,9 +2,9 @@
         <menu></menu>      
 
         <main class="catalog">
-            <h3 if="loading">Cargando productos...</h3>
-            <h3 if="hasError" bind-content="errorMessage"></h3>
-            <h3 if="isEmpty">No encontramos productos.</h3>
+            <div if="loading">Cargando productos...</div>
+            <div if="hasError" bind-content="errorMessage"></div>
+            <div if="isEmpty">No encontramos productos.</div>
             <section class="catalog-container">
                 <article for-each="product of products" click="viewProduct">
                     <card

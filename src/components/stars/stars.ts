@@ -1,6 +1,7 @@
 export class Stars {
   rating: number = 0
   maxStar: number = 5
+  mini: string = ''
 
   get roundedRating(): number {
     return Math.round(this.rating)

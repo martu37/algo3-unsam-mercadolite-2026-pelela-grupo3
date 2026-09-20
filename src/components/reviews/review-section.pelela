@@ -5,9 +5,9 @@
     <div class="reviews-container">
       <div class="reviews-summary-box">
       <span bind-content="productRating" class="title"></span>
-        <h3 style="font-size: 0.9rem;">
+        <span class="text-subtle">
           <stars prop-rating="productRating"></stars>
-        </h3>
+        </span>
         <h5 bind-content="totalReviews">reseñas</h5>
       </div>
 
@@ -15,14 +15,14 @@
         <article for-each="review of reviews" class="review-card">
           <div class="review-card-header">
             <div class="review-card-user-info">
-              <h4 bind-content="review.reviewerInitial" class="avatar"></h4>
-              <h4 bind-content="review.reviewerName"></h4>
+              <div bind-content="review.reviewerInitial" class="avatar"></div>
+              <div bind-content="review.reviewerName" class="text-subtle"></div>
             </div>
-            <h5 bind-content="review.formattedDate"></h5>
+            <span bind-content="review.formattedDate" class="muted-text"></span>
           </div>
-          <h3 style="font-size: 0.9rem;">
+          <span class="text-subtle">
             <stars prop-rating="review.rating"></stars>
-          </h3>
+          </span>
           <p bind-content="review.comment"></p>
           <hr class="divider">
         </article>
