@@ -1,5 +1,5 @@
 <pelela view-model="Stars">
-  <h3>
+  <div class="stars-color">
   <span for-each="star of stars" bind-content="star"></span>
-  </h3>
+  </div>
 </pelela>

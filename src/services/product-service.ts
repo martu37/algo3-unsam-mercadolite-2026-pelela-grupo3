@@ -1,5 +1,4 @@
-import { Product } from '../domain/product'
-import { Review } from '../domain/review'
+import { Product, type ProductJSON } from '../domain/product'
 
 const API_BASE_URL = 'https://dummyjson.com/'
 const API_VERSION = ''
@@ -9,52 +8,6 @@ type ProductsJSON = {
   total: number
   skip: number
   limit: number
-}
-
-type Dimensions = {
-  width: number
-  height: number
-  depth: number
-}
-
-type ReviewInd = {
-  rating: number
-  comment: string
-  date: string
-  reviewerName: string
-  reviewerEmail: string
-}
-
-type Meta = {
-  createdAt: string
-  updatedAt: string
-  barcode: string
-  qrCode: string
-}
-
-type ProductJSON = {
-  id: number
-  title: string
-  description: string
-  category: string
-  price: number
-  discountPercentage: number
-  rating: number
-  stock: number
-  tags: string[]
-  brand: string
-  sku: string
-  weight: number
-  dimensions: Dimensions
-  warrantyInformation: string
-  shippingInformation: string
-  availabilityStatus: string
-  reviews: ReviewInd[]
-  returnPolicy: string
-  minimumOrderQuantity: number
-  meta: Meta
-  thumbnail: string
-  images: string[]
 }
 
 export class HttpError extends Error {
@@ -67,18 +20,18 @@ export class HttpError extends Error {
 }
 
 class ProductService {
-  async allProducts(limit: number = 30, skip: number = 0): Promise<Product[]> {
+  async allProducts(limit: number = 8, skip: number = 0): Promise<Product[]> {
     const { products } = await this.get<ProductsJSON>(
       `${API_BASE_URL}/${API_VERSION}/products?limit=${limit}&skip=${skip}`,
     )
-    return products.map(toProduct)
+    return products.map(Product.fromJSON)
   }
 
   async dataProduct(idProduct: number): Promise<Product> {
     const response = await this.get<ProductJSON>(
       `${API_BASE_URL}/${API_VERSION}/products/${idProduct}`,
     )
-    return toProduct(response)
+    return Product.fromJSON(response)
   }
 
   private async get<T>(url: string): Promise<T> {
@@ -129,34 +82,5 @@ class ProductService {
     }
   }
 }
-
-const toProduct = (json: ProductJSON): Product =>
-  new Product(
-    json.id,
-    json.title,
-    json.category,
-    json.price,
-    json.rating,
-    json.stock,
-    json.images,
-    json.minimumOrderQuantity,
-    json.description,
-    json.discountPercentage,
-    json.sku,
-    json.shippingInformation,
-    json.availabilityStatus,
-    json.returnPolicy,
-    json.thumbnail,
-    json.reviews.map(toReviews),
-  )
-
-const toReviews = (json: ReviewInd): Review =>
-  new Review(
-    json.rating,
-    json.comment,
-    json.date,
-    json.reviewerName,
-    json.reviewerEmail, //
-  )
 
 export const productService: ProductService = new ProductService()
