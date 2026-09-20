@@ -28,7 +28,7 @@
         <div
             class="card-rating"
             if="showRating">
-            <span bind-content="product.rating"></span>
+            <stars prop-rating="product.formattedRating"></stars>
         </div>
 
         <h5

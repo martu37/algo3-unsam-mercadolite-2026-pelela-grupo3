@@ -19,7 +19,7 @@
           <span class="badge" bind-content="product.category"></span>
           <h1 bind-content="product.title"></h1>
           <div class="product-detail-container info">
-            <h3><stars prop-rating="product.formattedRating"></stars></h3>
+            <stars prop-rating="product.formattedRating"></stars>
             <h5 bind-content="product.formattedRating"></h5>
             <h5 bind-content="product.reviewsLen"></h5>
           </div>
