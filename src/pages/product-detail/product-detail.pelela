@@ -2,8 +2,8 @@
   <link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
   <menu prop-show-back="showBack"></menu>
   
-  <h3 if="loading">Cargando producto...</h3>
-  <h3 if="hasError" bind-content="errorMessage"></h3>
+  <div if="loading">Cargando producto...</div>
+  <div if="hasError" bind-content="errorMessage"></div>
 
   <main class="product-detail" if="hasProduct">
     <section class="product-detail-container">
@@ -19,25 +19,25 @@
           <span class="badge" bind-content="product.category"></span>
           <h1 bind-content="product.title"></h1>
           <div class="product-detail-container info">
-            <h3><stars prop-rating="product.formattedRating"></stars></h3>
-            <h5 bind-content="product.formattedRating"></h5>
-            <h5 bind-content="product.reviewsLen"></h5>
+            <stars prop-rating="product.formattedRating"></stars>
+            <span bind-content="product.formattedRating" class="text-subtle"></span>
+            <span bind-content="product.reviewsLen" class="muted-text"></span>
           </div>
           <div class="product-detail-container info">
-            <h3 bind-content="product.formattedPrice"></h3>
+            <span bind-content="product.formattedPrice" class="accent-text title"></span>
             <h5 class="badge discount">-9%</h5>
             <h5 class="product-detail-old-price">$6,01</h5>
           </div>
-          <h5 class="product-detail-container info spaced">
+          <div class="product-detail-container info spaced muted-text">
             <span class="product-code">SKU: <span bind-content="product.sku"></span></span>
             <span bind-content="product.shippingInformation"></span>
             <span bind-content="product.returnPolicy"></span>
-          </h5>
-          <h4 class="product-detail-stock">
+          </div>
+          <div class="product-detail-stock text-subtle">
             <i class="ph-fill ph-circle"></i>
             <span bind-content="product.availabilityStatus"></span>
             <span class="current-stock">— <span bind-content="product.stock"></span> disponibles</span>
-          </h4>
+          </div>
           <div class="product-detail-description">
             <p bind-content="product.description"></p>
           </div>
@@ -48,7 +48,7 @@
               <input class="quantity-value" value="42" />
               <button class="button-quantity">+</button>
             </div>
-            <h5>Pedido mínimo: <span bind-content="product.minimumOrderQuantity"></span> unidades</h5>
+            <span class="muted-text">Pedido mínimo: <span bind-content="product.minimumOrderQuantity"></span> unidades</span>
             <button type="button" click="makeOrder">Hacer pedido</button>
           </form>
         </article>
