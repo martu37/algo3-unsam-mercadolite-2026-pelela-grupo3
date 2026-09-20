@@ -1,6 +1,14 @@
+
+const CATALOG_PATH = '/catalog';
+const MY_ORDERS_PATH = '/my-orders';
+const CURRENT_PATH = 'nav-current';
 export class Menu {
-  showLogo: boolean = false
-  showSearchBar: boolean = false
-  showBack: boolean = false
-  showOrders: boolean = true
+  
+  get CurrentPath(): string {
+    return window.location.pathname;
+  }
+
+  
+
+
 }

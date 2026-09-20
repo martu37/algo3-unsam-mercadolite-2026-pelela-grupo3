@@ -1,5 +1,5 @@
 <pelela view-model="Catalog">
-        <menu prop-show-logo="showLogo" prop-show-search-bar="showSearchBar"></menu>      
+        <menu></menu>      
 
         <main class="catalog">
             <h3 if="loading">Cargando productos...</h3>
