@@ -7,16 +7,9 @@
           <h2>MercadoLite</h2>
         </a>
 
-        
-        <!-- <input
-          class="search-bar"
-          type="search"
-          placeholder="Buscar productos"
-        >  ESTO VA A CATALOGO UNICAMENTE-->
-
         <div class="nav-elements">
-          <a class="button-text" href="/catalog">Catálogo</a>
-          <a class="button-text" href="/my-orders">Mis pedidos</a>
+          <a class="button-text" bind-class="catalogClass" href="/catalog">Catálogo</a>
+          <a class="button-text" bind-class="myOrdersClass" href="/my-orders">Mis pedidos</a>
         </div>
 
       </nav>

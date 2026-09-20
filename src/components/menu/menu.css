@@ -36,7 +36,15 @@ header {
 
 .nav-elements {
 	display: flex;
+	align-items: center;
 	gap: 1.25rem;
+}
+
+.nav-current {
+	color: var(--primary-color);
+	background-color: var(--bg-primary);
+	padding: 0.5rem;
+	border-radius: var(--border-radius-default);
 }
 
 .search-bar {
