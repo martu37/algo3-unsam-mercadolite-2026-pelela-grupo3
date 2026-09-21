@@ -39,4 +39,14 @@ export class Catalog {
   viewProduct = ({ product }: { product: Product }): void => {
     router.navigateTo(`/products/${product.id}`)
   }
+
+  async page2(): Promise<void> {
+    try {
+      this.products = await productService.allProducts(8, 8)
+    } catch (error) {
+      handleError(error, this)
+    } finally {
+      this.loading = false
+    }
+  }
 }
