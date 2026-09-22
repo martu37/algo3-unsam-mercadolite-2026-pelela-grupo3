@@ -10,12 +10,14 @@ export class ProductDetail {
   images: string[] = []
   loading = true
   errorMessage = ''
+  orderAmount = 0
 
   async initialize(): Promise<void> {
     try {
       const { id } = router.urlParameters()
       this.product = await productService.dataProduct(Number(id))
       this.images = this.product.images
+      this.orderAmount = this.product.minimumOrderQuantity || 0
     } catch (error) {
       handleError(error, this)
     } finally {
@@ -37,5 +39,13 @@ export class ProductDetail {
 
   get reviews(): Review[] {
     return this.product?.reviews ?? []
+  }
+
+  minusOrder(): void {
+    if (this.orderAmount > (this.product?.minimumOrderQuantity || 0)) this.orderAmount--
+  }
+
+  addOrder(): void {
+    this.orderAmount++
   }
 }

@@ -4,12 +4,17 @@ import { Login } from './src/pages/login/login'
 import { MakeOrder } from './src/pages/make-order/make-order'
 import { MyOrders } from './src/pages/my-orders/my-orders'
 import { ProductDetail } from './src/pages/product-detail/product-detail'
+import { AppLayout } from './src/app-layout'
 
 export const routes: RouteDefinition[] = [
-  { path: '/', component: Login },
-  { path: '/catalog', component: Catalog },
-  { path: '/products/:id', component: ProductDetail },
-  { path: '/make-order', component: MakeOrder },
-  { path: '/my-orders', component: MyOrders },
-  { path: '*', component: Catalog },
+  { path: '/', layout: AppLayout, children: [
+      { path: '/catalog', component: Catalog },
+      { path: '/products/:id', component: ProductDetail },
+      { path: '/make-order', component: MakeOrder },
+      { path: '/my-orders', component: MyOrders },
+  ],
+},
+{ path: '/', component: Login },
+{ path: '*', component: Catalog }
+
 ]

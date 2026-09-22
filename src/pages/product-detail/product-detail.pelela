@@ -1,6 +1,5 @@
 <pelela view-model="ProductDetail">
   <link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css" />
-  <menu prop-show-back="showBack"></menu>
   
   <div if="loading">Cargando producto...</div>
   <div if="hasError" bind-content="errorMessage"></div>
@@ -44,9 +43,9 @@
           <form class="product-detail-quantity-section">
             <label class="quantity-label">Cantidad</label>
             <div class="quantity-controls">
-              <button class="button-quantity">-</button>
-              <input class="quantity-value" value="42" />
-              <button class="button-quantity">+</button>
+              <button type="button" class="button-quantity" click="minusOrder">-</button>
+              <input class="quantity-value" bind-value="orderAmount" />
+              <button type="button" class="button-quantity" click="addOrder">+</button>
             </div>
             <span class="muted-text">Pedido mínimo: <span bind-content="product.minimumOrderQuantity"></span> unidades</span>
             <button type="button" click="makeOrder">Hacer pedido</button>
