@@ -3,12 +3,8 @@ import type { Product } from '../../domain/product'
 import { handleError } from '../../services/errorHandler'
 import { productService } from '../../services/product-service'
 
-type Page = {
-  p: number
-}
-
 type PageContext = {
-  p: Page
+  p: number
   i: number
 }
 export class Catalog {
