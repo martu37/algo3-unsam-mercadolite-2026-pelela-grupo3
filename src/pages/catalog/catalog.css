@@ -117,7 +117,7 @@ pelela[view-model="Catalog"] {
 	padding: 0;
 }
 
-.pagination-page--active {
+.paginationPageActive{
 	background-color: var(--primary-color);
 	color: white;
 	border-color: var(--primary-color);
