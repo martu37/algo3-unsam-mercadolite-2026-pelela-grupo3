@@ -1,5 +1,4 @@
 <pelela view-model="MyOrders">
-  <menu prop-show-logo="showLogo" prop-show-search-bar="showSearchBar"></menu>
 
   <main class="my-orders" if="hasOrders">
     <div class="my-orders-header">
