@@ -1,5 +1,4 @@
 <pelela view-model="MyOrders">
-  <menu></menu>
 
   <main class="my-orders" if="hasOrders">
     <div class="my-orders-header">

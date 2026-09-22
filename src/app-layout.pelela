@@ -1,4 +1,6 @@
 <pelela view-model="AppLayout">
-  <menu></menu>
+  
+  <header><menu></menu></header>
+  <outlet></outlet>
   
 </pelela>

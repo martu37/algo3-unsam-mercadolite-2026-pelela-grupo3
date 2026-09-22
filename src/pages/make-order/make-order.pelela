@@ -1,6 +1,5 @@
 <pelela view-model="MakeOrder">
       
-      <menu></menu>
       
       <main class="checkout">
           <card
