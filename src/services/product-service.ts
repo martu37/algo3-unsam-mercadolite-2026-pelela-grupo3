@@ -34,6 +34,13 @@ class ProductService {
     return Product.fromJSON(response)
   }
 
+  async totalProductsCount(): Promise<number> {
+    const { total } = await this.get<{ total: number }>(
+      `${API_BASE_URL}/${API_VERSION}/products?limit=1&select=id`,
+    )
+    return total
+  }
+
   private async get<T>(url: string): Promise<T> {
     try {
       const response = await fetch(url)
