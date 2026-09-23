@@ -138,8 +138,7 @@ pelela[view-model="ProductDetail"] {
 	}
 
 	.product-code,
-	.current-stock,
-	.reviews {
+	.current-stock{
 		display: none;
 	}
 }
