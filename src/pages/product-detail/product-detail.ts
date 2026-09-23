@@ -1,7 +1,9 @@
 import { router } from 'pelelajs'
+import { Order } from '../../domain/order'
 import type { Product } from '../../domain/product'
 import type { Review } from '../../domain/review'
 import { handleError } from '../../services/errorHandler'
+import { orderService } from '../../services/order-service'
 import { productService } from '../../services/product-service'
 
 export class ProductDetail {
@@ -32,7 +34,10 @@ export class ProductDetail {
   }
 
   makeOrder(): void {
-    router.navigateTo('/make-order')
+    if (!this.product) return
+    const order: Order = new Order(this.product, 1, 'hola', 'pending')
+    const newOrder = orderService.add(order)
+    router.navigateTo(`/make-order/${newOrder.id}`)
   }
 
   get reviews(): Review[] {

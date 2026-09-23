@@ -45,7 +45,7 @@
         </span>
 
         <span
-            class="card-meta"
+            class="muted-text card-meta"
             if="showQuantity">
             Precio unitario
             <span bind-content="product.formattedPrice"></span>

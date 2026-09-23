@@ -9,7 +9,7 @@ export const routes: RouteDefinition[] = [
   { path: '/', component: Login },
   { path: '/catalog', component: Catalog },
   { path: '/products/:id', component: ProductDetail },
-  { path: '/make-order', component: MakeOrder },
+  { path: '/make-order/:id', component: MakeOrder },
   { path: '/my-orders', component: MyOrders },
   { path: '*', component: Catalog },
 ]
