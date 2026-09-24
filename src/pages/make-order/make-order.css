@@ -2,27 +2,27 @@ pelela[view-model="MakeOrder"] {
 	display: flex;
 	flex-direction: column;
 	min-height: 100vh;
+  align-self: center;
 }
 
 .checkout {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
-    width: 100%;
-    max-width: 700px;
+    align-items: center;
     padding: 40px 20px;
     gap: 25px;
     box-sizing: border-box;
+    justify-content: center;
 }
 
 
 .delivery {
     background-color: white;
-    width: 100%;
     padding: 30px;
     border-radius: var(--border-radius-default);
     box-shadow: var(--shadow-card);
     box-sizing: border-box;
+    align-self: center;
 }
 
 
