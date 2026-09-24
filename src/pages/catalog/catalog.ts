@@ -1,11 +1,9 @@
 import { router } from 'pelelajs'
-import { IndexHtmlTransform } from 'vite'
 import type { Product } from '../../domain/product'
 import { handleError } from '../../services/errorHandler'
 import { productService } from '../../services/product-service'
 
 type PageContext = Catalog & {
-  p: number
   i: number
 }
 
