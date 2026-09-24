@@ -10,6 +10,7 @@ class OrderService {
     this.contador += 1
     this.orders = [...this.orders, order]
   }
+
   allOrders(): Order[] {
     return [...this.orders]
   }
