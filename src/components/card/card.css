@@ -68,6 +68,7 @@
 
 .card.card-make-order {
     grid-template-columns: auto 1fr auto;
+    min-width: 523px;
     grid-template-areas:
 		"img . ."
 		"img name label"

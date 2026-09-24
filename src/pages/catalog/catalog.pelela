@@ -27,11 +27,9 @@
             </section>
 
             <section class="pagination">
-                <button class="button-pagination disabled">Anterior</button>
-                <button class="pagination-page pagination-page--active">1</button>
-                <button class="pagination-page">2</button>
-                <button class="pagination-page">3</button>
-                <button class="button-pagination">Siguiente</button>
+                <button class="button-pagination" bind-class="isFirstPage" click="previousPage">Anterior</button>
+                <button for-each="p of pages" index="i" class="pagination-page" bind-class="p.activePage" click="goToPage" bind-content="p.numero"></button>
+                <button class="button-pagination" bind-class="isLastPage" click="nextPage">Siguiente</button>
             </section>
         </main>
 </pelela>

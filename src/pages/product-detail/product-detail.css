@@ -9,12 +9,11 @@ pelela[view-model="ProductDetail"] {
 
 .product-detail {
 	width: 100%;
-	max-width: 75rem;
 	display: flex;
 	flex-direction: column;
 	padding: 1.9rem 1.4rem;
 	box-sizing: border-box;
-	align-self: center;
+	align-items: center;
 }
 
 .product-detail-container {
@@ -138,8 +137,7 @@ pelela[view-model="ProductDetail"] {
 	}
 
 	.product-code,
-	.current-stock,
-	.reviews {
+	.current-stock{
 		display: none;
 	}
 }
