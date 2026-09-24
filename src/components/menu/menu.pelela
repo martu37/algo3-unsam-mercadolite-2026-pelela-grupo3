@@ -8,8 +8,8 @@
         </a>
 
         <div class="nav-elements">
-          <a class="button-text" bind-class="catalogClass" href="/catalog">Catálogo</a>
-          <a class="button-text" bind-class="myOrdersClass" href="/my-orders">Mis pedidos</a>
+          <a class="button-text" bind-class="catalogClass" click="goToCatalog">Catálogo</a>
+          <a class="button-text" bind-class="myOrdersClass" click="goToMyOrders">Mis pedidos</a>
         </div>
 
       </nav>
