@@ -6,7 +6,7 @@
       <span class="my-orders-count" bind-content="ordersCount"></span>
     </div>
 
-    <div class="order-summary" for-each="order of orders">
+    <div class="my-orders-cards" for-each="order of orders">
       <card
         prop-product="order.product"
         prop-order="order"

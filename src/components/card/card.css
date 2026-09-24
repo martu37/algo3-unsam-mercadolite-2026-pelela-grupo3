@@ -89,5 +89,6 @@
         "img . . btn-cancel"
 }
 
-.card-my-orders .card-price {
+.card-my-orders .card-image {
+    width: 6rem; height: 6rem;
 }

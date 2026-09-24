@@ -31,6 +31,7 @@ button {
 .button-cancel {
     color: var(--error-color);
     background-color: transparent;
+    justify-content: stretch;
 }
 
 .button-pagination {
