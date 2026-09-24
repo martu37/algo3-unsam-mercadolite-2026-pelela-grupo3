@@ -1,11 +1,24 @@
 import { router } from 'pelelajs'
 import { orderService } from '../../services/order-service'
+
 export class Login {
   newUserName: string = ''
+  showError: boolean = false
 
   loginUser(): void {
-    this.newUserName = this.newUserName
-    localStorage.setItem('userName', this.newUserName)
+    const input = document.getElementById('userNameInput')
+    const trimmedName = this.newUserName.trim()
+
+    if (!trimmedName) {
+      this.showError = true
+      input?.classList.add('field-input-error')
+      return
+    }
+
+    this.showError = false
+    input?.classList.remove('field-input-error')
+    this.newUserName = trimmedName
+    localStorage.setItem('userName', trimmedName)
     router.navigateTo(`/catalog`)
   }
 }

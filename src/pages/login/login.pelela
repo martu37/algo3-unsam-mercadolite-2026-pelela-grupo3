@@ -9,8 +9,9 @@
       <div class="login-form">
         <label class="login-form-label">
           Decinos tu nombre
-          <input type="text" placeholder="Ej: Julieta Fernández" bind-value="newUserName">
+          <input id="userNameInput" type="text" class="field-input" placeholder="Ej: Julieta Fernández" bind-value="newUserName">
         </label>
+        <span if="showError" class="field-error">El nombre no puede ser nulo</span>
         <button click="loginUser">Ingresar</button>
       </div>
     </div>

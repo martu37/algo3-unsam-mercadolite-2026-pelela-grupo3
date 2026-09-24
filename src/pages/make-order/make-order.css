@@ -60,15 +60,6 @@ pelela[view-model="MakeOrder"] {
   font-size: 0.9rem;
 }
 
-.field-input-error {
-  border-color: var(--error-color);
-  background-color: #fdecec;   
-}
-
-.field-error {
-  font-size: 0.8rem;
-  color: var(--error-color);
-}
 
 .field-row {
   display: flex;
