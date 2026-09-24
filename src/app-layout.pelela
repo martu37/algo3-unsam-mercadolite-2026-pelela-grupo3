@@ -1,4 +1,6 @@
 <pelela view-model="AppLayout">
-  <h1>AppLayout Component</h1>
-  <!-- Add your template here -->
+  
+  <header><menu></menu></header>
+  <outlet></outlet>
+  
 </pelela>

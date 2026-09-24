@@ -2,27 +2,15 @@
     <header>
       <nav class="header-nav">
 
-        <a class="header-nav-left" href="/" if="showLogo">
+        <a class="header-nav-left" href="/">
           <span class="logo">M</span>
           <h2>MercadoLite</h2>
         </a>
 
-        <a class="header-back" href="/catalog"  if="showBack">
-          <span class="material-symbols-outlined">arrow_back</span>
-            Volver
-          <span class="header-back-extra">al catálogo</span>
-        </a>
-
-        <input
-          class="search-bar"
-          type="search"
-          placeholder="Buscar productos"
-          if="showSearchBar"
-        >
-
-        <a class="button-text" href="/my-orders" if="showOrders">
-          Mis pedidos
-        </a>
+        <div class="nav-elements">
+          <a class="button-text" bind-class="catalogClass" href="/catalog">Catálogo</a>
+          <a class="button-text" bind-class="myOrdersClass" href="/my-orders">Mis pedidos</a>
+        </div>
 
       </nav>
     </header>

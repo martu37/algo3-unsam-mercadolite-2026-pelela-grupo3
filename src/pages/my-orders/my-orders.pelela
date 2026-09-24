@@ -1,5 +1,4 @@
 <pelela view-model="MyOrders">
-  <menu prop-show-logo="showLogo" prop-show-search-bar="showSearchBar"></menu>
 
   <main class="my-orders" if="hasOrders">
     <div class="my-orders-header">
@@ -7,16 +6,20 @@
       <span class="my-orders-count" bind-content="ordersCount"></span>
     </div>
 
-    <article class="order-summary" for-each="order of orders">
-      <img class="order-summary-image" bind-src="order.product.mainImage" bind-alt="order.product.title"/>
-      <span class="order-summary-id" bind-content="order.label"></span>
-      <h2 class="order-summary-name" bind-content="order.product.title"></h2>
-      <span class="order-summary-meta" bind-content="order.formattedDate"></span>
-      <span class="badge" bind-class="order.statusClass" bind-content="order.statusLabel"></span>
-      <span class="order-summary-price" bind-content="order.formattedTotal"></span>
-      <button class="button-view-details" click="viewDetail">Ver detalle</button>
-      <button class="button-cancel" click="cancelOrder">Cancelar</button>
-    </article>
+    <div class="order-summary" for-each="order of orders">
+      <card
+        prop-product="order.product"
+        prop-order="order"
+        prop-screen="screenCardType"
+        prop-show-image="showImage"
+        prop-show-id="showId"
+        prop-show-title="showTitle"
+        prop-show-date="showDate"
+        prop-show-status="showStatus"
+        prop-show-total="showTotal"
+        prop-show-actions="showActions">
+      </card>
+    </div>
   </main>
 
   <article class="empty-state" if="isEmpty">

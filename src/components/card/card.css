@@ -21,10 +21,10 @@
 .card-label { grid-area: label; justify-self: end; align-self: end;}
 .card-rating { grid-area: rating;}
 .card-stock { grid-area: stock;}
-.card-status { grid-area: status; align-self: center; justify-self: end; }
-.status-confirmed { align-self:end;}
-.button-view-details { grid-area: btn-view; justify-self: end; }
-.button-cancel { grid-area: btn-cancel; justify-self: end;}
+.card-status { grid-area: status; align-self: center; justify-self: center; }
+.status-confirmed { align-self:center;}
+.button-view-details { grid-area: btn-view; justify-self: center; }
+.button-cancel { grid-area: btn-cancel; justify-self: center;}
 
 .card.card-catalog {
 	grid-template-columns: 1fr;
@@ -81,10 +81,12 @@
 .card.card-my-orders {
     grid-template-columns: auto 1fr auto auto;
     grid-template-areas:
+        "img . . btn-view"
      	"img id status btn-view"
-		"img id status btn-view"
-		"img name status btn-view"
 		"img name price btn-cancel"
-		"img meta price btn-cancel"
-		"img meta price btn-cancel";
+		"img meta . btn-cancel"
+        "img . . btn-cancel"
+}
+
+.card-my-orders .card-price {
 }

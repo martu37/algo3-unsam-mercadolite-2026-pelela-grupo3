@@ -47,7 +47,7 @@ export class Product {
     public rating: number,
     public stock: number,
     public images: string[] = [],
-    public minimumOrderQuantity?: number,
+    public minimumOrderQuantity: number,
     public description?: string,
     public discountPercentage?: number,
     public sku?: string,

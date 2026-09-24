@@ -1,18 +1,15 @@
-import { Order } from '../domain/order'
+import type { Order } from '../domain/order'
 
 class OrderService {
   private orders: Order[] = []
 
   contador: number = 0
 
-  add(order: Order): Order {
-    const newOrder = new Order(order.product, order.quantity, order.date, order.status)
-    newOrder.id = this.contador
+  add(order: Order): void {
+    order.id = this.contador
     this.contador += 1
-    this.orders = [...this.orders, newOrder]
-    return newOrder
+    this.orders = [...this.orders, order]
   }
-
   allOrders(): Order[] {
     return [...this.orders]
   }

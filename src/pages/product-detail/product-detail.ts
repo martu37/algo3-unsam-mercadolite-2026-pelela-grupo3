@@ -36,8 +36,8 @@ export class ProductDetail {
   makeOrder(): void {
     if (!this.product) return
     const order: Order = new Order(this.product, 1, 'hola', 'pending')
-    const newOrder = orderService.add(order)
-    router.navigateTo(`/make-order/${newOrder.id}`)
+    orderService.add(order)
+    router.navigateTo(`/make-order/${order.id}`)
   }
 
   get reviews(): Review[] {
