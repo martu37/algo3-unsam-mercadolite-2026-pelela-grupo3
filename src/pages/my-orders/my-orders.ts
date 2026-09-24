@@ -6,6 +6,16 @@ export class MyOrders {
   showLogo: boolean = true
   showSearchBar: boolean = true
 
+  screenCardType = 'card-my-orders'
+
+  showImage = true
+  showId = true
+  showTitle = true
+  showDate = true
+  showStatus = true
+  showTotal = true
+  showActions = true
+
   orders: Order[] = orderService.allOrders()
 
   get hasOrders(): boolean {

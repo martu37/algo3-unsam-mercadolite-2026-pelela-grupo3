@@ -1,6 +1,8 @@
 import { router } from 'pelelajs'
 import type { Order } from '../../domain/order'
 
+import { orderService } from '../../services/order-service'
+
 export class MakeOrder {
   showBack: boolean = true
   showSearchBar: boolean = true
@@ -14,6 +16,15 @@ export class MakeOrder {
   showQuantity = true
   showTotalLabel = true
   showTotal = true
+
+  initialize(): void {
+    const { id } = router.urlParameters()
+    this.order = orderService.allOrders().find((each) => each.id === Number(id)) ?? null
+  }
+
+  get hasOrder(): boolean {
+    return this.order !== null
+  }
 
   confirmOrder(): void {
     router.navigateTo('/my-orders')

@@ -3,8 +3,12 @@ import type { Order } from '../domain/order'
 class OrderService {
   private orders: Order[] = []
 
+  contador: number = 0
+
   add(order: Order): void {
-    this.orders.push(order)
+    order.id = this.contador
+    this.contador += 1
+    this.orders = [...this.orders, order]
   }
   allOrders(): Order[] {
     return [...this.orders]

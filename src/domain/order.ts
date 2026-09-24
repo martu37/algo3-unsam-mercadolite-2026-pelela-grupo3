@@ -2,8 +2,9 @@ import type { Product } from './product'
 export type OrderStatus = 'confirmed' | 'pending'
 
 export class Order {
+  id: number | null = null
+
   constructor(
-    public id: number,
     public product: Product,
     public quantity: number,
     public date: string,
