@@ -183,3 +183,13 @@ hr.divider {
 .product-rating {
 	color: var(--accent-color);
 }
+
+.field-input-error {
+  border-color: var(--error-color);
+  background-color: #fdecec;   
+}
+
+.field-error {
+  font-size: 0.8rem;
+  color: var(--error-color);
+}
