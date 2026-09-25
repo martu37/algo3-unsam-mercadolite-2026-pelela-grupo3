@@ -1,0 +1,88 @@
+.delivery {
+    background-color: white;
+    padding: 30px;
+    border-radius: var(--border-radius-default);
+    box-shadow: var(--shadow-card);
+    box-sizing: border-box;
+    align-self: center;
+}
+
+
+.delivery-title {
+    margin-top: 0;
+    margin-bottom: 1.8rem;
+    font-size: 1.4rem;
+}
+
+.delivery-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.field {
+    display: flex;
+    flex-direction: column; 
+    gap: 0.35rem;
+}
+
+.field-label {
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.field-input {
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius-default);
+    background-color: white;
+    box-shadow: none;         
+    outline: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.field-input-error {
+    border-color: var(--error-color);
+    background-color: #fdecec;   
+}
+
+.field-error {
+    font-size: 0.8rem;
+    color: var(--error-color);
+}
+
+.field-row {
+    display: flex;
+    gap: 15px;
+}
+
+.field-row .field {
+    flex: 1; 
+    min-width: 0;
+}
+
+.delivery-actions {
+    display: flex;
+    justify-content: flex-end; 
+    gap: 1rem;
+    margin-top: 20px;
+}
+
+.input-readonly {
+    border: none;
+    background-color: transparent;
+    padding: 0;
+    pointer-events: none;
+    font-weight: bold;
+}
+
+@media (max-width:375px){
+    .field-row {
+        flex-direction: column;
+    }
+
+    .delivery-actions{
+        flex-direction: column;
+    }
+}
