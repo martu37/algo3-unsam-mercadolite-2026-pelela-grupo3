@@ -37,7 +37,12 @@ export class ProductDetail {
 
   makeOrder(): void {
     if (!this.product) return
-    const order: Order = new Order(this.product, 1, 'hola', 'pending')
+    const order: Order = new Order(
+      this.product,
+      this.orderAmount,
+      new Date().toISOString(),
+      'pending',
+    )
     orderService.add(order)
     router.navigateTo(`/make-order/${order.id}?mode=readonly`)
   }
