@@ -4,6 +4,7 @@ import { Catalog } from './src/pages/catalog/catalog'
 import { Login } from './src/pages/login/login'
 import { MakeOrder } from './src/pages/make-order/make-order'
 import { MyOrders } from './src/pages/my-orders/my-orders'
+import { NotFound } from './src/pages/not-found/not-found'
 import { ProductDetail } from './src/pages/product-detail/product-detail'
 import { CATALOG_PATH, MAKE_ORDER_PATH, MY_ORDERS_PATH, PRODUCTS_PATH } from './src/paths'
 
@@ -19,5 +20,5 @@ export const routes: RouteDefinition[] = [
     ],
   },
   { path: '/', component: Login },
-  { path: '*', component: Catalog },
+  { path: '*', component: NotFound },
 ]

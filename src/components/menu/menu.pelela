@@ -2,7 +2,7 @@
     <header>
       <nav class="header-nav">
 
-        <a class="header-nav-left" href="/">
+        <a class="header-nav-left">
           <span class="logo">M</span>
           <h2>MercadoLite</h2>
         </a>
