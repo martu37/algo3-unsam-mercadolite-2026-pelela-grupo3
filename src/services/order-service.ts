@@ -1,6 +1,6 @@
 import { router } from 'pelelajs'
 import type { Order } from '../domain/order'
-import { MY_ORDERS_PATH } from '../paths'
+import { MY_ORDERS_PATH } from '../navigation/paths'
 
 class OrderService {
   private orders: Order[] = []

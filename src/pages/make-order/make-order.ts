@@ -1,6 +1,5 @@
 import { router } from 'pelelajs'
 import type { Order } from '../../domain/order'
-import { CATALOG_PATH, MY_ORDERS_PATH } from '../../paths'
 import { orderService } from '../../services/order-service'
 
 export class MakeOrder {
@@ -19,9 +18,5 @@ export class MakeOrder {
   initialize(): void {
     const { id } = router.urlParameters()
     this.order = orderService.findOrder(id)
-  }
-
-  get hasOrder(): boolean {
-    return this.order !== null
   }
 }

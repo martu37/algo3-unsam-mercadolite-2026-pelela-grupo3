@@ -1,8 +1,8 @@
-<pelela view-model="OrderDelivery">
+<component view-model="OrderDelivery">
   <section class="delivery">
     <h2 class="delivery-title">
       Datos de entrega
-      <span if="showError" class="field-error"">*faltan completar campos</span>
+      <span if="showError" class="field-error">*faltan completar campos</span>
     </h2>
     <form class="delivery-form">
       <div class="field">
@@ -46,4 +46,4 @@
       </div>
     </form>
   </section>
-</pelela>
+</component>

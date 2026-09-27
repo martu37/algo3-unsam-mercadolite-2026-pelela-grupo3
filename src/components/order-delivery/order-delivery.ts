@@ -1,6 +1,7 @@
 import { router } from 'pelelajs'
 import type { Delivery } from '../../domain/delivery'
 import type { Order } from '../../domain/order'
+import { CATALOG_PATH, MY_ORDERS_PATH } from '../../navigation/paths'
 import { orderService } from '../../services/order-service'
 
 export class OrderDelivery {
@@ -10,7 +11,7 @@ export class OrderDelivery {
   showError: boolean = false
   showEmailError: boolean = false
 
-  initialize(query?: Record<string, string>): void {
+  initialize(): void {
     const { mode } = router.searchParameters()
     const { id } = router.urlParameters()
 
@@ -63,11 +64,11 @@ export class OrderDelivery {
       orderService.confirm(this.order)
     }
 
-    router.navigateTo('/my-orders')
+    router.navigateTo(MY_ORDERS_PATH)
   }
 
   cancel(): void {
-    router.navigateTo('/catalog')
+    router.navigateTo(CATALOG_PATH)
   }
 
   get inputClass(): Record<string, boolean> {
