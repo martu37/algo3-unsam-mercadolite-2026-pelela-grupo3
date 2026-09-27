@@ -17,7 +17,7 @@ export class OrderDelivery {
     if (mode === 'readonly') {
       this.isReadOnly = true
     }
-    this.order = orderService.allOrders().find((each) => each.id === Number(id)) ?? null
+    this.order = orderService.findOrder(id)
   }
 
   isValidEmail(email: string): boolean {
@@ -58,11 +58,12 @@ export class OrderDelivery {
     }
 
     this.showError = false
-    router.navigateTo('/my-orders')
 
     if (this.order) {
-      orderService.add(this.order)
+      orderService.confirm(this.order)
     }
+
+    router.navigateTo('/my-orders')
   }
 
   cancel(): void {

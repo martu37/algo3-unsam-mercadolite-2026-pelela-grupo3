@@ -18,7 +18,7 @@ export class MakeOrder {
 
   initialize(): void {
     const { id } = router.urlParameters()
-    this.order = orderService.allOrders().find((each) => each.id === Number(id)) ?? null
+    this.order = orderService.findOrder(id)
   }
 
   get hasOrder(): boolean {
