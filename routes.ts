@@ -1,5 +1,5 @@
 import type { RouteDefinition } from 'pelelajs'
-import { AppLayout } from './src/app-layout'
+import { AppLayout } from './src/components/layout/app-layout'
 import { Catalog } from './src/pages/catalog/catalog'
 import { Login } from './src/pages/login/login'
 import { MakeOrder } from './src/pages/make-order/make-order'

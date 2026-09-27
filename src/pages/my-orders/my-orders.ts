@@ -1,9 +1,11 @@
 import { router } from 'pelelajs'
 import type { Order } from '../../domain/order'
 import { orderService } from '../../services/order-service'
+import { MY_ORDERS_PAGE } from '../page-name'
 
 export class MyOrders {
   searchTerm: string = ''
+  pageName: string = ''
 
   screenCardType = 'card-my-orders'
 
@@ -16,6 +18,10 @@ export class MyOrders {
   showActions = true
 
   orders: Order[] = orderService.allOrders()
+
+  initialize(): void {
+    this.pageName = MY_ORDERS_PAGE
+  }
 
   get hasOrders(): boolean {
     return this.orders.length > 0

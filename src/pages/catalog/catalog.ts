@@ -3,6 +3,7 @@ import type { Product } from '../../domain/product'
 import { handleError } from '../../services/errorHandler'
 import { orderService } from '../../services/order-service'
 import { productService } from '../../services/product-service'
+import { CATALOG_PAGE } from '../page-name'
 
 type PageContext = Catalog & {
   i: number
@@ -19,6 +20,7 @@ export class Catalog {
   loading = true
   errorMessage = ''
   searchTerm: string = ''
+  pageName: string = ''
 
   screenCardType = 'card-catalog'
 
@@ -36,6 +38,7 @@ export class Catalog {
   }
 
   async initialize(): Promise<void> {
+    this.pageName = CATALOG_PAGE
     try {
       const total = await productService.totalProductsCount()
       this.totalPages = Math.ceil(total / this.maxProducts)

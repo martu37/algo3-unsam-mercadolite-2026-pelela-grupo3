@@ -4,8 +4,7 @@ import type { Order } from '../../domain/order'
 import { orderService } from '../../services/order-service'
 
 export class MakeOrder {
-  showBack: boolean = true
-  showSearchBar: boolean = true
+  pageName: string = ''
 
   order: Order | null = null
 

@@ -7,12 +7,12 @@ import { orderService } from '../../services/order-service'
 import { productService } from '../../services/product-service'
 
 export class ProductDetail {
-  showBack: boolean = true
   product: Product | null = null
   images: string[] = []
   loading = true
   errorMessage = ''
   orderAmount = 0
+  pageName: string = ''
 
   async initialize(): Promise<void> {
     try {

@@ -2,12 +2,10 @@
          
         
         <main class="catalog">
-            <div if="loading">Cargando productos...</div>
-            <div if="hasError" bind-content="errorMessage"></div>
-            
-
             <search-bar link-search-term="searchTerm"></search-bar>
 
+            <div if="loading">Cargando productos...</div>
+            <div if="hasError" bind-content="errorMessage"></div>
             <div if="isEmpty">No encontramos productos.</div>
             
             <section class="catalog-container">

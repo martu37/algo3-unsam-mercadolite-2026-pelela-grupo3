@@ -1,23 +1,17 @@
 import { router } from 'pelelajs'
+import { CATALOG_PAGE, MY_ORDERS_PAGE } from '../../pages/page-name'
 
-const CATALOG_PATH = '/catalog'
-const MY_ORDERS_PATH = '/my-orders'
-const CURRENT_PATH = 'nav-current'
-
-export const isCurrentPath = (currentPath: string, linkPath: string): boolean =>
-  currentPath === linkPath
+const CURRENT_PAGE_CLASS = 'nav-current'
 
 export class Menu {
-  get CurrentPath(): string {
-    return window.location.pathname
-  }
+  pageName: string = ''
 
   get catalogClass(): string {
-    return isCurrentPath(this.CurrentPath, CATALOG_PATH) ? CURRENT_PATH : ''
+    return this.pageName === CATALOG_PAGE ? CURRENT_PAGE_CLASS : ''
   }
 
   get myOrdersClass(): string {
-    return isCurrentPath(this.CurrentPath, MY_ORDERS_PATH) ? CURRENT_PATH : ''
+    return this.pageName === MY_ORDERS_PAGE ? CURRENT_PAGE_CLASS : ''
   }
 
   goToCatalog(): void {
