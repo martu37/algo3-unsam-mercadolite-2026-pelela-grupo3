@@ -8,9 +8,9 @@
     <section class="product-detail-container">
       <article class="product-detail-media">
         <div class="product-detail-image">
-            <img bind-src="product.mainImage" bind-alt="product.title">
-            <div class="carrousel">
-              <img class="carrousel-item carrousel-item--active" for-each="image of images" bind-src="image" bind-alt="product.title">
+            <img bind-src="selectedImage" bind-alt="product.title">
+            <div class="carrousel" if="hasManyImages">
+              <img class="carrousel-item" for-each="image of carrouselImages" index="i" bind-src="image.src" bind-class="image.activeClass" bind-alt="product.title" click="selectImage">
             </div>
           </div>
         </article>
@@ -24,8 +24,8 @@
           </div>
           <div class="product-detail-container info">
             <span bind-content="product.formattedPrice" class="accent-text title"></span>
-            <h5 class="badge discount">-9%</h5>
-            <h5 class="product-detail-old-price">$6,01</h5>
+            <h5 class="badge discount"></h5>
+            <h5 class="product-detail-old-price"></h5>
           </div>
           <div class="product-detail-container info spaced muted-text">
             <span class="product-code">SKU: <span bind-content="product.sku"></span></span>

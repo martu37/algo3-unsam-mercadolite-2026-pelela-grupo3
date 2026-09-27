@@ -1,6 +1,5 @@
 import { router } from 'pelelajs'
 import { CATALOG_PATH } from '../../paths'
-import { orderService } from '../../services/order-service'
 
 export class Login {
   newUserName: string = ''
