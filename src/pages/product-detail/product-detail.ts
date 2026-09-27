@@ -68,7 +68,7 @@ export class ProductDetail {
       new Date().toISOString(),
       'pending',
     )
-    orderService.add(order)
+    orderService.createDraft(order)
     router.navigateTo(`${MAKE_ORDER_PATH}/${order.id}`)
   }
 

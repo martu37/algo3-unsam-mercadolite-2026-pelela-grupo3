@@ -1,6 +1,6 @@
 import { Delivery } from './delivery'
 import type { Product } from './product'
-export type OrderStatus = 'confirmed' | 'pending'
+export type OrderStatus = 'pending' | 'canceled'
 
 export class Order {
   id: string | null = null
@@ -22,11 +22,11 @@ export class Order {
   }
 
   get statusClass(): string {
-    return this.status === 'confirmed' ? 'status-confirmed' : 'status-pending'
+    return this.status === 'canceled' ? 'status-canceled' : 'status-pending'
   }
 
   get statusLabel(): string {
-    return this.status === 'confirmed' ? 'Confirmado' : 'Pendiente'
+    return this.status === 'canceled' ? 'Cancelado' : 'Pendiente'
   }
 
   get formattedTotal(): string {
