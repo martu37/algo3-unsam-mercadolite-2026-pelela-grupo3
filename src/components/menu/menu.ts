@@ -1,5 +1,6 @@
 import { router } from 'pelelajs'
 import { CATALOG_PAGE, MY_ORDERS_PAGE } from '../../pages/page-name'
+import { CATALOG_PATH, MY_ORDERS_PATH } from '../../paths'
 
 const CURRENT_PAGE_CLASS = 'nav-current'
 
@@ -15,10 +16,10 @@ export class Menu {
   }
 
   goToCatalog(): void {
-    router.navigateTo('/catalog')
+    router.navigateTo(CATALOG_PATH)
   }
 
   goToMyOrders(): void {
-    router.navigateTo('/my-orders')
+    router.navigateTo(MY_ORDERS_PATH)
   }
 }

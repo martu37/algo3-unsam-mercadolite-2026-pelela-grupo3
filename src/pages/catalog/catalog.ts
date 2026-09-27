@@ -1,5 +1,6 @@
 import { router } from 'pelelajs'
 import type { Product } from '../../domain/product'
+import { PRODUCTS_PATH } from '../../paths'
 import { handleError } from '../../services/errorHandler'
 import { orderService } from '../../services/order-service'
 import { productService } from '../../services/product-service'
@@ -82,7 +83,7 @@ export class Catalog {
   }
 
   viewProduct = ({ product }: { product: Product }): void => {
-    router.navigateTo(`/products/${product.id}`)
+    router.navigateTo(`${PRODUCTS_PATH}/${product.id}`)
   }
 
   get pages(): PageItem[] {

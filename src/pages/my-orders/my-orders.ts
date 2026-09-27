@@ -1,5 +1,6 @@
 import { router } from 'pelelajs'
 import type { Order } from '../../domain/order'
+import { CATALOG_PATH } from '../../paths'
 import { orderService } from '../../services/order-service'
 import { MY_ORDERS_PAGE } from '../page-name'
 
@@ -37,7 +38,7 @@ export class MyOrders {
   }
 
   goToCatalog(): void {
-    router.navigateTo('/catalog')
+    router.navigateTo(CATALOG_PATH)
   }
 
   viewDetail = ({ order }: { order: Order }): void => {
