@@ -86,7 +86,8 @@
 
         <button
             class="button-cancel"
-            if="showActions">
+            if="showActions"
+            click="cancelOrder">
             Cancelar
         </button>
     </article>

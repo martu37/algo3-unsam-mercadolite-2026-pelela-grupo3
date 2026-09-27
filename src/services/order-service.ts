@@ -16,7 +16,7 @@ class OrderService {
   }
 
   remove(order: Order): void {
-    this.orders = this.orders.filter((each) => each !== order)
+    this.orders = this.orders.filter((each) => each.id !== order.id)
   }
 }
 
