@@ -41,10 +41,6 @@ export class MyOrders {
     router.navigateTo(CATALOG_PATH)
   }
 
-  viewDetail = ({ order }: { order: Order }): void => {
-    router.navigateTo(`${MAKE_ORDER_PATH}/${order.id}`)
-  }
-
   cancelOrder = (vm: { orders: Order[]; order: Order }): void => {
     orderService.remove(vm.order)
     vm.orders = orderService.allOrders()

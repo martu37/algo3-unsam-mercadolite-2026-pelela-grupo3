@@ -3,7 +3,6 @@ import type { Product } from '../../domain/product'
 import { CATALOG_PAGE } from '../../navigation/page-name'
 import { PRODUCTS_PATH } from '../../navigation/paths'
 import { handleError } from '../../services/errorHandler'
-import { orderService } from '../../services/order-service'
 import { productService } from '../../services/product-service'
 
 type PageContext = Catalog & {

@@ -1,7 +1,7 @@
 import { router } from 'pelelajs'
 import type { Order } from '../../domain/order'
 import type { Product } from '../../domain/product'
-import { MAKE_ORDER_PATH } from '../../paths'
+import { MAKE_ORDER_PATH } from '../../navigation/paths'
 
 export class Card {
   product: Product | null = null
