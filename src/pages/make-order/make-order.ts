@@ -1,11 +1,10 @@
 import { router } from 'pelelajs'
 import type { Order } from '../../domain/order'
-
+import { CATALOG_PATH, MY_ORDERS_PATH } from '../../paths'
 import { orderService } from '../../services/order-service'
 
 export class MakeOrder {
-  showBack: boolean = true
-  showSearchBar: boolean = true
+  pageName: string = ''
 
   order: Order | null = null
 
@@ -27,10 +26,10 @@ export class MakeOrder {
   }
 
   confirmOrder(): void {
-    router.navigateTo('/my-orders')
+    router.navigateTo(MY_ORDERS_PATH)
   }
 
   cancel(): void {
-    router.navigateTo('/catalog')
+    router.navigateTo(CATALOG_PATH)
   }
 }

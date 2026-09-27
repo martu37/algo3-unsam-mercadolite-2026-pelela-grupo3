@@ -2,17 +2,18 @@ import { router } from 'pelelajs'
 import { Order } from '../../domain/order'
 import type { Product } from '../../domain/product'
 import type { Review } from '../../domain/review'
+import { MAKE_ORDER_PATH } from '../../paths'
 import { handleError } from '../../services/errorHandler'
 import { orderService } from '../../services/order-service'
 import { productService } from '../../services/product-service'
 
 export class ProductDetail {
-  showBack: boolean = true
   product: Product | null = null
   images: string[] = []
   loading = true
   errorMessage = ''
   orderAmount = 0
+  pageName: string = ''
 
   async initialize(): Promise<void> {
     try {
@@ -44,7 +45,7 @@ export class ProductDetail {
       'pending',
     )
     orderService.add(order)
-    router.navigateTo(`/make-order/${order.id}`)
+    router.navigateTo(`${MAKE_ORDER_PATH}/${order.id}`)
   }
 
   get reviews(): Review[] {

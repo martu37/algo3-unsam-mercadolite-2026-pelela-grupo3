@@ -1,12 +1,15 @@
 <pelela view-model="MyOrders">
 
   <main class="my-orders" if="hasOrders">
+    
+    <search-bar link-search-term="searchTerm"></search-bar>
+
     <div class="my-orders-header">
       <h1>Mis pedidos</h1>
       <span class="my-orders-count" bind-content="ordersCount"></span>
     </div>
 
-    <div class="my-orders-cards" for-each="order of orders">
+    <div class="my-orders-cards" for-each="order of searchedOrders">
       <card
         prop-product="order.product"
         prop-order="order"
@@ -20,6 +23,7 @@
         prop-show-actions="showActions">
       </card>
     </div>
+    <p if="noMatchesFound" class="order-not-found">No hay pedidos que coincidan con la búsqueda.</p>
   </main>
 
   <article class="empty-state" if="isEmpty">
