@@ -1,3 +1,4 @@
+import { router } from 'pelelajs'
 import type { Order } from '../../domain/order'
 import type { Product } from '../../domain/product'
 
@@ -23,5 +24,9 @@ export class Card {
 
   get screenClass(): string {
     return `card ${this.screen}`
+  }
+
+  verDetalle(): void {
+    router.navigateTo(`/make-order/${this.order?.id || 0}?mode=readonly`)
   }
 }
