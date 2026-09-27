@@ -3,11 +3,9 @@ import type { Order } from '../domain/order'
 class OrderService {
   private orders: Order[] = []
 
-  contador: number = 0
 
   add(order: Order): void {
-    order.id = this.contador
-    this.contador += 1
+    order.id = crypto.randomUUID()
     this.orders = [...this.orders, order]
   }
 

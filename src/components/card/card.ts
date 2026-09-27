@@ -1,6 +1,7 @@
 import { router } from 'pelelajs'
 import type { Order } from '../../domain/order'
 import type { Product } from '../../domain/product'
+import { MAKE_ORDER_PATH } from '../../paths'
 
 export class Card {
   product: Product | null = null
@@ -27,6 +28,6 @@ export class Card {
   }
 
   verDetalle(): void {
-    router.navigateTo(`/make-order/${this.order?.id || 0}?mode=readonly`)
+    router.navigateTo(`${MAKE_ORDER_PATH}/${this.order?.id || 0}?mode=readonly`)
   }
 }

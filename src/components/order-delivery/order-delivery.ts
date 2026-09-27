@@ -17,7 +17,7 @@ export class OrderDelivery {
     if (mode === 'readonly') {
       this.isReadOnly = true
     }
-    this.order = orderService.allOrders().find((each) => each.id === Number(id)) ?? null
+    this.order = orderService.allOrders().find((each) => each.id === id) ?? null
   }
 
   isValidEmail(email: string): boolean {

@@ -3,7 +3,7 @@ import type { Product } from './product'
 export type OrderStatus = 'confirmed' | 'pending'
 
 export class Order {
-  id: number | null = null
+  id: string | null = null
   deliveryData: Delivery = new Delivery()
 
   constructor(
