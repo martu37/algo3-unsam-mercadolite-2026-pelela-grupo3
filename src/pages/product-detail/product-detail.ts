@@ -57,6 +57,6 @@ export class ProductDetail {
   }
 
   addOrder(): void {
-    this.orderAmount++
+    if ((this.product?.stock || 0) > this.orderAmount) this.orderAmount++
   }
 }
