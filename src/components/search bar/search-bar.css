@@ -1,0 +1,18 @@
+/* Styles for SearchBar component */
+.search-bar {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0.5rem;
+	width: 80%;
+	margin: 0 auto 1.25rem auto;
+}
+
+.search-bar input {
+	flex: 1;
+	border-radius: 0.5rem 0 0 0.5rem;
+}
+
+.search-bar button {
+	border-radius: 0 0.5rem 0.5rem 0;
+}

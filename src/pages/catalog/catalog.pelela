@@ -1,18 +1,17 @@
 <pelela view-model="Catalog">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">     
+         
         
         <main class="catalog">
             <div if="loading">Cargando productos...</div>
             <div if="hasError" bind-content="errorMessage"></div>
+            
+
+            <search-bar link-search-term="searchTerm"></search-bar>
+
             <div if="isEmpty">No encontramos productos.</div>
-            <form class="search-bar">
-                <input type="text" placeholder="Buscar Productos">
-                <button type="submit" class="button-search">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                </button>
-            </form>
+            
             <section class="catalog-container">
-                <article for-each="product of products" click="viewProduct">
+                <article for-each="product of displayedProducts" click="viewProduct">
                     <card
                         prop-product="product"
                         prop-screen="screenCardType"
@@ -26,7 +25,7 @@
                 </article>
             </section>
 
-            <section class="pagination">
+            <section class="pagination" if="showPagination">
                 <button class="button-pagination" bind-class="isFirstPage" click="previousPage">Anterior</button>
                 <button for-each="p of pages" index="i" class="pagination-page" bind-class="p.activePage" click="goToPage" bind-content="p.numero"></button>
                 <button class="button-pagination" bind-class="isLastPage" click="nextPage">Siguiente</button>

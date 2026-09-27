@@ -14,11 +14,11 @@ type PageItem = {
 }
 
 export class Catalog {
-  showLogo: boolean = true
-  showSearchBar: boolean = true
   products: Product[] = []
+  allProducts: Product[] = []
   loading = true
   errorMessage = ''
+  searchTerm: string = ''
 
   screenCardType = 'card-catalog'
 
@@ -41,6 +41,9 @@ export class Catalog {
       this.totalPages = Math.ceil(total / this.maxProducts)
       const skip = this.currentPage * this.maxProducts
       this.products = await productService.allProducts(this.maxProducts, skip)
+      if (this.allProducts.length === 0) {
+        this.allProducts = await productService.allProducts(0)
+      }
     } catch (error) {
       handleError(error, this)
     } finally {
@@ -48,12 +51,31 @@ export class Catalog {
     }
   }
 
+  get isSearching(): boolean {
+    return this.searchTerm !== ''
+  }
+
+  get searchedProducts(): Product[] {
+    const searchTermLower = this.searchTerm.toLowerCase()
+    return this.allProducts.filter((product) =>
+      product.title.toLowerCase().includes(searchTermLower),
+    )
+  }
+
+  get displayedProducts(): Product[] {
+    return this.isSearching ? this.searchedProducts : this.products
+  }
+
+  get showPagination(): boolean {
+    return !this.isSearching
+  }
+
   get hasError(): boolean {
     return this.errorMessage !== ''
   }
 
   get isEmpty(): boolean {
-    return !this.loading && !this.hasError && this.products.length === 0
+    return !this.loading && !this.hasError && this.displayedProducts.length === 0
   }
 
   viewProduct = ({ product }: { product: Product }): void => {
