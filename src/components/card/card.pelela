@@ -80,7 +80,8 @@
 
         <button
             class="button-view-details"
-            if="showActions">
+            if="showActions"
+            click="verDetalle">
             Ver detalle
         </button>
 

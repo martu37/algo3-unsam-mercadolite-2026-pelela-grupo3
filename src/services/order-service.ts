@@ -1,4 +1,6 @@
+import { router } from 'pelelajs'
 import type { Order } from '../domain/order'
+import { MY_ORDERS_PATH } from '../paths'
 
 class OrderService {
   private orders: Order[] = []
@@ -6,8 +8,6 @@ class OrderService {
   contador: number = 0
 
   add(order: Order): void {
-    order.id = this.contador
-    this.contador += 1
     this.orders = [...this.orders, order]
   }
 
@@ -15,8 +15,17 @@ class OrderService {
     return [...this.orders]
   }
 
-  remove(order: Order): void {
-    this.orders = this.orders.filter((each) => each.id !== order.id)
+  cancel(order: Order): void {
+    const baseOrder = this.orders.find((each) => each.id === order.id)
+    if (baseOrder) {
+      baseOrder.status = 'canceled'
+    }
+    router.navigateTo(MY_ORDERS_PATH)
+  }
+
+  setId(order: Order): void {
+    order.id = this.contador
+    this.contador += 1
   }
 }
 

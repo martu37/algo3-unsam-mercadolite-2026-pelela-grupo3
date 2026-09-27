@@ -24,12 +24,4 @@ export class MakeOrder {
   get hasOrder(): boolean {
     return this.order !== null
   }
-
-  confirmOrder(): void {
-    router.navigateTo(MY_ORDERS_PATH)
-  }
-
-  cancel(): void {
-    router.navigateTo(CATALOG_PATH)
-  }
 }

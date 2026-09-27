@@ -1,3 +1,4 @@
+import { router } from 'pelelajs'
 import type { Order } from '../../domain/order'
 import type { Product } from '../../domain/product'
 import { orderService } from '../../services/order-service'
@@ -28,7 +29,11 @@ export class Card {
 
   cancelOrder(): void {
     if (this.order) {
-      orderService.remove(this.order)
+      orderService.cancel(this.order)
     }
+  }
+
+  verDetalle(): void {
+    router.navigateTo(`/make-order/${this.order?.id || 0}?mode=readonly`)
   }
 }

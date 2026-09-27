@@ -1,8 +1,10 @@
+import { Delivery } from './delivery'
 import type { Product } from './product'
-export type OrderStatus = 'confirmed' | 'pending'
+export type OrderStatus = 'confirmed' | 'pending' | 'canceled'
 
 export class Order {
   id: number | null = null
+  deliveryData: Delivery = new Delivery()
 
   constructor(
     public product: Product,
@@ -20,13 +22,26 @@ export class Order {
   }
 
   get statusClass(): string {
-    return this.status === 'confirmed' ? 'status-confirmed' : 'status-pending'
+    switch (this.status) {
+      case 'confirmed':
+        return 'status-confirmed'
+      case 'canceled':
+        return 'status-canceled'
+      default:
+        return 'status-pending'
+    }
   }
 
   get statusLabel(): string {
-    return this.status === 'confirmed' ? 'Confirmado' : 'Pendiente'
+    switch (this.status) {
+      case 'confirmed':
+        return 'Confirmado'
+      case 'canceled':
+        return 'Cancelado'
+      default:
+        return 'Pendiente'
+    }
   }
-
   get formattedTotal(): string {
     return `$${this.total.toFixed(2).replace('.', ',')}`
   }
