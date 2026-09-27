@@ -1,22 +1,24 @@
 import type { RouteDefinition } from 'pelelajs'
-import { AppLayout } from './src/app-layout'
+import { AppLayout } from './src/components/layout/app-layout'
 import { Catalog } from './src/pages/catalog/catalog'
 import { Login } from './src/pages/login/login'
 import { MakeOrder } from './src/pages/make-order/make-order'
 import { MyOrders } from './src/pages/my-orders/my-orders'
+import { NotFound } from './src/pages/not-found/not-found'
 import { ProductDetail } from './src/pages/product-detail/product-detail'
+import { CATALOG_PATH, MAKE_ORDER_PATH, MY_ORDERS_PATH, PRODUCTS_PATH } from './src/paths'
 
 export const routes: RouteDefinition[] = [
   {
     path: '/',
     layout: AppLayout,
     children: [
-      { path: '/catalog', component: Catalog },
-      { path: '/products/:id', component: ProductDetail },
-      { path: '/make-order/:id', component: MakeOrder },
-      { path: '/my-orders', component: MyOrders },
+      { path: CATALOG_PATH, component: Catalog },
+      { path: `${PRODUCTS_PATH}/:id`, component: ProductDetail },
+      { path: `${MAKE_ORDER_PATH}/:id`, component: MakeOrder },
+      { path: MY_ORDERS_PATH, component: MyOrders },
     ],
   },
   { path: '/', component: Login },
-  { path: '*', component: Catalog },
+  { path: '*', component: NotFound },
 ]

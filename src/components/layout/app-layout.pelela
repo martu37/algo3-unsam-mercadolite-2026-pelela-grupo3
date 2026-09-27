@@ -1,0 +1,6 @@
+<pelela view-model="AppLayout">
+  
+  <header><menu prop-page-name="pageName"></menu></header>
+  <outlet link-page-name="pageName"></outlet>
+  
+</pelela>

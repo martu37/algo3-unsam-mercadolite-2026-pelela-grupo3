@@ -1,8 +1,10 @@
 import { router } from 'pelelajs'
 import type { Product } from '../../domain/product'
+import { PRODUCTS_PATH } from '../../paths'
 import { handleError } from '../../services/errorHandler'
 import { orderService } from '../../services/order-service'
 import { productService } from '../../services/product-service'
+import { CATALOG_PAGE } from '../page-name'
 
 type PageContext = Catalog & {
   i: number
@@ -14,11 +16,12 @@ type PageItem = {
 }
 
 export class Catalog {
-  showLogo: boolean = true
-  showSearchBar: boolean = true
   products: Product[] = []
+  allProducts: Product[] = []
   loading = true
   errorMessage = ''
+  searchTerm: string = ''
+  pageName: string = ''
 
   screenCardType = 'card-catalog'
 
@@ -36,11 +39,15 @@ export class Catalog {
   }
 
   async initialize(): Promise<void> {
+    this.pageName = CATALOG_PAGE
     try {
       const total = await productService.totalProductsCount()
       this.totalPages = Math.ceil(total / this.maxProducts)
       const skip = this.currentPage * this.maxProducts
       this.products = await productService.allProducts(this.maxProducts, skip)
+      if (this.allProducts.length === 0) {
+        this.allProducts = await productService.allProducts(0)
+      }
     } catch (error) {
       handleError(error, this)
     } finally {
@@ -48,16 +55,35 @@ export class Catalog {
     }
   }
 
+  get isSearching(): boolean {
+    return this.searchTerm !== ''
+  }
+
+  get searchedProducts(): Product[] {
+    const searchTermLower = this.searchTerm.toLowerCase()
+    return this.allProducts.filter((product) =>
+      product.title.toLowerCase().includes(searchTermLower),
+    )
+  }
+
+  get displayedProducts(): Product[] {
+    return this.isSearching ? this.searchedProducts : this.products
+  }
+
+  get showPagination(): boolean {
+    return !this.isSearching
+  }
+
   get hasError(): boolean {
     return this.errorMessage !== ''
   }
 
   get isEmpty(): boolean {
-    return !this.loading && !this.hasError && this.products.length === 0
+    return !this.loading && !this.hasError && this.displayedProducts.length === 0
   }
 
   viewProduct = ({ product }: { product: Product }): void => {
-    router.navigateTo(`/products/${product.id}`)
+    router.navigateTo(`${PRODUCTS_PATH}/${product.id}`)
   }
 
   get pages(): PageItem[] {

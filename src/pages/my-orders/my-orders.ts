@@ -1,10 +1,12 @@
 import { router } from 'pelelajs'
 import type { Order } from '../../domain/order'
+import { CATALOG_PATH } from '../../paths'
 import { orderService } from '../../services/order-service'
+import { MY_ORDERS_PAGE } from '../page-name'
 
 export class MyOrders {
-  showLogo: boolean = true
-  showSearchBar: boolean = true
+  searchTerm: string = ''
+  pageName: string = ''
 
   screenCardType = 'card-my-orders'
 
@@ -18,6 +20,10 @@ export class MyOrders {
 
   orders: Order[] = orderService.allOrders()
 
+  initialize(): void {
+    this.pageName = MY_ORDERS_PAGE
+  }
+
   get hasOrders(): boolean {
     return this.orders.length > 0
   }
@@ -27,11 +33,12 @@ export class MyOrders {
   }
 
   get ordersCount(): string {
-    return `${this.orders.length} ${this.orders.length === 1 ? `pedido` : 'pedidos'}`
+    const count = this.searchedOrders.length
+    return `${count} ${count === 1 ? `pedido` : 'pedidos'}`
   }
 
   goToCatalog(): void {
-    router.navigateTo('/catalog')
+    router.navigateTo(CATALOG_PATH)
   }
 
   viewDetail = ({ order }: { order: Order }): void => {
@@ -41,5 +48,16 @@ export class MyOrders {
   cancelOrder = (vm: { orders: Order[]; order: Order }): void => {
     orderService.remove(vm.order)
     vm.orders = orderService.allOrders()
+  }
+
+  get searchedOrders(): Order[] {
+    const searchTermLower = this.searchTerm.toLowerCase()
+    return this.orders.filter((order) =>
+      order.product.title.toLowerCase().includes(searchTermLower),
+    )
+  }
+
+  get noMatchesFound(): boolean {
+    return this.hasOrders && this.searchedOrders.length === 0
   }
 }

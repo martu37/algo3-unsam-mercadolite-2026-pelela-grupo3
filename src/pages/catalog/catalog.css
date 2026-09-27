@@ -1,56 +1,8 @@
 pelela[view-model="Catalog"] {
 	display: flex;
 	flex-direction: column;
+	align-items: center;
 	min-height: 100vh;
-}
-
-.filters {
-	display: flex;
-	flex-direction: row;
-	justify-content: space-between;
-	align-items: center;
-	width: 100%;
-	padding: 0.6rem 0 1.25rem 0;
-}
-
-.filters-group {
-	display: flex;
-	gap: 1rem;
-}
-
-.filters-select {
-	padding: 0.3rem 0.6rem;
-	border-radius: 1.25rem;
-	border: 1px solid var(--border-color);
-	background-color: var(--neutral-color);
-	font-family: inherit;
-	font-size: 0.8rem;
-	color: var(--text-color);
-	cursor: pointer;
-	outline: none;
-	font-weight: 37.5rem;
-}
-
-.filters-count {
-	color: var(--text-secondary);
-	font-size: 0.8rem;
-}
-.search-bar {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	padding: 0.5rem;
-	width: 80%;
-	margin: 0 auto 1.25rem auto;
-}
-
-.search-bar input {
-	flex: 1;
-	border-radius: 0.5rem 0 0 0.5rem;
-}
-
-.search-bar button {
-	border-radius: 0 0.5rem 0.5rem 0;
 }
 
 
