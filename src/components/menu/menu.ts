@@ -1,6 +1,6 @@
 import { router } from 'pelelajs'
-import { CATALOG_PAGE, MY_ORDERS_PAGE } from '../../pages/page-name'
-import { CATALOG_PATH, MY_ORDERS_PATH } from '../../paths'
+import { CATALOG_PAGE, MY_ORDERS_PAGE } from '../../navigation/page-name'
+import { CATALOG_PATH, MY_ORDERS_PATH } from '../../navigation/paths'
 
 const CURRENT_PAGE_CLASS = 'nav-current'
 

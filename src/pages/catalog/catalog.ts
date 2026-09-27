@@ -1,10 +1,10 @@
 import { router } from 'pelelajs'
 import type { Product } from '../../domain/product'
-import { PRODUCTS_PATH } from '../../paths'
+import { CATALOG_PAGE } from '../../navigation/page-name'
+import { PRODUCTS_PATH } from '../../navigation/paths'
 import { handleError } from '../../services/errorHandler'
 import { orderService } from '../../services/order-service'
 import { productService } from '../../services/product-service'
-import { CATALOG_PAGE } from '../page-name'
 
 type PageContext = Catalog & {
   i: number

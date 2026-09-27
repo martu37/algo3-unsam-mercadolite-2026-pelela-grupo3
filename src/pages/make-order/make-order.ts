@@ -1,6 +1,6 @@
 import { router } from 'pelelajs'
 import type { Order } from '../../domain/order'
-import { CATALOG_PATH, MY_ORDERS_PATH } from '../../paths'
+import { CATALOG_PATH, MY_ORDERS_PATH } from '../../navigation/paths'
 import { orderService } from '../../services/order-service'
 
 export class MakeOrder {
