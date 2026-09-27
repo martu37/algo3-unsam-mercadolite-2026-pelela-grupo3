@@ -1,8 +1,10 @@
+import { Delivery } from './delivery'
 import type { Product } from './product'
 export type OrderStatus = 'confirmed' | 'pending'
 
 export class Order {
   id: number | null = null
+  deliveryData: Delivery = new Delivery()
 
   constructor(
     public product: Product,

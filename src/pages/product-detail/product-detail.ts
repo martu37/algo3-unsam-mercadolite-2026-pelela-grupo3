@@ -44,7 +44,7 @@ export class ProductDetail {
       'pending',
     )
     orderService.add(order)
-    router.navigateTo(`/make-order/${order.id}?mode=readonly`)
+    router.navigateTo(`/make-order/${order.id}`)
   }
 
   get reviews(): Review[] {

@@ -9,9 +9,12 @@
 
 
 .delivery-title {
+    display: flex;
     margin-top: 0;
     margin-bottom: 1.8rem;
     font-size: 1.4rem;
+    flex-direction: column;
+    gap: 0.5rem;
 }
 
 .delivery-form {
@@ -72,9 +75,10 @@
 .input-readonly {
     border: none;
     background-color: transparent;
-    padding: 0;
     pointer-events: none;
     font-weight: bold;
+    pointer-events: none;
+    appearance: none;
 }
 
 @media (max-width:375px){
