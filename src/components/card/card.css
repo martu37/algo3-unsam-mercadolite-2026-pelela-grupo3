@@ -81,6 +81,7 @@
 
 .card.card-my-orders {
     grid-template-columns: auto 1fr auto auto;
+    min-width: 523px;
     grid-template-areas:
         "img . . btn-view"
      	"img id status btn-view"
