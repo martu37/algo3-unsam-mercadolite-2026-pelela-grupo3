@@ -24,8 +24,8 @@
           </div>
           <div class="product-detail-container info">
             <span bind-content="product.formattedPrice" class="accent-text title"></span>
-            <h5 class="badge discount"></h5>
-            <h5 class="product-detail-old-price"></h5>
+            <span bind-content="product.formattedDiscountPercentage" class="badge discount"></span>
+            <span bind-content="product.formattedOldPrice" class="product-detail-old-price"></span>
           </div>
           <div class="product-detail-container info spaced muted-text">
             <span class="product-code">SKU: <span bind-content="product.sku"></span></span>

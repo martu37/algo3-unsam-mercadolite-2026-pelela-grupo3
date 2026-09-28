@@ -91,6 +91,21 @@ export class Product {
     return Math.round(this.rating * 10) / 10
   }
 
+  get formattedDiscountPercentage(): string {
+    return `${Math.round(this.discountPercentage||0)}%`
+  }
+
+  oldPrice(): number {
+    if(this.discountPercentage){
+      return this.price / (1 - this.discountPercentage / 100)
+    }
+    return 0
+  }
+
+  get formattedOldPrice(): number {
+    return Math.round(this.oldPrice()*100)/100
+  }
+
   get reviewsLen(): string {
     return `${this.reviews.length} reseñas`
   }
