@@ -71,6 +71,10 @@ export class OrderDelivery {
     router.navigateTo(CATALOG_PATH)
   }
 
+  get isEditable(): boolean {
+    return !this.isReadOnly
+  }
+
   get inputClass(): Record<string, boolean> {
     return {
       'field-input': true,
