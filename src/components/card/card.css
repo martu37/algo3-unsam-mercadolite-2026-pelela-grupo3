@@ -68,7 +68,7 @@
 
 .card.card-make-order {
     grid-template-columns: auto 1fr auto;
-    min-width: 523px;
+    min-width: 34rem;
     grid-template-areas:
 		"img . ."
 		"img name label"
@@ -81,7 +81,7 @@
 
 .card.card-my-orders {
     grid-template-columns: auto 1fr auto auto;
-    min-width: 523px;
+    min-width: 34rem;
     grid-template-areas:
         "img . . btn-view"
      	"img id status btn-view"
@@ -92,4 +92,57 @@
 
 .card-my-orders .card-image {
     width: 6rem; height: 6rem;
+}
+
+.meta-short {
+    display: none;
+}
+
+@media (max-width: 375px) {
+	.card.card-make-order {
+        min-width: 18rem;
+        grid-template-columns: auto 1fr auto;
+        grid-template-areas:
+            "img name label"
+		    "img name label"
+		    "img name price"
+		    "img meta price"
+    }
+
+    .meta-long {
+        display: none;
+    }
+
+    .meta-short {
+        display: inline;
+    }
+
+    .card.card-my-orders {
+        min-width: 0;
+        grid-template-columns: auto 1fr auto;
+        grid-template-areas:
+            "id id status"
+            "img name name"
+            "img meta meta"
+            "img price price"
+            "btn-cancel btn-view btn-view";
+        row-gap: 0.5rem;
+    }
+
+    .card-my-orders .card-status { justify-self: end; }
+
+    .card-my-orders .card-image {
+        width: 4.5rem;
+        height: 4.5rem;
+    }
+
+    .card-my-orders .card-price { justify-self: start; }
+
+    .card-my-orders .button-view-details { justify-self: stretch; }
+
+    .card-my-orders .button-cancel {
+        justify-self: center;
+        background: transparent;
+        box-shadow: none;
+    }
 }
