@@ -19,11 +19,11 @@
             bind-content="order.label">
         </span>
 
-        <h2
+        <h3
             class="card-name"
             if="showTitle"
             bind-content="product.title">
-        </h2>
+        </h3>
 
         <div
             class="card-rating"
@@ -47,10 +47,12 @@
         <span
             class="muted-text card-meta"
             if="showQuantity">
-            Precio unitario
-            <span bind-content="product.formattedPrice"></span>
-            · Cantidad
-            <span bind-content="order.quantity"></span>
+        <span class="meta-long">Precio unitario</span>
+        <span bind-content="product.formattedPrice"></span>
+            ·
+        <span class="meta-long">Cantidad</span>
+        <span class="meta-short">Cant.</span>
+        <span bind-content="order.quantity"></span>
         </span>
 
         <span
