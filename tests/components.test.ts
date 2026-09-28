@@ -1,6 +1,7 @@
 import { router } from 'pelelajs'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { Card } from '../src/components/card/card'
+import { Carousel } from '../src/components/carousel/carousel'
 import { Menu } from '../src/components/menu/menu'
 import { ReviewsSection } from '../src/components/reviews/review-section'
 import { SearchBar } from '../src/components/search-bar/search-bar'
@@ -111,5 +112,37 @@ describe('ReviewsSection', () => {
     const seccion = new ReviewsSection()
 
     expect(seccion.totalReviews).toBe('0 reseñas')
+  })
+})
+
+describe('Carousel', () => {
+  it('al recibir imagenes muestra la primera y reinicia la seleccion', () => {
+    const carousel = new Carousel()
+    carousel.selectedIndex = 2
+
+    carousel.images = ['a.jpg', 'b.jpg']
+
+    expect(carousel.selectedImage).toBe('a.jpg')
+    expect(carousel.items[0].activeClass['carousel-item--active']).toBe(true)
+  })
+
+  it('al elegir una miniatura pasa a ser la principal', () => {
+    const carousel = new Carousel()
+    carousel.images = ['a.jpg', 'b.jpg']
+
+    carousel.select(Object.assign(carousel, { i: 1 }))
+
+    expect(carousel.selectedImage).toBe('b.jpg')
+    expect(carousel.items[1].activeClass['carousel-item--active']).toBe(true)
+  })
+
+  it('con una sola imagen o ninguna no muestra miniaturas', () => {
+    const carousel = new Carousel()
+
+    carousel.images = undefined
+    expect(carousel.selectedImage).toBe('')
+
+    carousel.images = ['a.jpg']
+    expect(carousel.hasManyImages).toBe(false)
   })
 })

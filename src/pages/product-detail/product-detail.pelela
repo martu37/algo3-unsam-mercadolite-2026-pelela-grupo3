@@ -7,12 +7,7 @@
   <main class="product-detail" if="hasProduct">
     <section class="product-detail-container">
       <article class="product-detail-media">
-        <div class="product-detail-image">
-            <img bind-src="selectedImage" bind-alt="product.title">
-            <div class="carrousel" if="hasManyImages">
-              <img class="carrousel-item" for-each="image of carrouselImages" index="i" bind-src="image.src" bind-class="image.activeClass" bind-alt="product.title" click="selectImage">
-            </div>
-          </div>
+        <carousel prop-images="product.images" prop-alt="product.title"></carousel>
         </article>
         <article class="product-detail-info">
           <span class="badge" bind-content="product.category"></span>
