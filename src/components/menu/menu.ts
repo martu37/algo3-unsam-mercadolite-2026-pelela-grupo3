@@ -1,11 +1,18 @@
 import { router } from 'pelelajs'
 import { CATALOG_PAGE, MY_ORDERS_PAGE } from '../../navigation/page-name'
 import { CATALOG_PATH, MY_ORDERS_PATH } from '../../navigation/paths'
+import { userService } from '../../services/user-service'
 
 const CURRENT_PAGE_CLASS = 'nav-current'
 
 export class Menu {
   pageName: string = ''
+  greeting: string = ''
+
+  initialize(): void {
+    const { userName } = userService
+    this.greeting = userName ? `Hola, ${userName}` : 'MercadoLite'
+  }
 
   get catalogClass(): string {
     return this.pageName === CATALOG_PAGE ? CURRENT_PAGE_CLASS : ''

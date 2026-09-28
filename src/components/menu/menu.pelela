@@ -4,7 +4,7 @@
 
         <a class="header-nav-left">
           <span class="logo">M</span>
-          <h2>MercadoLite</h2>
+          <h2 bind-content="greeting"></h2>
         </a>
 
         <div class="nav-elements">

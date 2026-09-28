@@ -1,7 +1,5 @@
-import { Product } from "../../domain/product"
-import { Catalog } from "../../pages/catalog/catalog"
-import { handleError } from "../../services/error-handler"
-import { productService } from "../../services/product-service"
+import type { Product } from '../../domain/product'
+import { productService } from '../../services/product-service'
 
 type PageContext = Pagination & {
   i: number
@@ -22,20 +20,20 @@ export class Pagination {
   products: Product[] = []
 
   async initialize(): Promise<void> {
-      const skip = this.currentPage * this.maxProducts
-      const { products, total } = await productService.getPage(this.maxProducts, skip)
-      this.products = products
-      this.totalPages = Math.ceil(total / this.maxProducts)
+    const skip = this.currentPage * this.maxProducts
+    const { products, total } = await productService.getPage(this.maxProducts, skip)
+    this.products = products
+    this.totalPages = Math.ceil(total / this.maxProducts)
   }
 
-    get pages(): PageItem[] {
+  get pages(): PageItem[] {
     return Array.from({ length: this.totalPages }, (_, index) => ({
       numero: index + 1,
       activePage: { paginationPageActive: this.currentPage === index },
     }))
   }
 
-    goToPage = async (vm: PageContext): Promise<void> => {
+  goToPage = async (vm: PageContext): Promise<void> => {
     if (vm.i === vm.currentPage) return
     vm.currentPage = vm.i
     await vm.initialize()

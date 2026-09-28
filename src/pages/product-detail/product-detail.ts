@@ -7,6 +7,7 @@ import { MAKE_ORDER_PATH } from '../../navigation/paths'
 import { handleError } from '../../services/error-handler'
 import { orderService } from '../../services/order-service'
 import { productService } from '../../services/product-service'
+import { userService } from '../../services/user-service'
 
 export class ProductDetail {
   product: Product | null = null
@@ -44,6 +45,7 @@ export class ProductDetail {
       new Date().toISOString(),
       'pending',
     )
+    order.deliveryData.userName = userService.userName
     orderService.createDraft(order)
     router.navigateTo(`${MAKE_ORDER_PATH}/${order.id}`)
   }

@@ -1,5 +1,6 @@
 import { router } from 'pelelajs'
 import { CATALOG_PATH } from '../../navigation/paths'
+import { userService } from '../../services/user-service'
 
 export class Login {
   newUserName: string = ''
@@ -19,6 +20,7 @@ export class Login {
 
     this.showError = false
     this.newUserName = trimmedName
+    userService.login(trimmedName)
     localStorage.setItem('userName', trimmedName)
     router.navigateTo(CATALOG_PATH)
   }
