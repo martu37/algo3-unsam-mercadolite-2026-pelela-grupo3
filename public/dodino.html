@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Dodino</title>
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(to bottom, red, yellow);
+      }
+      img {
+        height: 90vh;
+        max-width: 90vw;
+        object-fit: contain;
+      }
+    </style>
+  </head>
+  <body>
+    <img src="/images/easterEggs/dodino.jpeg" alt="dodino">
+    <audio id="sonido" src="/audio/boca.mp3" loop></audio>
+    <script>
+      const sonido = document.getElementById('sonido')
+      // si el navegador bloquea el autoplay, suena con el primer click en la pagina
+      sonido.play().catch(() => {
+        document.addEventListener('click', () => sonido.play(), { once: true })
+      })
+    </script>
+  </body>
+</html>

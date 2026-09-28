@@ -1,13 +1,16 @@
 <component view-model="Menu">
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
     <header>
-      <nav class="header-nav">
+      <nav class="header-nav" bind-class="navClass">
 
-        <a class="header-nav-left">
-          <span class="logo">M</span>
+        <div class="header-nav-left">
+          <span if="isRegularName" class="logo">M</span>
+          <a if="isSpecialName" href="/dodino.html" target="_blank" rel="noopener">
+            <img src="/images/easterEggs/dodino.jpeg" alt="dodino">
+          </a>
           <h2 bind-content="greeting" ></h2>
           <i class="ph ph-hand-waving"></i>
-        </a>
+        </div>
 
         <div class="nav-elements">
           <a class="button-text" bind-class="catalogClass" click="goToCatalog">Catálogo</a>
