@@ -1,0 +1,6 @@
+<component view-model="Carousel">
+  <img class="carousel-main" bind-src="selectedImage" bind-alt="alt">
+  <div class="carousel" if="hasManyImages">
+    <img class="carousel-item" for-each="item of items" index="i" bind-src="item.src" bind-class="item.activeClass" bind-alt="alt" click="select">
+  </div>
+</component>

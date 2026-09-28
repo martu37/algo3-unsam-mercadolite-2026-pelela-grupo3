@@ -8,32 +8,18 @@ import { handleError } from '../../services/error-handler'
 import { orderService } from '../../services/order-service'
 import { productService } from '../../services/product-service'
 
-type ImageItem = {
-  src: string
-  activeClass: Record<string, boolean>
-}
-
-type ImageContext = ProductDetail & {
-  i: number
-}
 export class ProductDetail {
   product: Product | null = null
-  images: string[] = []
   loading = true
   errorMessage = ''
   orderAmount = 0
   pageName: string = ''
-  selectedImageIndex = 0
-  selectedImage = ''
 
   async initialize(): Promise<void> {
     this.pageName = CATALOG_PAGE
     try {
       const { id } = router.urlParameters()
       this.product = await productService.getById(Number(id))
-      this.images = this.product.images
-      this.selectedImageIndex = 0
-      this.selectedImage = this.product.mainImage
       this.orderAmount = this.product.minimumOrderQuantity || 0
     } catch (error) {
       handleError(error, this)
@@ -48,18 +34,6 @@ export class ProductDetail {
 
   get hasProduct(): boolean {
     return !this.loading && !this.hasError && this.product !== null
-  }
-
-  get carrouselImages(): ImageItem[] {
-    return this.images.map((src, index) => ({
-      src,
-      activeClass: { 'carrousel-item--active': this.selectedImageIndex === index },
-    }))
-  }
-
-  selectImage = (vm: ImageContext): void => {
-    vm.selectedImageIndex = vm.i
-    vm.selectedImage = vm.images[vm.i]
   }
 
   makeOrder(): void {
@@ -84,9 +58,5 @@ export class ProductDetail {
 
   addOrder(): void {
     if ((this.product?.stock || 0) > this.orderAmount) this.orderAmount++
-  }
-
-  get hasManyImages(): boolean {
-    return this.images.length > 1
   }
 }
