@@ -29,4 +29,16 @@ export class Menu {
   goToMyOrders(): void {
     router.navigateTo(MY_ORDERS_PATH)
   }
+
+  get isSpecialName(): boolean {
+    return userService.userName.toLowerCase() === 'dodino'
+  }
+
+  get isRegularName(): boolean {
+    return !this.isSpecialName
+  }
+
+  get navClass(): Record<string, boolean> {
+    return { 'dodino-mode': this.isSpecialName }
+  }
 }

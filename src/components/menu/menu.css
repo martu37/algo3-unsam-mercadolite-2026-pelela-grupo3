@@ -51,6 +51,10 @@ header {
 	border-radius: var(--border-radius-default);
 }
 
+.dodino-mode {
+	background: linear-gradient(to bottom, red, yellow);
+}
+
 @media (width <= 376px) {
 	.header-nav {
 		flex-wrap: wrap;
