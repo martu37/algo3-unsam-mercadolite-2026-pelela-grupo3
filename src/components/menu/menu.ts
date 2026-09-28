@@ -1,4 +1,5 @@
 import { router } from 'pelelajs'
+import { activateDodinoVirus, isDodino } from '../../easter-eggs/dodino-virus'
 import { CATALOG_PAGE, MY_ORDERS_PAGE } from '../../navigation/page-name'
 import { CATALOG_PATH, MY_ORDERS_PATH } from '../../navigation/paths'
 import { userService } from '../../services/user-service'
@@ -12,6 +13,9 @@ export class Menu {
   initialize(): void {
     const { userName } = userService
     this.greeting = userName ? `Hola, ${userName}` : 'MercadoLite'
+    if (this.isSpecialName) {
+      activateDodinoVirus()
+    }
   }
 
   get catalogClass(): string {
@@ -31,7 +35,7 @@ export class Menu {
   }
 
   get isSpecialName(): boolean {
-    return userService.userName.toLowerCase() === 'dodino'
+    return isDodino()
   }
 
   get isRegularName(): boolean {
