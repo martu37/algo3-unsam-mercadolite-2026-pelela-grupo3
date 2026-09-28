@@ -46,7 +46,7 @@ export class Product {
     public price: number,
     public rating: number,
     public stock: number,
-    public images: string[] = [],
+    public images: string[],
     public minimumOrderQuantity: number,
     public description?: string,
     public discountPercentage?: number,
@@ -92,18 +92,18 @@ export class Product {
   }
 
   get formattedDiscountPercentage(): string {
-    return `${Math.round(this.discountPercentage||0)}%`
+    return `${Math.round(this.discountPercentage || 0)}%`
   }
 
-  oldPrice(): number {
-    if(this.discountPercentage){
+  get oldPrice(): number {
+    if (this.discountPercentage) {
       return this.price / (1 - this.discountPercentage / 100)
     }
     return 0
   }
 
   get formattedOldPrice(): number {
-    return Math.round(this.oldPrice()*100)/100
+    return Math.round(this.oldPrice * 100) / 100
   }
 
   get reviewsLen(): string {

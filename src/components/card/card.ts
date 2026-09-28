@@ -28,13 +28,18 @@ export class Card {
     return `card ${this.screen}`
   }
 
+  get showCancel(): boolean {
+    return this.showActions && !this.order?.isCanceled
+  }
+
   cancelOrder(): void {
     if (this.order) {
       orderService.cancel(this.order)
     }
   }
 
-  verDetalle(): void {
-    router.navigateTo(`${MAKE_ORDER_PATH}/${this.order?.id || 0}?mode=readonly`)
+  viewDetail(): void {
+    if (!this.order) return
+    router.navigateTo(`${MAKE_ORDER_PATH}/${this.order.id}?mode=readonly`)
   }
 }

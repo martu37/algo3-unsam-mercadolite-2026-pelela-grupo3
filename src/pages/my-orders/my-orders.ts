@@ -42,7 +42,6 @@ export class MyOrders {
   }
 
   cancelOrder = (vm: { orders: Order[]; order: Order }): void => {
-    orderService.remove(vm.order)
     vm.orders = orderService.allOrders()
   }
 

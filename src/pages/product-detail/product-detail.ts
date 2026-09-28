@@ -2,6 +2,7 @@ import { router } from 'pelelajs'
 import { Order } from '../../domain/order'
 import type { Product } from '../../domain/product'
 import type { Review } from '../../domain/review'
+import { CATALOG_PAGE } from '../../navigation/page-name'
 import { MAKE_ORDER_PATH } from '../../navigation/paths'
 import { handleError } from '../../services/errorHandler'
 import { orderService } from '../../services/order-service'
@@ -26,6 +27,7 @@ export class ProductDetail {
   selectedImage = ''
 
   async initialize(): Promise<void> {
+    this.pageName = CATALOG_PAGE
     try {
       const { id } = router.urlParameters()
       this.product = await productService.dataProduct(Number(id))

@@ -81,13 +81,13 @@
         <button
             class="button-view-details"
             if="showActions"
-            click="verDetalle">
+            click="viewDetail">
             Ver detalle
         </button>
 
         <button
             class="button-cancel"
-            if="showActions"
+            if="showCancel"
             click="cancelOrder">
             Cancelar
         </button>

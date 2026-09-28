@@ -1,5 +1,4 @@
 import { router } from 'pelelajs'
-import type { Delivery } from '../../domain/delivery'
 import type { Order } from '../../domain/order'
 import { CATALOG_PATH, MY_ORDERS_PATH } from '../../navigation/paths'
 import { orderService } from '../../services/order-service'
@@ -7,7 +6,6 @@ import { orderService } from '../../services/order-service'
 export class OrderDelivery {
   order: Order | null = null
   isReadOnly = false
-  deliveryData: Delivery | null = null
   showError: boolean = false
   showEmailError: boolean = false
 

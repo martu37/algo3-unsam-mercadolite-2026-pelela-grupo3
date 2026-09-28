@@ -18,7 +18,11 @@ export class Order {
   }
 
   get label(): string {
-    return `Pedido #${this.id}`
+    return `Pedido #${this.id?.slice(0, 8)}`
+  }
+
+  get isCanceled(): boolean {
+    return this.status === 'canceled'
   }
 
   get statusClass(): string {
