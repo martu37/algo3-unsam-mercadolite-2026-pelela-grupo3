@@ -34,6 +34,10 @@ header {
 	gap: 0.6rem;
 }
 
+.header-nav-left .ph {
+	font-size: 1.5rem;
+}
+
 .nav-elements {
 	display: flex;
 	align-items: center;
