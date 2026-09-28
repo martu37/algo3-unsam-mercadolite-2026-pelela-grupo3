@@ -19,7 +19,6 @@ export class MakeOrder {
   initialize(): void {
     const { id } = router.urlParameters()
     const { mode } = router.searchParameters()
-    // un pedido ya hecho se ve desde Mis pedidos; uno nuevo se arma desde el catálogo
     this.pageName = mode === 'readonly' ? MY_ORDERS_PAGE : CATALOG_PAGE
     this.order = orderService.findOrder(id)
   }

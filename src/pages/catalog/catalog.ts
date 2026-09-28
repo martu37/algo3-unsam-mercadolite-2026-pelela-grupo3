@@ -2,7 +2,7 @@ import { router } from 'pelelajs'
 import type { Product } from '../../domain/product'
 import { CATALOG_PAGE } from '../../navigation/page-name'
 import { PRODUCTS_PATH } from '../../navigation/paths'
-import { handleError } from '../../services/errorHandler'
+import { handleError } from '../../services/error-handler'
 import { productService } from '../../services/product-service'
 
 type PageContext = Catalog & {
@@ -40,12 +40,12 @@ export class Catalog {
   async initialize(): Promise<void> {
     this.pageName = CATALOG_PAGE
     try {
-      const total = await productService.totalProductsCount()
-      this.totalPages = Math.ceil(total / this.maxProducts)
       const skip = this.currentPage * this.maxProducts
-      this.products = await productService.allProducts(this.maxProducts, skip)
+      const { products, total } = await productService.getPage(this.maxProducts, skip)
+      this.products = products
+      this.totalPages = Math.ceil(total / this.maxProducts)
       if (this.allProducts.length === 0) {
-        this.allProducts = await productService.allProducts(0)
+        this.allProducts = await productService.getAll()
       }
     } catch (error) {
       handleError(error, this)

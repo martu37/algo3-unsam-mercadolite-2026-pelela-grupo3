@@ -1,7 +1,5 @@
 import { Product, type ProductJSON } from '../domain/product'
-
-const API_BASE_URL = 'https://dummyjson.com/'
-const API_VERSION = ''
+import { getJSON } from './http-client'
 
 type ProductsJSON = {
   products: ProductJSON[]
@@ -10,83 +8,24 @@ type ProductsJSON = {
   limit: number
 }
 
-export class HttpError extends Error {
-  readonly user: boolean
-
-  constructor(mensaje: string, options: { cause?: unknown; user: boolean }) {
-    super(mensaje, { cause: options.cause })
-    this.user = options.user
-  }
+export type ProductPage = {
+  products: Product[]
+  total: number
 }
 
 class ProductService {
-  async allProducts(limit: number = 8, skip: number = 0): Promise<Product[]> {
-    const { products } = await this.get<ProductsJSON>(
-      `${API_BASE_URL}/${API_VERSION}/products?limit=${limit}&skip=${skip}`,
-    )
+  async getPage(limit: number, skip: number): Promise<ProductPage> {
+    const { products, total } = await getJSON<ProductsJSON>(`/products?limit=${limit}&skip=${skip}`)
+    return { products: products.map(Product.fromJSON), total }
+  }
+
+  async getAll(): Promise<Product[]> {
+    const { products } = await getJSON<ProductsJSON>('/products?limit=0')
     return products.map(Product.fromJSON)
   }
 
-  async dataProduct(idProduct: number): Promise<Product> {
-    const response = await this.get<ProductJSON>(
-      `${API_BASE_URL}/${API_VERSION}/products/${idProduct}`,
-    )
-    return Product.fromJSON(response)
-  }
-
-  async totalProductsCount(): Promise<number> {
-    const { total } = await this.get<{ total: number }>(
-      `${API_BASE_URL}/${API_VERSION}/products?limit=1&select=id`,
-    )
-    return total
-  }
-
-  private async get<T>(url: string): Promise<T> {
-    try {
-      const response = await fetch(url)
-
-      if (!response.ok) {
-        const errorBody = await response.text().catch(() => '')
-        throw this.buildHttpError(response, errorBody)
-      }
-
-      return (await response.json()) as T
-    } catch (error) {
-      if (error instanceof HttpError) {
-        throw error
-      }
-
-      throw new Error('No pudimos conectar con el servidor. Probá de nuevo en unos minutos.', {
-        cause: error,
-      })
-    }
-  }
-
-  private buildHttpError(response: Response, body: string): HttpError {
-    const detail = this.detailFrom(body)
-    const user = response.status < 500
-    const message = user
-      ? (detail ?? `No se encontró lo que buscás (error ${response.status}).`)
-      : 'Ocurrió un error en el servidor. Probá de nuevo en unos minutos.'
-    return new HttpError(message, {
-      cause: new Error(`HTTP ${response.status}${detail ? `: ${detail}` : ''}`),
-      user,
-    })
-  }
-
-  private detailFrom(body: string): string | undefined {
-    if (!body) {
-      return undefined
-    }
-    try {
-      const { error, message } = JSON.parse(body) as {
-        error?: string
-        message?: string
-      }
-      return message || error || body
-    } catch {
-      return body
-    }
+  async getById(id: number): Promise<Product> {
+    return Product.fromJSON(await getJSON<ProductJSON>(`/products/${id}`))
   }
 }
 

@@ -4,7 +4,7 @@ import type { Product } from '../../domain/product'
 import type { Review } from '../../domain/review'
 import { CATALOG_PAGE } from '../../navigation/page-name'
 import { MAKE_ORDER_PATH } from '../../navigation/paths'
-import { handleError } from '../../services/errorHandler'
+import { handleError } from '../../services/error-handler'
 import { orderService } from '../../services/order-service'
 import { productService } from '../../services/product-service'
 
@@ -30,7 +30,7 @@ export class ProductDetail {
     this.pageName = CATALOG_PAGE
     try {
       const { id } = router.urlParameters()
-      this.product = await productService.dataProduct(Number(id))
+      this.product = await productService.getById(Number(id))
       this.images = this.product.images
       this.selectedImageIndex = 0
       this.selectedImage = this.product.mainImage
