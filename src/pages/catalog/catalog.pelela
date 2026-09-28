@@ -22,11 +22,6 @@
                     </card>
                 </article>
             </section>
-
-            <section class="pagination" if="showPagination">
-                <button class="button-pagination" bind-class="isFirstPage" click="previousPage">Anterior</button>
-                <button for-each="p of pages" index="i" class="pagination-page" bind-class="p.activePage" click="goToPage" bind-content="p.numero"></button>
-                <button class="button-pagination" bind-class="isLastPage" click="nextPage">Siguiente</button>
-            </section>
+            <pagination link-products="products" if="showPagination"><pagination>
         </main>
 </pelela>
