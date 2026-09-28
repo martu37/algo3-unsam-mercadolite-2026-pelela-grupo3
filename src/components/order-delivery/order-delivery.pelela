@@ -7,34 +7,34 @@
     <form class="delivery-form">
       <div class="field">
         <label class="field-label">Nombre y apellido</label>
-        <input bind-class="inputClass" bind-enabled="isEditable" bind-value="order.deliveryData.userName" type="text" placeholder="Ej. Julieta Fernández">
+        <input bind-class="inputClass" bind-value="order.deliveryData.userName" type="text" placeholder="Ej. Julieta Fernández">
       </div>
 
       <div class="field">
         <label class="field-label">Email</label>
-        <input id="userEmailInput" bind-class="emailInputClass" bind-enabled="isEditable" type="email" bind-value="order.deliveryData.userEmail" placeholder="julieta.fernandez@correo">
+        <input id="userEmailInput" bind-class="emailInputClass" type="email" bind-value="order.deliveryData.userEmail" placeholder="julieta.fernandez@correo">
         <span if="showEmailError" class="field-error">Ingresá un email válido</span>
       </div>
 
       <div class="field-row">
         <div class="field">
           <label class="field-label">Teléfono</label>
-          <input bind-class="inputClass" bind-enabled="isEditable" type="tel" bind-value="order.deliveryData.userPhone" placeholder="11 2345-6789">
+          <input bind-class="inputClass" type="tel" bind-value="order.deliveryData.userPhone" placeholder="11 2345-6789">
         </div>
         <div class="field">
           <label class="field-label">Localidad</label>
-          <input bind-class="inputClass" bind-enabled="isEditable" type="text" bind-value="order.deliveryData.userCity" placeholder="Ej. Palermo, CABA">
+          <input bind-class="inputClass" type="text" bind-value="order.deliveryData.userCity" placeholder="Ej. Palermo, CABA">
         </div>
       </div>
 
       <div class="field">
         <label class="field-label">Dirección</label>
-        <input bind-class="inputClass" bind-enabled="isEditable" type="text" bind-value="order.deliveryData.userAddress" placeholder="Calle y número">
+        <input bind-class="inputClass" type="text" bind-value="order.deliveryData.userAddress" placeholder="Calle y número">
       </div>
 
       <div class="field">
         <label class="field-label">Método de entrega</label>
-        <select bind-class="inputClass" bind-enabled="isEditable" bind-value="order.deliveryData.userDeliveryType">
+        <select bind-class="inputClass" bind-value="order.deliveryData.userDeliveryType">
           <option>Envío a domicilio</option>
           <option>Retiro en sucursal</option>
         </select>
@@ -43,6 +43,10 @@
       <div class="delivery-actions" if="isEditable">
         <button type="button" class="button-secondary" click="cancel">Cancelar</button>
         <button type="button" click="confirmOrder">Confirmar pedido</button>
+      </div>
+
+      <div class="delivery-actions" if="isReadOnly">
+        <button type="button" class="button-secondary" click="goBack">Volver</button>
       </div>
     </form>
   </section>

@@ -167,7 +167,7 @@ describe('OrderDelivery', () => {
     expect(router.navigateTo).not.toHaveBeenCalled()
   })
 
-  it('en modo solo lectura no se puede editar', () => {
+  it('en modo solo lectura no se puede editar y se vuelve a mis pedidos', () => {
     enLaUrl('cualquiera', 'readonly')
     const vm = new OrderDelivery()
     vm.initialize()
@@ -175,6 +175,9 @@ describe('OrderDelivery', () => {
     expect(vm.isEditable).toBe(false)
     expect(vm.inputClass['input-readonly']).toBe(true)
     expect(vm.hasEmptyFields()).toBe(true)
+
+    vm.goBack()
+    expect(router.navigateTo).toHaveBeenCalledWith(MY_ORDERS_PATH)
   })
 
   it('cancelar vuelve al catalogo', () => {

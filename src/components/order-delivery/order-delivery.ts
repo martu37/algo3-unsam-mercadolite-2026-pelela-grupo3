@@ -69,6 +69,10 @@ export class OrderDelivery {
     router.navigateTo(CATALOG_PATH)
   }
 
+  goBack(): void {
+    router.navigateTo(MY_ORDERS_PATH)
+  }
+
   get isEditable(): boolean {
     return !this.isReadOnly
   }
