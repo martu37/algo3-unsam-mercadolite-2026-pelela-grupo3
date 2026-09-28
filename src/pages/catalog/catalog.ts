@@ -5,14 +5,6 @@ import { PRODUCTS_PATH } from '../../navigation/paths'
 import { handleError } from '../../services/error-handler'
 import { productService } from '../../services/product-service'
 
-type PageContext = Catalog & {
-  i: number
-}
-
-type PageItem = {
-  numero: number
-  activePage: Record<string, boolean>
-}
 
 export class Catalog {
   products: Product[] = []
@@ -30,20 +22,11 @@ export class Catalog {
   showPrice = true
   showRating = true
   showStock = true
-  totalPages = 0
-  maxProducts = 8
-  currentPage = 0
-  classMap = {
-    paginationPageActive: true,
-  }
+
 
   async initialize(): Promise<void> {
     this.pageName = CATALOG_PAGE
     try {
-      const skip = this.currentPage * this.maxProducts
-      const { products, total } = await productService.getPage(this.maxProducts, skip)
-      this.products = products
-      this.totalPages = Math.ceil(total / this.maxProducts)
       if (this.allProducts.length === 0) {
         this.allProducts = await productService.getAll()
       }
@@ -83,39 +66,5 @@ export class Catalog {
 
   viewProduct = ({ product }: { product: Product }): void => {
     router.navigateTo(`${PRODUCTS_PATH}/${product.id}`)
-  }
-
-  get pages(): PageItem[] {
-    return Array.from({ length: this.totalPages }, (_, index) => ({
-      numero: index + 1,
-      activePage: { paginationPageActive: this.currentPage === index },
-    }))
-  }
-
-  goToPage = async (vm: PageContext): Promise<void> => {
-    if (vm.i === vm.currentPage) return
-    vm.currentPage = vm.i
-    await vm.initialize()
-  }
-  async nextPage(): Promise<void> {
-    if (this.currentPage < this.pages.length - 1) {
-      this.currentPage++
-      await this.initialize()
-    }
-  }
-
-  async previousPage(): Promise<void> {
-    if (this.currentPage > 0) {
-      this.currentPage--
-      await this.initialize()
-    }
-  }
-
-  get isFirstPage(): { disabled: boolean } {
-    return { disabled: this.currentPage === 0 }
-  }
-
-  get isLastPage(): { disabled: boolean } {
-    return { disabled: this.currentPage === this.pages.length - 1 }
   }
 }

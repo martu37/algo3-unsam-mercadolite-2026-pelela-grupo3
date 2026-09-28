@@ -1,0 +1,30 @@
+/* --------------------------------------------------------------------------------------------------------
+    pagination */
+
+.pagination {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 0.6rem;
+	margin-top: 1.25rem;
+}
+
+.pagination-page {
+	width: 2.2rem;
+	height: 2.2rem;
+	border: 1px solid var(--border-color);
+	color: var(--text-color);
+	background-color: white;
+	box-shadow: none;
+	border-radius: var(--border-radius-default);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 0;
+}
+
+.paginationPageActive {
+	background-color: var(--primary-color);
+	color: white;
+	border-color: var(--primary-color);
+}

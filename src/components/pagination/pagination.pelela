@@ -1,0 +1,7 @@
+<component view-model="Pagination">
+  <section class="pagination">
+    <button class="button-pagination" bind-class="isFirstPage" click="previousPage">Anterior</button>
+    <button for-each="p of pages" index="i" class="pagination-page" bind-class="p.activePage" click="goToPage" bind-content="p.numero"></button>
+    <button class="button-pagination" bind-class="isLastPage" click="nextPage">Siguiente</button>
+  </section>
+</component>
