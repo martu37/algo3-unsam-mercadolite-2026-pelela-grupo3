@@ -1,14 +1,16 @@
 import { router } from 'pelelajs'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Card } from '../src/components/card/card'
 import { Carousel } from '../src/components/carousel/carousel'
 import { Menu } from '../src/components/menu/menu'
+import { Pagination } from '../src/components/pagination/pagination'
 import { ReviewsSection } from '../src/components/reviews/review-section'
 import { SearchBar } from '../src/components/search-bar/search-bar'
 import { Stars } from '../src/components/stars/stars'
 import { CATALOG_PAGE, MY_ORDERS_PAGE } from '../src/navigation/page-name'
 import { CATALOG_PATH, MAKE_ORDER_PATH, MY_ORDERS_PATH } from '../src/navigation/paths'
-import { unPedido } from './builders'
+import { productService } from '../src/services/product-service'
+import { unPedido, unProducto } from './builders'
 
 vi.mock('pelelajs', () => ({ router: { navigateTo: vi.fn() } }))
 
@@ -144,5 +146,75 @@ describe('Carousel', () => {
 
     carousel.images = ['a.jpg']
     expect(carousel.hasManyImages).toBe(false)
+  })
+})
+
+describe('Pagination', () => {
+  const mouse = unProducto({ id: 1, title: 'Mouse' })
+  const teclado = unProducto({ id: 2, title: 'Teclado' })
+
+  beforeEach(() => {
+    vi.spyOn(productService, 'getPage').mockResolvedValue({ products: [mouse, teclado], total: 20 })
+  })
+
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
+  const paginacionCargada = async (): Promise<Pagination> => {
+    const pagination = new Pagination()
+    await pagination.initialize()
+    return pagination
+  }
+
+  it('carga la primera pagina y calcula las paginas', async () => {
+    const pagination = await paginacionCargada()
+
+    expect(pagination.products).toEqual([mouse, teclado])
+    expect(pagination.totalPages).toBe(3)
+    expect(pagination.pages.map((page) => page.numero)).toEqual([1, 2, 3])
+    expect(productService.getPage).toHaveBeenCalledWith(8, 0)
+  })
+
+  it('en la primera pagina no se puede retroceder', async () => {
+    const pagination = await paginacionCargada()
+
+    await pagination.previousPage()
+
+    expect(pagination.currentPage).toBe(0)
+    expect(pagination.isFirstPage.disabled).toBe(true)
+    expect(pagination.pages[0].activePage.paginationPageActive).toBe(true)
+  })
+
+  it('avanza hasta la ultima pagina y ahi se detiene', async () => {
+    const pagination = await paginacionCargada()
+
+    await pagination.nextPage()
+    await pagination.nextPage()
+    await pagination.nextPage()
+
+    expect(pagination.currentPage).toBe(2)
+    expect(pagination.isLastPage.disabled).toBe(true)
+    expect(productService.getPage).toHaveBeenLastCalledWith(8, 16)
+  })
+
+  it('retrocede una pagina', async () => {
+    const pagination = await paginacionCargada()
+    await pagination.nextPage()
+
+    await pagination.previousPage()
+
+    expect(pagination.currentPage).toBe(0)
+  })
+
+  it('va directo a una pagina y no recarga si ya esta en ella', async () => {
+    const pagination = await paginacionCargada()
+
+    await pagination.goToPage(Object.assign(pagination, { i: 1 }))
+    expect(pagination.currentPage).toBe(1)
+
+    vi.mocked(productService.getPage).mockClear()
+    await pagination.goToPage(Object.assign(pagination, { i: 1 }))
+    expect(productService.getPage).not.toHaveBeenCalled()
   })
 })

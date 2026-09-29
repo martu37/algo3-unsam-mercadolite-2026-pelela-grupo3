@@ -12,7 +12,6 @@ const mouse: Product = unProducto({ id: 1, title: 'Mouse' })
 const teclado: Product = unProducto({ id: 2, title: 'Teclado' })
 
 beforeEach(() => {
-  vi.spyOn(productService, 'getPage').mockResolvedValue({ products: [mouse, teclado], total: 20 })
   vi.spyOn(productService, 'getAll').mockResolvedValue([mouse, teclado])
 })
 
@@ -27,21 +26,36 @@ const catalogoCargado = async (): Promise<Catalog> => {
 }
 
 describe('Catalog', () => {
-  it('carga los productos y calcula las paginas', async () => {
+  it('carga todos los productos para la busqueda', async () => {
     const vm = await catalogoCargado()
 
     expect(vm.loading).toBe(false)
-    expect(vm.displayedProducts).toEqual([mouse, teclado])
-    expect(vm.totalPages).toBe(3)
-    expect(vm.pages.map((page) => page.numero)).toEqual([1, 2, 3])
+    expect(vm.allProducts).toEqual([mouse, teclado])
+  })
+
+  it('no vuelve a pedir los productos si ya estaban cargados', async () => {
+    const vm = await catalogoCargado()
+
+    await vm.initialize()
+
+    expect(productService.getAll).toHaveBeenCalledTimes(1)
+  })
+
+  it('sin buscar muestra los productos de la pagina actual y la paginacion', async () => {
+    const vm = await catalogoCargado()
+    vm.products = [mouse]
+
+    expect(vm.displayedProducts).toEqual([mouse])
+    expect(vm.showPagination).toBe(true)
   })
 
   it('si falla la carga muestra el error', async () => {
-    vi.spyOn(productService, 'getPage').mockRejectedValue(new Error('Sin conexion'))
+    vi.spyOn(productService, 'getAll').mockRejectedValue(new Error('Sin conexion'))
     vi.spyOn(console, 'error').mockImplementation(() => {})
 
     const vm = await catalogoCargado()
 
+    expect(vm.loading).toBe(false)
     expect(vm.hasError).toBe(true)
     expect(vm.isEmpty).toBe(false)
   })
@@ -59,50 +73,6 @@ describe('Catalog', () => {
     vm.searchTerm = 'monitor'
 
     expect(vm.isEmpty).toBe(true)
-  })
-
-  describe('paginacion', () => {
-    it('en la primera pagina no se puede retroceder', async () => {
-      const vm = await catalogoCargado()
-
-      await vm.previousPage()
-
-      expect(vm.currentPage).toBe(0)
-      expect(vm.isFirstPage.disabled).toBe(true)
-      expect(vm.pages[0].activePage.paginationPageActive).toBe(true)
-    })
-
-    it('avanza hasta la ultima pagina y ahi se detiene', async () => {
-      const vm = await catalogoCargado()
-
-      await vm.nextPage()
-      await vm.nextPage()
-      await vm.nextPage()
-
-      expect(vm.currentPage).toBe(2)
-      expect(vm.isLastPage.disabled).toBe(true)
-      expect(productService.getPage).toHaveBeenLastCalledWith(8, 16)
-    })
-
-    it('retrocede una pagina', async () => {
-      const vm = await catalogoCargado()
-      await vm.nextPage()
-
-      await vm.previousPage()
-
-      expect(vm.currentPage).toBe(0)
-    })
-
-    it('va directo a una pagina y no recarga si ya esta en ella', async () => {
-      const vm = await catalogoCargado()
-
-      await vm.goToPage(Object.assign(vm, { i: 1 }))
-      expect(vm.currentPage).toBe(1)
-
-      vi.mocked(productService.getPage).mockClear()
-      await vm.goToPage(Object.assign(vm, { i: 1 }))
-      expect(productService.getPage).not.toHaveBeenCalled()
-    })
   })
 
   it('al elegir un producto navega a su detalle', () => {
