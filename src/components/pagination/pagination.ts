@@ -14,9 +14,6 @@ export class Pagination {
   maxProducts = 8
   currentPage = 0
   totalPages = 0
-  classMap = {
-    paginationPageActive: true,
-  }
   products: Product[] = []
 
   async initialize(): Promise<void> {

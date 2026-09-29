@@ -8,6 +8,9 @@ class UserService {
   login(userName: string): void {
     localStorage.setItem(USER_NAME_KEY, userName)
   }
+  logout(): void {
+    localStorage.removeItem(USER_NAME_KEY)
+  }
 }
 
 export const userService: UserService = new UserService()

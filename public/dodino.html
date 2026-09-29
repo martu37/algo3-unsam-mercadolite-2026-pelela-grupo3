@@ -24,7 +24,6 @@
     <audio id="sonido" src="/audio/boca.mp3" loop></audio>
     <script>
       const sonido = document.getElementById('sonido')
-      // si el navegador bloquea el autoplay, suena con el primer click en la pagina
       sonido.play().catch(() => {
         document.addEventListener('click', () => sonido.play(), { once: true })
       })

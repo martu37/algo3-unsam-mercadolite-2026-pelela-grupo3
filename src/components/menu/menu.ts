@@ -9,12 +9,24 @@ const CURRENT_PAGE_CLASS = 'nav-current'
 export class Menu {
   pageName: string = ''
   greeting: string = ''
+  isMobileMenuOpen: boolean = false
 
   initialize(): void {
     const { userName } = userService
     this.greeting = userName ? `Hola, ${userName}` : 'MercadoLite'
     if (this.isSpecialName) {
       activateDodinoVirus()
+    }
+  }
+
+  toggleMobileMenu(): void {
+    this.isMobileMenuOpen = !this.isMobileMenuOpen
+  }
+
+  get mobileMenuClass(): Record<string, boolean> {
+    return {
+      'nav-elements': true,
+      'nav-elements--open': this.isMobileMenuOpen,
     }
   }
 
@@ -44,5 +56,11 @@ export class Menu {
 
   get navClass(): Record<string, boolean> {
     return { 'dodino-mode': this.isSpecialName }
+  }
+
+  logout(): void {
+    userService.logout()
+    this.isMobileMenuOpen = false
+    router.navigateTo('/')
   }
 }

@@ -55,10 +55,22 @@ header {
 	background: linear-gradient(to bottom, red, yellow);
 }
 
+.hamburger-btn {
+	display: none;
+	background-color: transparent;
+	box-shadow: none;
+	padding: 0;
+	font-size: 1.8rem; 
+	color: var(--text-color);
+	cursor: pointer;
+}
+
 @media (width <= 376px) {
 	.header-nav {
 		flex-wrap: wrap;
+		justify-content: space-between;
 	}
+
 	.header-nav-top {
 		display: flex;
 		justify-content: flex-start;
@@ -69,18 +81,37 @@ header {
 		border-bottom: 1px solid var(--border-color);
 		padding: 0.6rem 0;
 	}
-	.search-bar {
-		flex-basis: 100%;
-		margin: 0.6rem 0 0 0;
-		background-color: var(--neutral-color);
-	}
 
-	.header-back-extra,
-	.button-text {
-		display: none;
+	.header-nav-left{
+		order: 1;
+	}
+	
+	.hamburger-btn {
+		display: block; 
+		order: 2;
+	}
+	
+	.nav-elements {
+		display: none; 
+		width: 100%;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.5rem;
+		margin-top: 1rem;
+		order: 3;
+	}
+	
+	.nav-elements--open {
+		display: flex;
 	}
 
 	.header-band {
 		border: none;
+	}
+
+	.button-text {
+		width: 100%;
+		padding: 0.8rem;
+		text-align: left;
 	}
 }

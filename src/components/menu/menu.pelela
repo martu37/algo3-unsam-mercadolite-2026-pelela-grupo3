@@ -12,11 +12,15 @@
           <i class="ph ph-hand-waving"></i>
         </div>
 
-        <div class="nav-elements">
+        <div bind-class="mobileMenuClass">
           <a class="button-text" bind-class="catalogClass" click="goToCatalog">Catálogo</a>
           <a class="button-text" bind-class="myOrdersClass" click="goToMyOrders">Mis pedidos</a>
+          <a class="button-text" click="logout">Cerrar sesión</a>
         </div>
 
+        <button class="hamburger-btn" click="toggleMobileMenu">
+          <i class="ph ph-list"></i>
+        </button>
       </nav>
     </header>
   </component>
