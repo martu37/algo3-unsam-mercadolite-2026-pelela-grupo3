@@ -40,6 +40,10 @@ class OrderService {
     this.orders = [...this.orders]
     router.navigateTo(MY_ORDERS_PATH)
   }
+
+  clear(): void {
+    this.orders = []
+  }
 }
 
 export const orderService: OrderService = new OrderService()
