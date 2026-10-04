@@ -5,7 +5,6 @@ import { PRODUCTS_PATH } from '../../navigation/paths'
 import { handleError } from '../../services/error-handler'
 import { productService } from '../../services/product-service'
 
-
 export class Catalog {
   products: Product[] = []
   searchedProducts: Product[] = []
@@ -22,7 +21,6 @@ export class Catalog {
   showPrice = true
   showRating = true
   showStock = true
-
 
   async initialize(): Promise<void> {
     this.pageName = CATALOG_PAGE
