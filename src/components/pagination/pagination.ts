@@ -12,6 +12,7 @@ type PageItem = {
 
 export class Pagination {
   maxProducts = 8
+  pagesPerBlock = 5
   currentPage = 0
   totalPages = 0
   products: Product[] = []
@@ -23,20 +24,33 @@ export class Pagination {
     this.totalPages = Math.ceil(total / this.maxProducts)
   }
 
+  get firstPageOfBlock(): number {
+    return Math.floor(this.currentPage / this.pagesPerBlock) * this.pagesPerBlock
+  }
+
   get pages(): PageItem[] {
-    return Array.from({ length: this.totalPages }, (_, index) => ({
-      numero: index + 1,
-      activePage: { paginationPageActive: this.currentPage === index },
-    }))
+    const length = Math.min(this.pagesPerBlock, this.totalPages - this.firstPageOfBlock)
+    return Array.from({ length }, (_, offset) => {
+      const index = this.firstPageOfBlock + offset
+      return {
+        numero: index + 1,
+        activePage: { paginationPageActive: this.currentPage === index },
+      }
+    })
+  }
+
+  get hasMorePages(): boolean {
+    return this.firstPageOfBlock + this.pagesPerBlock < this.totalPages
   }
 
   goToPage = async (vm: PageContext): Promise<void> => {
-    if (vm.i === vm.currentPage) return
-    vm.currentPage = vm.i
+    const page = vm.firstPageOfBlock + vm.i
+    if (page === vm.currentPage) return
+    vm.currentPage = page
     await vm.initialize()
   }
   async nextPage(): Promise<void> {
-    if (this.currentPage < this.pages.length - 1) {
+    if (this.currentPage < this.totalPages - 1) {
       this.currentPage++
       await this.initialize()
     }
@@ -54,6 +68,6 @@ export class Pagination {
   }
 
   get isLastPage(): { disabled: boolean } {
-    return { disabled: this.currentPage === this.pages.length - 1 }
+    return { disabled: this.currentPage === this.totalPages - 1 }
   }
 }

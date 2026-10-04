@@ -19,8 +19,10 @@ class ProductService {
     return { products: products.map(Product.fromJSON), total }
   }
 
-  async getAll(): Promise<Product[]> {
-    const { products } = await getJSON<ProductsJSON>('/products?limit=0')
+  async search(term: string): Promise<Product[]> {
+    const { products } = await getJSON<ProductsJSON>(
+      `/products/search?q=${encodeURIComponent(term)}&limit=0`,
+    )
     return products.map(Product.fromJSON)
   }
 

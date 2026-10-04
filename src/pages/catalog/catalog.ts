@@ -8,10 +8,10 @@ import { productService } from '../../services/product-service'
 
 export class Catalog {
   products: Product[] = []
-  allProducts: Product[] = []
+  searchedProducts: Product[] = []
   loading = true
   errorMessage = ''
-  searchTerm: string = ''
+  private currentSearchTerm: string = ''
   pageName: string = ''
 
   screenCardType = 'card-catalog'
@@ -26,26 +26,39 @@ export class Catalog {
 
   async initialize(): Promise<void> {
     this.pageName = CATALOG_PAGE
+    this.loading = false
+  }
+
+  get searchTerm(): string {
+    return this.currentSearchTerm
+  }
+
+  set searchTerm(term: string) {
+    if (term === this.currentSearchTerm) return
+    this.currentSearchTerm = term
+    void this.search(term)
+  }
+
+  async search(term: string): Promise<void> {
+    this.searchedProducts = []
+    this.loading = term !== ''
+    if (!this.loading) return
     try {
-      if (this.allProducts.length === 0) {
-        this.allProducts = await productService.getAll()
+      const results = await productService.search(term)
+      if (term === this.currentSearchTerm) {
+        this.searchedProducts = results
       }
     } catch (error) {
       handleError(error, this)
     } finally {
-      this.loading = false
+      if (term === this.currentSearchTerm) {
+        this.loading = false
+      }
     }
   }
 
   get isSearching(): boolean {
     return this.searchTerm !== ''
-  }
-
-  get searchedProducts(): Product[] {
-    const searchTermLower = this.searchTerm.toLowerCase()
-    return this.allProducts.filter((product) =>
-      product.title.toLowerCase().includes(searchTermLower),
-    )
   }
 
   get displayedProducts(): Product[] {

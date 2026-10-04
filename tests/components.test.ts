@@ -217,4 +217,28 @@ describe('Pagination', () => {
     await pagination.goToPage(Object.assign(pagination, { i: 1 }))
     expect(productService.getPage).not.toHaveBeenCalled()
   })
+
+  it('muestra las paginas de a bloques de cinco con puntos suspensivos', async () => {
+    vi.mocked(productService.getPage).mockResolvedValue({ products: [mouse], total: 96 })
+    const pagination = await paginacionCargada()
+
+    expect(pagination.totalPages).toBe(12)
+    expect(pagination.pages.map((page) => page.numero)).toEqual([1, 2, 3, 4, 5])
+    expect(pagination.hasMorePages).toBe(true)
+
+    await pagination.goToPage(Object.assign(pagination, { i: 4 }))
+    await pagination.nextPage()
+    expect(pagination.currentPage).toBe(5)
+    expect(pagination.pages.map((page) => page.numero)).toEqual([6, 7, 8, 9, 10])
+    expect(pagination.pages[0].activePage.paginationPageActive).toBe(true)
+
+    await pagination.goToPage(Object.assign(pagination, { i: 2 }))
+    expect(pagination.currentPage).toBe(7)
+    expect(productService.getPage).toHaveBeenLastCalledWith(8, 56)
+
+    await pagination.goToPage(Object.assign(pagination, { i: 4 }))
+    await pagination.nextPage()
+    expect(pagination.pages.map((page) => page.numero)).toEqual([11, 12])
+    expect(pagination.hasMorePages).toBe(false)
+  })
 })

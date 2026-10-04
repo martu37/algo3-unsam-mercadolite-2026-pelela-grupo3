@@ -12,7 +12,7 @@ const mouse: Product = unProducto({ id: 1, title: 'Mouse' })
 const teclado: Product = unProducto({ id: 2, title: 'Teclado' })
 
 beforeEach(() => {
-  vi.spyOn(productService, 'getAll').mockResolvedValue([mouse, teclado])
+  vi.spyOn(productService, 'search').mockResolvedValue([teclado])
 })
 
 afterEach(() => {
@@ -26,19 +26,11 @@ const catalogoCargado = async (): Promise<Catalog> => {
 }
 
 describe('Catalog', () => {
-  it('carga todos los productos para la busqueda', async () => {
+  it('al inicializar termina de cargar sin buscar', async () => {
     const vm = await catalogoCargado()
 
     expect(vm.loading).toBe(false)
-    expect(vm.allProducts).toEqual([mouse, teclado])
-  })
-
-  it('no vuelve a pedir los productos si ya estaban cargados', async () => {
-    const vm = await catalogoCargado()
-
-    await vm.initialize()
-
-    expect(productService.getAll).toHaveBeenCalledTimes(1)
+    expect(productService.search).not.toHaveBeenCalled()
   })
 
   it('sin buscar muestra los productos de la pagina actual y la paginacion', async () => {
@@ -49,30 +41,47 @@ describe('Catalog', () => {
     expect(vm.showPagination).toBe(true)
   })
 
-  it('si falla la carga muestra el error', async () => {
-    vi.spyOn(productService, 'getAll').mockRejectedValue(new Error('Sin conexion'))
+  it('si falla la busqueda muestra el error', async () => {
+    vi.spyOn(productService, 'search').mockRejectedValue(new Error('Sin conexion'))
     vi.spyOn(console, 'error').mockImplementation(() => {})
 
     const vm = await catalogoCargado()
+    vm.searchTerm = 'tecl'
+    await vi.waitFor(() => expect(vm.loading).toBe(false))
 
     expect(vm.loading).toBe(false)
     expect(vm.hasError).toBe(true)
     expect(vm.isEmpty).toBe(false)
   })
 
-  it('buscando filtra todos los productos y oculta la paginacion', async () => {
+  it('al cambiar el termino busca en la api y oculta la paginacion', async () => {
     const vm = await catalogoCargado()
     vm.searchTerm = 'tecl'
+    await vi.waitFor(() => expect(vm.loading).toBe(false))
 
+    expect(productService.search).toHaveBeenCalledWith('tecl')
     expect(vm.displayedProducts).toEqual([teclado])
     expect(vm.showPagination).toBe(false)
   })
 
   it('una busqueda sin resultados deja el catalogo vacio', async () => {
+    vi.spyOn(productService, 'search').mockResolvedValue([])
     const vm = await catalogoCargado()
     vm.searchTerm = 'monitor'
+    await vi.waitFor(() => expect(vm.loading).toBe(false))
 
     expect(vm.isEmpty).toBe(true)
+  })
+
+  it('ignora la respuesta de una busqueda que ya no es la actual', async () => {
+    const vm = await catalogoCargado()
+    vm.searchTerm = 'tecl'
+    vm.searchTerm = ''
+    await Promise.resolve()
+
+    expect(vm.loading).toBe(false)
+    expect(vm.searchedProducts).toEqual([])
+    expect(vm.displayedProducts).toEqual(vm.products)
   })
 
   it('al elegir un producto navega a su detalle', () => {
