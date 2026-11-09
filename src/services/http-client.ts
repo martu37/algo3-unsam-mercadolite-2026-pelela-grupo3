@@ -1,11 +1,15 @@
 import { UserError } from './error-handler'
 
 const API_BASE_URL = 'https://dummyjson.com'
+export const BACKEND_URL = 'http://localhost:9000'
 
-export async function getJSON<T>(path: string): Promise<T> {
+async function request<T>(url: string, init: RequestInit = {}): Promise<T> {
   let response: Response
   try {
-    response = await fetch(`${API_BASE_URL}${path}`)
+    response = await fetch(url, {
+      ...init,
+      headers: { 'Content-Type': 'application/json', ...init.headers },
+    })
   } catch (error) {
     throw connectionError(error)
   }
@@ -15,12 +19,20 @@ export async function getJSON<T>(path: string): Promise<T> {
     throw errorFrom(response, body)
   }
 
+  if (response.status === 204) return undefined as T
+
   try {
     return (await response.json()) as T
   } catch (error) {
     throw connectionError(error)
   }
 }
+
+export const getJSON = <T>(url: string): Promise<T> => request<T>(url)
+export const postJSON = <T>(url: string, body: unknown): Promise<T> =>
+  request<T>(url, { method: 'POST', body: JSON.stringify(body) })
+export const patchJSON = <T>(url: string, body?: unknown): Promise<T> =>
+  request<T>(url, { method: 'PATCH', body: body === undefined ? undefined : JSON.stringify(body) })
 
 function connectionError(cause: unknown): Error {
   return new Error('No pudimos conectar con el servidor. Probá de nuevo en unos minutos.', {
