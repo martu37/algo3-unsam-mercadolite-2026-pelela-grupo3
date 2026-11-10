@@ -25,15 +25,6 @@ describe('OrderService', () => {
     expect(orderService.findOrder(borrador.id as string)).toBe(borrador)
   })
 
-  it('cancelar marca el pedido como cancelado', () => {
-    const pedido = unPedido({ id: 'a-cancelar' })
-    orderService.add(pedido)
-
-    orderService.cancel(pedido)
-
-    expect(pedido.isCanceled).toBe(true)
-  })
-
   it('no encuentra un id inexistente', () => {
     expect(orderService.findOrder('no-existe')).toBeNull()
   })

@@ -1,7 +1,8 @@
 import { router } from 'pelelajs'
 import type { Order } from '../../domain/order'
 import type { Product } from '../../domain/product'
-import { MAKE_ORDER_PATH } from '../../navigation/paths'
+import { MAKE_ORDER_PATH, MY_ORDERS_PATH } from '../../navigation/paths'
+import { handleError } from '../../services/error-handler'
 import { orderService } from '../../services/order-service'
 
 export class Card {
@@ -24,6 +25,8 @@ export class Card {
   showTotal = false
   showActions = false
 
+  errorMessage = ''
+
   get screenClass(): string {
     return `card ${this.screen}`
   }
@@ -32,9 +35,13 @@ export class Card {
     return this.showActions && !this.order?.isCanceled
   }
 
-  cancelOrder(): void {
-    if (this.order) {
-      orderService.cancel(this.order)
+  async cancelOrder(): Promise<void> {
+    if (!this.order) return
+    try {
+      await orderService.cancel(this.order)
+      router.navigateTo(MY_ORDERS_PATH)
+    } catch (error) {
+      handleError(error, this)
     }
   }
 

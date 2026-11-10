@@ -1,6 +1,6 @@
 import { UserError } from './error-handler'
 
-const API_BASE_URL = 'https://dummyjson.com'
+export const API_BASE_URL = 'https://dummyjson.com'
 export const BACKEND_URL = 'http://localhost:9000'
 
 async function request<T>(url: string, init: RequestInit = {}): Promise<T> {
