@@ -26,8 +26,8 @@ class OrderService {
   }
 
   async allOrders(): Promise<Order[]> {
-    const customer = encodeURIComponent(userService.userName)
-    const json = await getJSON<OrderJSON[]>(`${BACKEND_URL}/usuarios/${customer}/pedidos`)
+    const userName = encodeURIComponent(userService.userName)
+    const json = await getJSON<OrderJSON[]>(`${BACKEND_URL}/usuarios/${userName}/pedidos`)
     return json.map(Order.fromJSON)
   }
 

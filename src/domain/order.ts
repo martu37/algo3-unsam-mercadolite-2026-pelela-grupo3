@@ -80,7 +80,7 @@ export class Order {
   }
 
   get label(): string {
-    return `Pedido #${this.id?.slice(0, 8)}`
+    return `Pedido #${this.id}`
   }
 
   get isCanceled(): boolean {

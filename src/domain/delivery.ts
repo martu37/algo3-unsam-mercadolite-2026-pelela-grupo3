@@ -1,14 +1,3 @@
-import type { OrderJSON } from './order'
-
-export type DeliveryJSON = {
-  name: string
-  email: string
-  phone: string
-  city: string
-  address: string
-  type: string
-}
-
 export class Delivery {
   userName: string = ''
   userEmail: string = ''
@@ -28,14 +17,16 @@ export class Delivery {
     })
   }
 
-  toJSON(): DeliveryJSON {
-    return {
-      name: this.userName,
-      email: this.userEmail,
-      phone: this.userPhone,
-      city: this.userCity,
-      address: this.userAddress,
-      type: this.userDeliveryType,
-    }
+  static fromSummary(customer: string, destination: string): Delivery {
+    const separator = destination.lastIndexOf(', ')
+    return Object.assign(new Delivery(), {
+      userName: customer,
+      userAddress: separator >= 0 ? destination.slice(0, separator) : destination,
+      userCity: separator >= 0 ? destination.slice(separator + 2) : '',
+    })
+  }
+
+  get destination(): string {
+    return `${this.userAddress}, ${this.userCity}`
   }
 }

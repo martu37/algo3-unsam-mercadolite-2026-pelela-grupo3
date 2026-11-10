@@ -32,7 +32,7 @@ export class Card {
   }
 
   get showCancel(): boolean {
-    return this.showActions && !this.order?.isCanceled
+    return this.showActions && (this.order?.isPending ?? false)
   }
 
   async cancelOrder(): Promise<void> {
