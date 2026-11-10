@@ -35,11 +35,11 @@ export class MyOrders {
   }
 
   get hasOrders(): boolean {
-    return !this.loading && !this.hasOrders
+    return this.orders.length > 0
   }
 
   get isEmpty(): boolean {
-    return !this.hasOrders
+    return !this.loading && !this.hasOrders
   }
 
   get ordersCount(): string {

@@ -2,13 +2,12 @@ import { Delivery, type DeliveryJSON } from './delivery'
 import { Product } from './product'
 export type OrderStatus = 'pending' | 'shipped' | 'canceled'
 
-export type OrderJSON = {
+export type OrderJSON = DeliveryJSON & {
   id: number
   trackingNumber: string
-  customer: string
-  destination: string
   product: string
   productId: number
+  thumbnail: string
   unitPrice: number
   quantity: number
   total: number
@@ -18,14 +17,13 @@ export type OrderJSON = {
   userName: string
 }
 
-export type NewOrderJSON = {
-  customer: string
-  destination: string
+export type NewOrderJSON = DeliveryJSON & {
   product: string
-  userName: string
   productId: number
+  thumbnail: string
   unitPrice: number
   quantity: number
+  userName: string
 }
 
 const STATUS_FROM_JSON: Record<OrderJSON['status'], OrderStatus> = {
@@ -46,25 +44,25 @@ export class Order {
 
   static fromJSON(json: OrderJSON): Order {
     const order = new Order(
-      Product.fromSummary(json.productId, json.product, json.unitPrice, ''),
+      Product.fromSummary(json.productId, json.product, json.unitPrice, json.thumbnail),
       json.quantity,
       json.date,
       STATUS_FROM_JSON[json.status],
     )
     order.id = String(json.id)
-    order.deliveryData = Delivery.fromSummary(json.customer, json.destination)
+    order.deliveryData = Delivery.fromJSON(json)
     return order
   }
 
   toJSON(userName: string): NewOrderJSON {
     return {
-      customer: this.deliveryData.userName,
-      destination: this.deliveryData.destination,
+      ...this.deliveryData.toJSON(),
       product: this.product.title,
-      userName,
       productId: this.product.id,
+      thumbnail: this.product.thumbnail ?? this.product.mainImage,
       unitPrice: this.product.price,
       quantity: this.quantity,
+      userName,
     }
   }
 
