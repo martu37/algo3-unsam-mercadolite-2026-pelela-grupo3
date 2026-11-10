@@ -1,6 +1,7 @@
 import { router } from 'pelelajs'
 import type { Order } from '../../domain/order'
 import { CATALOG_PAGE, MY_ORDERS_PAGE } from '../../navigation/page-name'
+import { handleError } from '../../services/error-handler'
 import { orderService } from '../../services/order-service'
 
 export class MakeOrder {
@@ -16,10 +17,16 @@ export class MakeOrder {
   showTotalLabel = true
   showTotal = true
 
-  initialize(): void {
+  errorMessage = ''
+
+  async initialize(): Promise<void> {
     const { id } = router.urlParameters()
     const { mode } = router.searchParameters()
     this.pageName = mode === 'readonly' ? MY_ORDERS_PAGE : CATALOG_PAGE
-    this.order = orderService.findOrder(id)
+    try {
+      this.order = await orderService.findOrder(id)
+    } catch (error) {
+      handleError(error, this)
+    }
   }
 }

@@ -1,6 +1,7 @@
 import { router } from 'pelelajs'
 import type { Order } from '../../domain/order'
 import { CATALOG_PATH, MY_ORDERS_PATH } from '../../navigation/paths'
+import { handleError } from '../../services/error-handler'
 import { orderService } from '../../services/order-service'
 
 export class OrderDelivery {
@@ -9,14 +10,20 @@ export class OrderDelivery {
   showError: boolean = false
   showEmailError: boolean = false
 
-  initialize(): void {
+  errorMessage = ''
+
+  async initialize(): Promise<void> {
     const { mode } = router.searchParameters()
     const { id } = router.urlParameters()
 
     if (mode === 'readonly') {
       this.isReadOnly = true
     }
-    this.order = orderService.findOrder(id)
+    try {
+      this.order = await orderService.findOrder(id)
+    } catch (error) {
+      handleError(error, this)
+    }
   }
 
   isValidEmail(email: string): boolean {
@@ -40,7 +47,7 @@ export class OrderDelivery {
     return fields.some((value) => !value || value.trim() === '')
   }
 
-  confirmOrder(): void {
+  async confirmOrder(): Promise<void> {
     const email = this.order?.deliveryData?.userEmail?.trim() ?? ''
 
     if (!this.isValidEmail(email)) {
@@ -58,11 +65,13 @@ export class OrderDelivery {
 
     this.showError = false
 
-    if (this.order) {
-      orderService.confirm(this.order)
+    if (!this.order) return
+    try {
+      await orderService.confirm(this.order)
+      router.navigateTo(MY_ORDERS_PATH)
+    } catch (error) {
+      handleError(error, this)
     }
-
-    router.navigateTo(MY_ORDERS_PATH)
   }
 
   cancel(): void {

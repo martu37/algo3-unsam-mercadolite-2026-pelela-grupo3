@@ -109,11 +109,11 @@ describe('MakeOrder', () => {
     expect(vm.pageName).toBe(CATALOG_PAGE)
   })
 
-  it('un pedido existente se ve desde mis pedidos', () => {
+  it('un pedido existente se ve desde mis pedidos', async () => {
     enLaUrl('cualquiera', 'readonly')
 
     const vm = new MakeOrder()
-    vm.initialize()
+    await vm.initialize()
 
     expect(vm.pageName).toBe(MY_ORDERS_PAGE)
   })

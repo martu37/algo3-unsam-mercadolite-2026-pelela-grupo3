@@ -79,6 +79,11 @@ export class Product {
     )
   }
 
+  static fromSummary(id: number, title: string, price: number, thumbnail: string): Product {
+    const product = new Product(id, title, '', price, 0, 0, [thumbnail], 0)
+    return product
+  }
+
   get mainImage(): string {
     return this.images[0] ?? ''
   }

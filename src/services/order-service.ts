@@ -1,9 +1,10 @@
-import { router } from 'pelelajs'
-import type { Order } from '../domain/order'
-import { MY_ORDERS_PATH } from '../navigation/paths'
+import { Order, type OrderJSON } from '../domain/order'
+import { BACKEND_URL, getJSON, patchJSON, postJSON } from './http-client'
+import { userService } from './user-service'
+
+const ORDERS_URL: string = `${BACKEND_URL}/pedidos`
 
 class OrderService {
-  private orders: Order[] = []
   private draftOrders: Order[] = []
 
   createDraft(order: Order): void {
@@ -11,38 +12,27 @@ class OrderService {
     this.draftOrders = [...this.draftOrders, order]
   }
 
-  findOrder(id: string): Order | null {
-    return (
-      this.draftOrders.find((each) => each.id === id) ??
-      this.orders.find((each) => each.id === id) ??
-      null
-    )
+  async findOrder(id: string): Promise<Order> {
+    const draft = this.draftOrders.find((each) => each.id === id)
+    if (draft) return draft
+    const json = await getJSON<OrderJSON>(`${ORDERS_URL}/${id}`)
+    return Order.fromJSON(json)
   }
 
-  confirm(order: Order): void {
+  async confirm(order: Order): Promise<Order> {
+    const json = await postJSON<OrderJSON>(ORDERS_URL, order.toJSON(userService.userName))
     this.draftOrders = this.draftOrders.filter((each) => each.id !== order.id)
-    this.orders = [...this.orders, order]
+    return Order.fromJSON(json)
   }
 
-  add(order: Order): void {
-    this.orders = [...this.orders, order]
+  async allOrders(): Promise<Order[]> {
+    const userName = encodeURIComponent(userService.userName)
+    const json = await getJSON<OrderJSON[]>(`${BACKEND_URL}/usuarios/${userName}/pedidos`)
+    return json.map(Order.fromJSON)
   }
 
-  allOrders(): Order[] {
-    return [...this.orders]
-  }
-
-  cancel(order: Order): void {
-    const baseOrder = this.orders.find((each) => each.id === order.id)
-    if (baseOrder) {
-      baseOrder.status = 'canceled'
-    }
-    this.orders = [...this.orders]
-    router.navigateTo(MY_ORDERS_PATH)
-  }
-
-  clear(): void {
-    this.orders = []
+  async cancel(order: Order): Promise<void> {
+    await patchJSON<void>(`${ORDERS_URL}/${order.id}/cancelacion`)
   }
 }
 

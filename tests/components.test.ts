@@ -9,6 +9,8 @@ import { SearchBar } from '../src/components/search-bar/search-bar'
 import { Stars } from '../src/components/stars/stars'
 import { CATALOG_PAGE, MY_ORDERS_PAGE } from '../src/navigation/page-name'
 import { CATALOG_PATH, MAKE_ORDER_PATH, MY_ORDERS_PATH } from '../src/navigation/paths'
+import { UserError } from '../src/services/error-handler'
+import { orderService } from '../src/services/order-service'
 import { productService } from '../src/services/product-service'
 import { unPedido, unProducto } from './builders'
 
@@ -46,22 +48,35 @@ describe('Card', () => {
     expect(router.navigateTo).toHaveBeenCalledWith(`${MAKE_ORDER_PATH}/abc?mode=readonly`)
   })
 
-  it('sin pedido no navega ni cancela', () => {
+  it('sin pedido no navega ni cancela', async () => {
     const card = new Card()
 
     card.viewDetail()
-    card.cancelOrder()
+    await card.cancelOrder()
 
     expect(router.navigateTo).not.toHaveBeenCalled()
   })
 
-  it('cancela su pedido', () => {
+  it('cancela su pedido y vuelve a mis pedidos', async () => {
+    vi.spyOn(orderService, 'cancel').mockResolvedValue()
     const card = new Card()
     card.order = unPedido()
 
-    card.cancelOrder()
+    await card.cancelOrder()
 
+    expect(orderService.cancel).toHaveBeenCalledWith(card.order)
     expect(router.navigateTo).toHaveBeenCalledWith(MY_ORDERS_PATH)
+  })
+
+  it('si la cancelación falla, muestra el error y no navega', async () => {
+    vi.spyOn(orderService, 'cancel').mockRejectedValue(new UserError('No se pudo cancelar'))
+    const card = new Card()
+    card.order = unPedido()
+
+    await card.cancelOrder()
+
+    expect(card.errorMessage).toBe('No se pudo cancelar')
+    expect(router.navigateTo).not.toHaveBeenCalled()
   })
 })
 

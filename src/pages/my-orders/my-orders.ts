@@ -2,6 +2,7 @@ import { router } from 'pelelajs'
 import type { Order } from '../../domain/order'
 import { MY_ORDERS_PAGE } from '../../navigation/page-name'
 import { CATALOG_PATH } from '../../navigation/paths'
+import { handleError } from '../../services/error-handler'
 import { orderService } from '../../services/order-service'
 
 export class MyOrders {
@@ -18,10 +19,19 @@ export class MyOrders {
   showTotal = true
   showActions = true
 
-  orders: Order[] = orderService.allOrders()
+  orders: Order[] = []
+  loading = true
+  errorMessage = ''
 
-  initialize(): void {
+  async initialize(): Promise<void> {
     this.pageName = MY_ORDERS_PAGE
+    try {
+      this.orders = await orderService.allOrders()
+    } catch (error) {
+      handleError(error, this)
+    } finally {
+      this.loading = false
+    }
   }
 
   get hasOrders(): boolean {
@@ -29,7 +39,7 @@ export class MyOrders {
   }
 
   get isEmpty(): boolean {
-    return !this.hasOrders
+    return !this.loading && !this.hasOrders
   }
 
   get ordersCount(): string {
@@ -39,10 +49,6 @@ export class MyOrders {
 
   goToCatalog(): void {
     router.navigateTo(CATALOG_PATH)
-  }
-
-  cancelOrder = (vm: { orders: Order[]; order: Order }): void => {
-    vm.orders = orderService.allOrders()
   }
 
   get searchedOrders(): Order[] {

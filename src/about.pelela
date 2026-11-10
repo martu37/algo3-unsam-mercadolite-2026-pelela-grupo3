@@ -1,0 +1,3 @@
+<pelela view-model="About">
+  <h1 bind-content="mensaje">About Component</h1>
+</pelela>
